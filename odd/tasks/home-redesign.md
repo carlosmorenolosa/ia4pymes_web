@@ -1,0 +1,24 @@
+# Home redesign (ES + EN)
+Branch: feat/home-redesign. Delivery: ask-on-risk. No unit test runner; checks: tsc (compare with base), next build, scripts/qa/smoke.mjs, screenshots.
+Design source: https://claude.ai/artifact/N11roBTUd8ceTE6zR3nzJs
+
+## Specs
+- S1: "cambia la home tanto en español como en inglés" following the design.
+- S2: "mete lo de la franja de integraciones" in both homes.
+- S3: "y galeria de ejemplos" (12 cards, filters, 3-up carousel, step animations), server-rendered text, both languages.
+- S4: "pon los colros y la fuente también": design colors; fonts are Inter and Geist Mono (already loaded), used as the design uses them.
+- S5 (accepted proposal): keep the hero sentences "IA4PYMES es una empresa de desarrollo de software especializada en inteligencia artificial" and "en España".
+- Constraints: keep URLs, heading hierarchy, structured data. Keep the 3D chip (removal was not requested). Styles scoped to the homes.
+
+## Tasks
+- T1 (S4) design tokens and visual layer — inline — done (see commit "feat(home)")
+- T2 (S1, S4, S5) hero ES/EN — inline — done (see commit "feat(home)")
+- T3 (S2) integrations strip — inline — done (see commit "feat(home)")
+- T4 (S3) examples gallery — inline — done (see commit "feat(home)")
+- T5 (S4) update DESIGN.md (design introduces gradients it currently bans) — inline — done (see commit "feat(home)")
+
+## Log
+- L1: "sí, cambia la home tanto en español como en inglés, mete lo de la franja de integraciones y galeria de ejemplos, y pon los colros y la fuente también."
+- L2: Evidence: next build ok; qa:smoke 57/57; browser check ES/EN desktop and mobile (gallery paging, filters, one h1, no horizontal overflow). tsc: no errors in new files or both home pages.
+- L3: Not ported: cursor spotlight, methodology progress line, card scroll-reveal (existing FadeIn kept). Header opacity tweak not re-captured visually. components/hero-es.tsx is now only used by the orphan home-hero-wrapper.
+- L4: Risk: none.

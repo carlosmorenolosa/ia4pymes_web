@@ -94,6 +94,15 @@ components:
     padding: "0.75rem 1rem"
 ---
 
+## Home pages (ES and EN)
+
+The two home pages follow a newer art direction, implemented in
+`components/home-redesign/`. Where it conflicts with the rules below, it wins on
+those two pages only: the gradient headline accent, gradient primary buttons, soft
+radial section glows, the hero grid, the navy examples section, 12px button radius,
+and Geist Mono for kickers and mock-up tags. Fonts remain Inter and Geist Mono.
+All other pages still follow this document unchanged.
+
 ## Overview
 
 IA4PYMES sells engineering credibility: the company builds software for SMEs, so the

@@ -15,7 +15,10 @@ import Link from "next/link"
 import dynamic from "next/dynamic"
 // framer-motion removed from Server Component
 import { HomeHeader } from "@/components/home-header"
-import { HeroES } from "@/components/hero-es"
+import { HomeHero } from "@/components/home-redesign/home-hero"
+import { IntegrationsStrip } from "@/components/home-redesign/integrations-strip"
+import { ExamplesGallery } from "@/components/home-redesign/examples-gallery"
+import "@/components/home-redesign/home-redesign.css"
 import { FadeIn } from "@/components/fade-in"
 import { Counter } from "@/components/counter"
 import { AnchorLink } from "@/components/anchor-link"
@@ -224,7 +227,7 @@ export default function Home() {
   }
 
   return (
-    <>
+    <div className="home-v2">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -242,8 +245,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <HomeHeader splashFinished={true} />
-      <HeroES splashFinished={true} />
       <main className="bg-transparent">
+        <HomeHero />
+        <IntegrationsStrip />
 
         {/* What We Do Section, indexable entity definition (SEO + GEO) */}
         <section id="que-hacemos" className="py-16 sm:py-24 bg-white relative" aria-labelledby="que-hacemos-heading">
@@ -317,6 +321,8 @@ export default function Home() {
         </section>
 
         {/* Cost Calculator Section */}
+        <ExamplesGallery />
+
         <section id="calculadora" className="py-16 sm:py-24 bg-white relative">
           <FadeIn>
             <div className="container mx-auto px-4 max-w-7xl relative z-10">
@@ -815,6 +821,6 @@ export default function Home() {
           </div>
         </footer>
       </main>
-    </>
+    </div>
   )
 }
