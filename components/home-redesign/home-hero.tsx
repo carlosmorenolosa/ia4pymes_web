@@ -13,7 +13,7 @@ const COPY = {
     subStart: "Tu negocio no necesita más IA. Necesita",
     subAccent: "mejor software",
     entity: "es una empresa de desarrollo de software especializada en inteligencia artificial: diseñamos y desarrollamos",
-    offer: "software a medida, agentes de IA privados y automatizaciones",
+    offer: "software a medida, agentes de IA privados y automatizaciones de procesos",
     audience: "para pequeñas y medianas empresas en España. Calculamos el ROI de tu proyecto antes de escribir la primera línea de código.",
     primary: { href: "/#consultoria", label: "Reservar consultoría" },
     secondary: { href: "/#ejemplos", label: "Explorar ejemplos" },
