@@ -28,3 +28,4 @@ Design source: https://claude.ai/artifact/N11roBTUd8ceTE6zR3nzJs
 - L4: Risk: none.
 - L5: "claro pero a estas paginaas: [Agentes de IA para empresas, Software a medida, Automatización de procesos, Consultoría de IA], habra que aplicarlees el mismo estilo de textos y fuentes y colores no? cambiaalo"
 - L6: user reported unreadable text at the bottom of the contact section ("esto se ve muy mal"). Fixed trust indicators and back link; also narrowed the intro rule that had washed out the privacy note. qa:smoke 57/57; recaptured ES/EN.
+- L7: user reported the final "y" of "multiply" looked clipped. Gradient paint area widened on hero and h2 spans. qa:smoke 57/57; 2x zoom captures checked.

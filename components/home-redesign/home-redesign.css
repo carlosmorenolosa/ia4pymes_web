@@ -286,3 +286,7 @@ to{top:100%}
 .home-v2 .contact-trust ul{color:#E0E7FF}
 .home-v2 .contact-trust > a{color:#BFDBFE;justify-content:center}
 .home-v2 .contact-trust > a:hover{color:#fff}
+
+/* Gradient text is painted only inside the span box. With negative tracking the last
+   glyph overhangs it and looks clipped, so widen the paint area without moving layout. */
+.nx .nx-hero h1 span,.home-v2 main h2 .text-blue-600{padding:.04em .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
