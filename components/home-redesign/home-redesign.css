@@ -250,10 +250,10 @@ to{top:100%}
 .home-v2 #faq{background:linear-gradient(180deg,#F7F9FF,#fff)}
 .home-v2 :is(#contacto,#contact){background:linear-gradient(160deg,#0B1435 0%,#13205A 55%,#1E2F8A 100%)}
 .home-v2 :is(#contacto,#contact)::before{background:radial-gradient(600px 400px at 85% 20%,rgba(109,91,255,.45),transparent 70%),radial-gradient(500px 350px at 10% 90%,rgba(34,184,207,.25),transparent 70%)}
-.home-v2 :is(#contacto,#contact) > div > div:first-child :is(h2,h2 *){color:#fff}
-.home-v2 :is(#contacto,#contact) > div > div:first-child p{color:#C7D2F5}
+.home-v2 :is(#contacto,#contact) header :is(h2,h2 *){color:#fff}
+.home-v2 :is(#contacto,#contact) header p{color:#C7D2F5}
 .home-v2 main h2 .text-blue-600{background:linear-gradient(100deg,#2563EB 0%,var(--c1) 45%,var(--c2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.home-v2 :is(#contacto,#contact) > div > div:first-child h2 .text-blue-600{background:linear-gradient(100deg,#93C5FD,#60A5FA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-v2 :is(#contacto,#contact) header h2 .text-blue-600{background:linear-gradient(100deg,#93C5FD,#60A5FA);-webkit-background-clip:text;background-clip:text;color:transparent}
 .home-v2 main section :is(.rounded-xl,.rounded-2xl,.rounded-3xl).border:not(input,select,textarea,button,a){background-color:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -14px rgba(30,58,160,.22),inset 0 1px 0 rgba(255,255,255,.9)}
 .home-v2 :is(main,header) :is(a,button).bg-blue-600{background-image:linear-gradient(135deg,#2563EB 0%,#1E40AF 100%);box-shadow:0 10px 24px -10px rgba(37,99,235,.75),inset 0 1px 0 rgba(255,255,255,.2)}
 .home-v2 main section .bg-blue-50{background-image:linear-gradient(135deg,#EFF4FF,#DBE6FE)}
@@ -281,3 +281,8 @@ to{top:100%}
 .svc main > section.svc-cta h2 .text-blue-600{background:linear-gradient(100deg,#93C5FD,#60A5FA);-webkit-background-clip:text;background-clip:text;color:transparent}
 .svc main > section.svc-cta a[aria-label]:not(.bg-blue-600){color:#BFDBFE}
 .svc :is(a,button).bg-blue-600{border-radius:12px}
+
+/* Trust indicators and back link sit on the navy contact background */
+.home-v2 .contact-trust ul{color:#E0E7FF}
+.home-v2 .contact-trust > a{color:#BFDBFE;justify-content:center}
+.home-v2 .contact-trust > a:hover{color:#fff}

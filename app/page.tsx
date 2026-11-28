@@ -631,7 +631,7 @@ export default function Home() {
               <ContactForm />
 
               {/* Trust indicators */}
-              <div className="text-center mt-8 sm:mt-12">
+              <div className="contact-trust text-center mt-8 sm:mt-12">
                 <ul className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-4 sm:gap-8 text-slate-600 list-none">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 sm:w-5 h-4 sm:h-5 text-green-500" aria-hidden="true" />
