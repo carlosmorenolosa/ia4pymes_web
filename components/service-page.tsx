@@ -6,16 +6,16 @@ import { AnchorLink } from "@/components/anchor-link"
 import { ServiceFaq } from "@/components/service-faq"
 import { SiteFooter } from "@/components/site-footer"
 import { SERVICE_UI, type ServiceCard, type ServiceContent } from "@/lib/services-data"
+import "@/components/home-redesign/home-redesign.css"
 
 /*
- * Every class below is copied from the home page (app/page.tsx, hero-es,
- * consulting-section, faq-section) so service pages read as part of the same site.
- * Do not introduce new sizes, colours or card styles here.
+ * Service pages share the home art direction through home-redesign.css:
+ * `home-v2` brings headings and buttons, `svc` adds section backgrounds.
  */
 const H2_CLASS = "text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-6 leading-[1.1]"
 const SECTION_LEAD_CLASS = "max-w-3xl mx-auto text-base sm:text-xl lg:text-xl text-slate-600 px-4"
 const CARD_CLASS =
-  "relative group bg-slate-50 rounded-[2.5rem] p-8 sm:p-10 text-center sm:text-left transition-all duration-500"
+  "svc-card relative group bg-slate-50 rounded-[2.5rem] p-8 sm:p-10 text-center sm:text-left transition-all duration-500"
 const CARD_TITLE_CLASS =
   "text-xl sm:text-xl font-bold text-slate-900 mb-4 tracking-tight flex items-center justify-center sm:justify-start gap-2.5"
 const PRIMARY_BUTTON_CLASS =
@@ -74,46 +74,28 @@ export function ServicePage({ service }: { service: ServiceContent }) {
   const { hero, what, useCases, pricing, articles, faq, finalCta } = service
 
   return (
-    <>
+    <div className="home-v2 svc">
       <HomeHeader splashFinished={true} lang={service.lang} />
 
-      {/* Hero: same container, H1 and lead classes as components/hero-es.tsx */}
-      <section id="inicio" className="relative overflow-hidden" aria-labelledby="hero-heading">
-        <div className="relative z-10">
-          <div className="container mx-auto px-4 sm:px-6 flex items-center pt-24 sm:pt-32 md:pt-48 pb-16 max-w-7xl">
-            <div className="w-full flex flex-col items-center">
-              <div className="w-full max-w-4xl flex flex-col items-center text-center md:items-start md:text-left relative z-10">
-                <h1
-                  id="hero-heading"
-                  className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-[1.1] mb-8 text-slate-900 text-balance"
-                >
-                  {hero.h1Lead} <span className="text-blue-600">{hero.h1Highlight}</span>
-                </h1>
-
-                <p className="text-xl md:text-xl lg:text-[1.35rem] mb-10 text-slate-600 font-medium max-w-3xl leading-[1.5] tracking-tight text-pretty">
-                  {hero.intro}
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-start relative z-30">
-                  <AnchorLink
-                    href={ui.cta.href}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap tracking-tight rounded-lg text-base font-bold transition-all text-white border-blue-600 bg-blue-600 hover:bg-blue-700 px-8 py-4 active:scale-95"
-                  >
-                    {ui.cta.label}
-                  </AnchorLink>
-                  <AnchorLink
-                    href={hero.secondaryCta.href}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap tracking-tight rounded-lg text-base font-bold transition-all text-slate-700 bg-slate-50 hover:bg-slate-50 px-8 py-4 group active:scale-95"
-                  >
-                    {hero.secondaryCta.label}
-                    <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                  </AnchorLink>
-                </div>
-              </div>
+      <div className="nx">
+        <section id="inicio" className="nx-hero" aria-labelledby="hero-heading">
+          <div className="wrap">
+            <h1 id="hero-heading">
+              {hero.h1Lead} <span>{hero.h1Highlight}</span>
+            </h1>
+            <p className="lead">{hero.intro}</p>
+            <div className="nx-cta">
+              <AnchorLink href={ui.cta.href} className="btn btn-p">
+                {ui.cta.label}
+                <ArrowRight size={17} aria-hidden="true" />
+              </AnchorLink>
+              <AnchorLink href={hero.secondaryCta.href} className="btn btn-g">
+                {hero.secondaryCta.label}
+              </AnchorLink>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <main className="bg-transparent">
         {/* What it is: same layout as the home "Qué hacemos" section */}
@@ -298,7 +280,7 @@ export function ServicePage({ service }: { service: ServiceContent }) {
         />
 
         {/* Final CTA: same header and link styles as the home contact section */}
-        <section className="py-20 sm:py-32 relative bg-transparent overflow-hidden" aria-labelledby="service-cta-heading">
+        <section className="svc-cta py-20 sm:py-32 relative overflow-hidden" aria-labelledby="service-cta-heading">
           <FadeIn>
             <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
               <header className="text-center mb-12 sm:mb-16">
@@ -326,6 +308,6 @@ export function ServicePage({ service }: { service: ServiceContent }) {
 
         <SiteFooter lang={service.lang} />
       </main>
-    </>
+    </div>
   )
 }

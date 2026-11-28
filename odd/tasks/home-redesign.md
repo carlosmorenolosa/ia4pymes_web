@@ -10,6 +10,8 @@ Design source: https://claude.ai/artifact/N11roBTUd8ceTE6zR3nzJs
 - S5 (accepted proposal): keep the hero sentences "IA4PYMES es una empresa de desarrollo de software especializada en inteligencia artificial" and "en España".
 - Constraints: keep URLs, heading hierarchy, structured data. Keep the 3D chip (removal was not requested). Styles scoped to the homes.
 
+- S6: apply "el mismo estilo de textos y fuentes y colores" to the four service pages (ES and EN).
+
 ## Tasks
 - T1 (S4) design tokens and visual layer — inline — done (see commit "feat(home)")
 - T2 (S1, S4, S5) hero ES/EN — inline — done (see commit "feat(home)")
@@ -17,8 +19,11 @@ Design source: https://claude.ai/artifact/N11roBTUd8ceTE6zR3nzJs
 - T4 (S3) examples gallery — inline — done (see commit "feat(home)")
 - T5 (S4) update DESIGN.md (design introduces gradients it currently bans) — inline — done (see commit "feat(home)")
 
+- T6 (S6) service pages — inline — done
+
 ## Log
 - L1: "sí, cambia la home tanto en español como en inglés, mete lo de la franja de integraciones y galeria de ejemplos, y pon los colros y la fuente también."
 - L2: Evidence: next build ok; qa:smoke 57/57; browser check ES/EN desktop and mobile (gallery paging, filters, one h1, no horizontal overflow). tsc: no errors in new files or both home pages.
 - L3: Not ported: cursor spotlight, methodology progress line, card scroll-reveal (existing FadeIn kept). Header opacity tweak not re-captured visually. components/hero-es.tsx is now only used by the orphan home-hero-wrapper.
 - L4: Risk: none.
+- L5: "claro pero a estas paginaas: [Agentes de IA para empresas, Software a medida, Automatización de procesos, Consultoría de IA], habra que aplicarlees el mismo estilo de textos y fuentes y colores no? cambiaalo"
