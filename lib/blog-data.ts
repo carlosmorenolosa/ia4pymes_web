@@ -16,6 +16,358 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: Parte diario de obra con IA desde el móvil (28 NOVIEMBRE 2026)
+    {
+        slug: "parte-diario-de-obra-con-ia-desde-el-movil-registro-jornada-libro-incidencias",
+        title: "Parte diario de obra con IA desde el móvil: plantilla, qué no sustituye y cómo implantarlo",
+        description: "Qué debe recoger un parte diario de obra, por qué no sustituye al registro de jornada ni a los libros de obra y cómo convertir un audio del móvil en un parte revisado con IA.",
+        date: "2026-11-28",
+        author: "IA4PYMES",
+        readingTime: "13 min",
+        category: "Construcción y Obra Civil",
+        image: "/images/parte_diario_obra_ia_movil_2026_es.jpg",
+        lang: "es",
+        translationSlug: "construction-daily-report-ai-voice-note-spain-time-records-site-logbooks",
+        content: `
+Son las siete de la tarde del viernes y el jefe de obra intenta reconstruir la semana. Qué día entró el electricista, cuántos sacos de mortero se gastaron, por qué el miércoles se paró el alicatado. El encargado se acuerda de una parte, el resto está repartido entre mensajes y fotos del móvil, y nadie se atreve a poner la mano en el fuego por las fechas. Cuando el cliente discuta un retraso dentro de dos meses, ese será el registro disponible.
+
+El parte diario de obra sirve para evitarlo, y la razón habitual para no hacerlo es que quita tiempo a quien está en el tajo. Esta guía explica qué debe recoger, en qué se diferencia de los registros que la ley sí exige, cómo convertir un audio del móvil en un parte ordenado con inteligencia artificial y qué cuidado hay que tener con los datos. Las normas citadas están leídas en el BOE y la guía de protección de datos en la web de la AEPD, consultados el 28 de noviembre de 2026. Esto no es asesoramiento jurídico: la aplicación a tu obra la valida tu asesor laboral o tu técnico de prevención.
+
+---
+
+## 1. Qué es el parte diario de obra y qué debe recoger
+
+El parte diario es el registro interno de lo que pasó en una obra en un día concreto. En las normas revisadas para este artículo no hemos encontrado ninguna que imponga a una constructora un parte diario con un formato determinado. Tu contrato, el pliego de condiciones, el promotor o la dirección facultativa sí pueden exigirlo, así que revísalo antes de diseñar la plantilla.
+
+Esta plantilla cubre lo que suele hacer falta para controlar costes, justificar plazos y recordar qué ocurrió:
+
+| Campo | Qué anotar | Para qué sirve después |
+| :--- | :--- | :--- |
+| Obra, fecha y autor | Quién da el parte y a qué hora | Saber de dónde sale cada dato |
+| Meteorología | Solo si afecta al trabajo | Explicar paradas o cambios de planificación |
+| Tareas realizadas | Qué se hizo, dónde y cuánto avanzó | Comparar con la planificación y preparar certificaciones |
+| Personal y empresas | Cuántas personas, de qué empresa y en qué tajo | Imputar mano de obra y cruzar con las subcontratas |
+| Materiales | Lo recibido y lo consumido, con su unidad | Cruzar con albaranes y presupuesto |
+| Maquinaria y medios | Qué se usó y qué falló | Imputar alquileres y averías |
+| Incidencias y paradas | Qué pasó, desde cuándo y a quién se avisó | Reconstruir un retraso |
+| Cambios pedidos | Quién pidió el cambio y qué falta por aprobar | No ejecutar extras sin presupuesto aceptado |
+| Fotos | Con fecha y ubicación dentro de la obra | Ver el estado antes de tapar o cerrar |
+
+Una regla ayuda a que el parte se rellene: pide solo lo que alguien vaya a usar. Si nadie va a leer un campo, quítalo.
+
+## 2. El parte diario no sustituye al registro de jornada
+
+Un parte que dice "cuatro operarios en la planta primera" no cumple con el registro de jornada.
+
+El [artículo 34.9 del Estatuto de los Trabajadores](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430) obliga a la empresa a garantizar el registro diario de jornada, con la hora concreta de inicio y de finalización de cada persona trabajadora. La empresa debe conservar esos registros cuatro años y tenerlos a disposición de las personas trabajadoras, de sus representantes legales y de la Inspección de Trabajo. El mismo artículo indica que la forma de organizarlo y documentarlo se decide mediante negociación colectiva o acuerdo de empresa y, en su defecto, por decisión de la empresa previa consulta con los representantes. Revisa también lo que diga tu convenio.
+
+Incumplir las normas de jornada y de registro es una infracción grave según el [artículo 7.5 de la LISOS](https://www.boe.es/buscar/act.php?id=BOE-A-2000-15060). El artículo 40.1 de la misma ley fija para las infracciones graves en materia laboral multas de 751 a 7.500 euros.
+
+Sobre el registro de jornada digital se ha hablado mucho de un nuevo reglamento. A 28 de noviembre de 2026, el texto consolidado del artículo 34.9 mantiene la redacción de 2019 y no hemos localizado en los sumarios del BOE de los últimos días ninguna norma que la cambie. Comprueba el BOE antes de comprar un sistema porque alguien te diga que un formato concreto ya es obligatorio.
+
+Si tu herramienta de partes también registra jornada, trata las dos cosas por separado. La [guía de la AEPD sobre protección de datos en las relaciones laborales](https://www.aepd.es/guias/la-proteccion-de-datos-en-las-relaciones-laborales.pdf), actualizada en diciembre de 2025, indica que los datos del registro de jornada no pueden usarse para finalidades distintas del control de la jornada, y pone como ejemplo que no deben servir para comprobar la ubicación de una persona.
+
+## 3. Tampoco sustituye a los libros de obra
+
+En una obra pueden convivir varios libros con reglas propias. El parte diario puede ayudarte a no olvidar qué hay que llevar a cada uno, pero anotarlo en una aplicación interna no equivale a anotarlo en el libro.
+
+| Registro | Base | Quién lo gestiona o anota |
+| :--- | :--- | :--- |
+| Libro de Incidencias de seguridad y salud | [Real Decreto 1627/1997, art. 13](https://www.boe.es/buscar/act.php?id=BOE-A-1997-22614) | Lo custodia el coordinador de seguridad y salud o, si no es necesario, la dirección facultativa. Pueden anotar las personas que enumera el artículo |
+| Libro de Órdenes y Asistencias, en edificación | [Código Técnico de la Edificación, anejo II](https://www.boe.es/buscar/act.php?id=BOE-A-2006-5515), y Decreto 462/1971 | El director de obra y el director de la ejecución consignan sus instrucciones |
+| Libro de Subcontratación | Ley 32/2006, art. 8 | Cada contratista, con cada subcontratación anotada antes de empezar los trabajos |
+
+El Libro de Incidencias es un libro habilitado, con hojas por duplicado, que debe estar siempre en la obra. Cuando una anotación reitera un incumplimiento ya advertido, o en caso de paralización, hay que remitir copia a la Inspección de Trabajo en 24 horas. Una "incidencia" de tu parte, como un retraso en la entrega de azulejo, es otra cosa. Conviene que la herramienta use palabras que no las confundan.
+
+Sobre el Libro de Subcontratación y los documentos que hay que controlar, tienes el detalle en la [guía de documentación de subcontratas](/blog/documentacion-subcontratas-obra-ley-32-2006-que-exige-y-como-controlarla-con-ia).
+
+### Si hay un accidente, el parte diario no es la notificación
+
+El accidente de trabajo tiene su propio circuito. Según la [guía oficial del sistema Delt@](https://delta.mites.gob.es/Delta2Web/descarga?dato=411a1b9c-7dd3-4750-8026-5c7a76d83ff2), de abril de 2026:
+
+* El plazo del parte de accidente de trabajo es de cinco días hábiles desde la fecha del accidente o de la baja médica o, en su caso, desde que se notifica a la empresa la resolución sobre la contingencia.
+* Hay comunicación urgente, en un máximo de 24 horas, si el accidente en el centro de trabajo o en un desplazamiento en jornada provoca un fallecimiento o se considera grave o muy grave, o si un accidente en el centro de trabajo afecta a más de cuatro trabajadores.
+
+Un audio enviado a las ocho de la tarde no activa ninguno de esos trámites. La norma de obra tiene que ser clara: ante un accidente se llama y se sigue el protocolo de prevención de inmediato.
+
+## 4. Cómo se convierte un audio en un parte
+
+El encargado graba un mensaje al terminar el día. Este es un ejemplo inventado:
+
+> "Obra de la calle Mayor, hoy hemos estado cuatro, terminamos el alicatado del baño de arriba. Han llegado doce sacos de cola y faltan unos metros de azulejo, creo que ocho. El fontanero no ha venido y falta una llave de paso."
+
+El sistema hace tres pasos: transcribe el audio, reparte la información en los campos de la plantilla y señala lo que falta o no está claro.
+
+| Campo | Resultado propuesto | Qué debe revisar una persona |
+| :--- | :--- | :--- |
+| Tareas | Alicatado del baño de la planta superior, terminado | Confirmar que está terminado y no pendiente de rejuntar |
+| Personal | 4 personas | Falta indicar de qué empresa son |
+| Materiales recibidos | 12 sacos de cola | Cruzar con el albarán |
+| Material pendiente | Azulejo, unos 8 m² (por confirmar) | El audio dice "creo" y no dice la unidad |
+| Incidencias | No acudió el fontanero. Falta una llave de paso | Decidir a quién se avisa |
+
+En la fila del azulejo se ve cómo debe actuar el sistema: cuando el audio es dudoso, el sistema debe preguntar o marcar la duda. En el ejemplo, el encargado dice "unos metros" y "creo que ocho". Un parte que escriba "8 m²" sin ninguna marca habría inventado una unidad y una certeza.
+
+Una vez revisado, el parte queda guardado en su obra y puede alimentar otras tareas: cruzar materiales con los [albaranes y facturas](/blog/albaranes-facturas-constructora-ia-plazos-pago-factura-electronica-verifactu) o acumular datos para el [control de costes por obra](/blog/inteligencia-artificial-constructoras-control-costes-obra-presupuestos).
+
+## 5. Qué puede fallar y cómo comprobarlo
+
+La transcripción y la extracción automática se equivocan. En obra hay motivos concretos:
+
+* Ruido de maquinaria, viento y mala cobertura.
+* Vocabulario de oficio, marcas y nombres de empresas que el modelo no conoce.
+* Números parecidos al oído, como "tres" y "seis", y unidades que se dan por sabidas.
+* Correcciones sobre la marcha: "doce sacos, no, diez".
+* Referencias vagas como "el baño de arriba" en una obra con tres baños.
+* Frases negativas o condicionales que el sistema convierte en hechos.
+
+Estas son las protecciones que debes pedir:
+
+1. El audio original, la transcripción y el parte se pueden consultar juntos.
+2. Las cifras sin unidad y los datos dudosos aparecen marcados.
+3. El sistema no rellena campos vacíos con suposiciones.
+4. El encargado confirma el parte el mismo día, mientras lo recuerda.
+5. Las correcciones posteriores dejan rastro de quién cambió qué y cuándo.
+
+Antes de contratar, graba diez partes reales en obras distintas, con ruido incluido. Compara cada campo con lo que de verdad pasó y cuenta los errores, sobre todo en cantidades. Esa prueba te dice más que una demostración grabada en una oficina.
+
+Un parte bien guardado ayuda a reconstruir los hechos, pero no des por supuesto que bastará como prueba en una reclamación. Si necesitas ese uso, pregunta a tu asesor qué firma, sellado de tiempo o aceptación de la otra parte conviene añadir.
+
+## 6. Voz, fotos y datos personales
+
+La voz del encargado, las fotos en las que aparece gente y los nombres que se mencionan son datos personales. Antes de ponerlo en marcha, resuelve estos puntos:
+
+* **Informa al equipo** de qué se recoge, para qué, quién lo ve y cuánto tiempo se guarda.
+* **Graba notas dictadas, no conversaciones.** El [artículo 89.3 de la LOPDGDD](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673) solo admite sistemas de grabación de sonidos en el lugar de trabajo cuando hay riesgos relevantes para la seguridad y con proporcionalidad e intervención mínima. Una nota que alguien dicta a propósito es un caso distinto de un micrófono que capta el entorno, y el diseño debe mantener esa diferencia: sin escucha continua y sin grabar a terceros.
+* **Ojo con la ubicación.** Si las fotos o la aplicación recogen geolocalización con fines de control, el artículo 90 de la misma ley exige informar antes, de forma expresa, clara e inequívoca.
+* **Deja la salud fuera del parte general.** Los datos de salud, como la lesión de un trabajador, son una categoría especial en el [Reglamento General de Protección de Datos](https://www.boe.es/doue/2016/119/L00001-00088.pdf) (artículo 9). Llévalos por el circuito de prevención, con acceso restringido.
+* **Pregunta al proveedor** dónde se procesan los audios, quién actúa como encargado del tratamiento, si se usan para entrenar modelos y cómo se borran.
+* **Evita rostros innecesarios** en las fotos de avance y no hagas fotos en vestuarios, aseos, comedores o zonas de descanso.
+
+## 7. Cómo empezar en dos semanas
+
+1. Elige una obra y un encargado dispuesto a probar.
+2. Revisa qué exigen el contrato y la dirección facultativa.
+3. Reduce la plantilla a los campos que alguien vaya a usar.
+4. Fija la hora del parte, por ejemplo antes de salir de la obra.
+5. Informa al equipo sobre el tratamiento de voz y fotos.
+6. Durante la primera semana, manda el audio por el canal que ya usáis y pasa el parte a la plantilla a mano. Verás qué datos faltan siempre.
+7. En la segunda semana, prueba la conversión automática con esos mismos audios y compara resultados.
+8. Decide con los números de la prueba: tiempo de revisión, errores en cantidades y días con parte completo.
+
+La [solución que ofrecemos en IA4PYMES para constructoras](https://construccion.ia4pymes.tech) parte de esa forma de trabajar: el encargado manda un audio o unas fotos desde la obra, se convierte en un parte con tareas, personal, materiales e incidencias, y queda guardado en la obra para consultarlo, con revisión humana.
+
+---
+
+## Preguntas frecuentes
+
+### ¿Es obligatorio el parte diario de obra?
+
+En las normas revisadas para este artículo no hemos encontrado una obligación general de llevar un parte diario con un formato concreto. Puede exigirlo tu contrato, un pliego, el promotor o la dirección facultativa. El registro de jornada y los libros de obra tienen sus propias obligaciones.
+
+### ¿El parte diario sirve como registro de jornada?
+
+No si solo indica cuántas personas trabajaron. El registro de jornada debe incluir la hora de inicio y de finalización de cada persona trabajadora y conservarse cuatro años.
+
+### ¿Puedo enviar el parte por WhatsApp?
+
+Puedes usar un audio como forma de captura, pero piensa dónde queda guardado, quién tiene acceso, qué pasa cuando alguien deja la empresa y qué condiciones de tratamiento de datos tiene el canal. Un grupo de mensajería no ordena la información por obra ni deja claro cuál es la versión revisada del parte.
+
+### ¿Qué diferencia hay entre el parte diario y el Libro de Incidencias?
+
+El parte es un registro interno de la actividad. El Libro de Incidencias es un libro habilitado para el control y seguimiento del plan de seguridad y salud, con personas autorizadas a anotar y reglas de notificación propias.
+
+### ¿La inteligencia artificial puede rellenar el parte sola?
+
+Puede proponerlo a partir del audio y las fotos. La confirmación debe hacerla una persona que estuviera en la obra, porque el sistema puede oír mal una cantidad o dar por hecho algo que solo se planteó.
+
+---
+
+## ¿Cuántos días de la semana pasada tienen parte?
+
+Mira una obra activa y cuenta los días documentados. Si faltan, o si se escribieron todos el viernes, podemos revisar contigo cómo recoger la información sin sacar al encargado del tajo.
+
+**[Reserva el diagnóstico gratuito de 30 minutos para tu constructora aquí](https://construccion.ia4pymes.tech)** y te decimos qué parte del registro diario de tus obras se puede automatizar.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: Construction daily report with AI from your phone (NOVEMBER 28 2026)
+    {
+        slug: "construction-daily-report-ai-voice-note-spain-time-records-site-logbooks",
+        title: "Construction daily reports with AI from your phone: template, legal limits and rollout",
+        description: "What a construction daily report should record, why it does not replace working time records or site logbooks in Spain, and how AI turns a voice note into a reviewed report.",
+        date: "2026-11-28",
+        author: "IA4PYMES",
+        readingTime: "13 min",
+        category: "Construction & Real Estate",
+        image: "/images/parte_diario_obra_ia_movil_2026_en.jpg",
+        lang: "en",
+        translationSlug: "parte-diario-de-obra-con-ia-desde-el-movil-registro-jornada-libro-incidencias",
+        content: `
+It is seven on a Friday evening and the site manager is trying to rebuild the week. Which day the electrician came in, how many bags of mortar were used, why tiling stopped on Wednesday. The foreman remembers some of it, the rest is scattered across messages and phone photos, and nobody would swear to the dates. When the client disputes a delay two months from now, that will be the record available.
+
+A construction daily report exists to prevent this, and the usual reason for skipping it is that it takes time from people on site. This guide covers what it should record, how it differs from the records Spanish law does require, how AI can turn a phone voice note into a structured report and what care the data needs. We read the cited rules in the Official State Gazette (BOE) and the data protection guide on the website of the Spanish Data Protection Agency (AEPD), consulted on November 28, 2026. This is not legal advice: have your labor advisor or health and safety specialist validate how it applies to your site.
+
+---
+
+## 1. What a construction daily report is and what it should record
+
+The daily report is the internal record of what happened on a site on a given day. In the rules reviewed for this article, we found none that requires a construction company to keep a daily report in a set format. Your contract, the specifications, the developer or the site's technical management may require one, so check before designing the template.
+
+This template covers what is usually needed to control costs, justify schedules and remember what happened:
+
+| Field | What to record | What it is used for later |
+| :--- | :--- | :--- |
+| Site, date and author | Who reports and at what time | Knowing where each piece of data comes from |
+| Weather | Only if it affects work | Explaining stoppages or planning changes |
+| Work done | What was done, where and how far it advanced | Comparing with the schedule and preparing progress certificates |
+| People and companies | How many people, from which company and on which task | Allocating labor and cross-checking subcontractors |
+| Materials | What was received and used, with units | Cross-checking delivery notes and budget |
+| Machinery and equipment | What was used and what failed | Allocating rentals and breakdowns |
+| Problems and stoppages | What happened, since when and who was told | Reconstructing a delay |
+| Requested changes | Who asked for the change and what awaits approval | Avoiding extra work without an accepted quote |
+| Photos | With date and location within the site | Seeing the condition before it is covered or closed |
+
+One rule helps the report get filled in: ask only for what someone will use. If nobody will read a field, remove it.
+
+## 2. The daily report does not replace working time records
+
+A report saying "four workers on the first floor" does not satisfy the working time record.
+
+[Article 34.9 of the Spanish Workers' Statute](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430) requires companies to keep a daily working time record with the specific start and end time for each worker. The company must keep those records for four years and make them available to workers, their legal representatives and the Labor Inspectorate. The same article says the way they are organized and documented is set through collective bargaining or a company agreement and, failing that, by the company after consulting worker representatives. Check your collective agreement too.
+
+Breaching working time and time record rules is a serious infringement under [Article 7.5 of the Spanish Law on Social Order Infringements](https://www.boe.es/buscar/act.php?id=BOE-A-2000-15060). Article 40.1 of that law sets fines of 751 to 7,500 euros for serious labor infringements.
+
+There has been much talk about a new regulation on digital time records. As of November 28, 2026, the consolidated text of Article 34.9 keeps its 2019 wording, and we found no rule changing it in the BOE summaries of recent days. Check the BOE before buying a system because someone tells you a specific format is already mandatory.
+
+If your reporting tool also records working time, treat the two separately. The [AEPD guide on data protection in employment](https://www.aepd.es/guias/la-proteccion-de-datos-en-las-relaciones-laborales.pdf), updated in December 2025, states that working time record data cannot be used for purposes other than controlling working time, and gives as an example that it should not be used to check a person's location.
+
+## 3. It does not replace the site logbooks either
+
+Several logbooks with their own rules can coexist on a site. The daily report can help you remember what belongs in each one, but writing something in an internal app is not the same as entering it in the logbook.
+
+| Record | Legal basis | Who keeps it or writes in it |
+| :--- | :--- | :--- |
+| Health and safety incident book | [Royal Decree 1627/1997, Article 13](https://www.boe.es/buscar/act.php?id=BOE-A-1997-22614) | Held by the health and safety coordinator or, when none is required, by the technical management. The people listed in the article can write entries |
+| Book of orders and site visits, in building works | [Spanish Technical Building Code, Annex II](https://www.boe.es/buscar/act.php?id=BOE-A-2006-5515), and Decree 462/1971 | The works director and the director of execution record their instructions |
+| Subcontracting book | Law 32/2006, Article 8 | Each contractor, with each subcontract entered before work starts |
+
+The health and safety incident book is an officially issued book with duplicate sheets that must always be on site. When an entry repeats a breach already warned about, or when work is halted, a copy must reach the Labor Inspectorate within 24 hours. A "problem" in your report, such as a late tile delivery, is something else. Your tool should use wording that keeps them apart.
+
+For the subcontracting book and the documents you need to control, see our [subcontractor documentation guide](/en/blog/subcontractor-documentation-construction-spain-law-32-2006-requirements-ai-control).
+
+### If there is an accident, the daily report is not the notification
+
+Work accidents have their own process. According to the [official guide to the Delt@ system](https://delta.mites.gob.es/Delta2Web/descarga?dato=411a1b9c-7dd3-4750-8026-5c7a76d83ff2), dated April 2026:
+
+* The work accident report is due within five working days from the date of the accident or of the sick leave or, where applicable, from the date the company is notified of the decision classifying the case.
+* An urgent notice is due within 24 hours if an accident at the workplace or while traveling during working hours causes a death or is classed as serious or very serious, or if a workplace accident affects more than four workers.
+
+A voice note sent at eight in the evening starts neither of those processes. The site rule must be clear: after an accident, people call and follow the safety protocol immediately.
+
+## 4. How a voice note becomes a report
+
+The foreman records a message at the end of the day. This is a made-up example:
+
+> "Calle Mayor site, there were four of us today, we finished tiling the upstairs bathroom. Twelve bags of adhesive arrived and we're a few meters of tile short, I think eight. The plumber didn't show up and we're missing a stopcock."
+
+The system takes three steps: it transcribes the audio, places the information in the template fields and flags what is missing or unclear.
+
+| Field | Proposed result | What a person must check |
+| :--- | :--- | :--- |
+| Work done | Upstairs bathroom tiling, finished | Confirm it is finished and not awaiting grouting |
+| People | 4 people | Their company is missing |
+| Materials received | 12 bags of adhesive | Cross-check with the delivery note |
+| Missing material | Tile, about 8 m² (to be confirmed) | The audio says "I think" and gives no unit |
+| Problems | Plumber did not attend. A stopcock is missing | Decide who needs to be told |
+
+The tile row shows how the system should behave: when the audio is doubtful, the system should ask or flag the doubt. In the example, the foreman says "a few meters" and "I think eight." A report stating "8 m²" with no flag would have invented a unit and a certainty.
+
+Once reviewed, the report is saved under its site and can feed other tasks: cross-checking materials against [delivery notes and invoices](/en/blog/construction-delivery-notes-invoices-spain-ai-payment-terms-e-invoicing-verifactu) or building data for [cost control per project](/en/blog/ai-for-construction-companies-cost-control-project-estimating-margins).
+
+## 5. What can fail and how to test it
+
+Automated transcription and extraction make mistakes. Construction sites add specific reasons:
+
+* Machinery noise, wind and poor signal.
+* Trade vocabulary, brands and company names the model does not know.
+* Numbers that sound alike and units people take for granted.
+* Corrections mid-sentence: "twelve bags, no, ten."
+* Vague references such as "the upstairs bathroom" on a site with three bathrooms.
+* Negative or conditional sentences that the system turns into facts.
+
+These are the safeguards to ask for:
+
+1. The original audio, the transcript and the report can be viewed together.
+2. Figures without units and doubtful data are flagged.
+3. The system does not fill empty fields with guesses.
+4. The foreman confirms the report the same day, while the memory is fresh.
+5. Later corrections show who changed what and when.
+
+Before buying, record ten real reports on different sites, noise included. Compare each field with what happened and count the errors, especially in quantities. That test tells you more than a demonstration recorded in an office.
+
+A well-kept report helps reconstruct events, but do not assume it will be enough as evidence in a claim. If you need it for that, ask your advisor which signature, timestamp or acceptance from the other party you should add.
+
+## 6. Voice, photos and personal data
+
+The foreman's voice, photos showing people and the names mentioned are personal data. Settle these points before you start:
+
+* **Tell the team** what is collected, why, who sees it and how long it is kept.
+* **Record dictated notes, not conversations.** [Article 89.3 of Spain's data protection law](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673) allows sound recording systems at work only when there are relevant safety or security risks, with proportionality and minimal intrusion. A note someone dictates on purpose is a different case from a microphone picking up its surroundings, and the design should keep that difference: no continuous listening and no recording of third parties.
+* **Watch location data.** If photos or the app collect geolocation for monitoring purposes, Article 90 of the same law requires prior, express, clear and unambiguous notice.
+* **Keep health out of the general report.** Health data, such as a worker's injury, is a special category under the [General Data Protection Regulation](https://eur-lex.europa.eu/eli/reg/2016/679/oj) (Article 9). Route it through your safety process with restricted access.
+* **Ask the vendor** where audio is processed, who acts as data processor, whether it is used to train models and how it is deleted.
+* **Avoid unnecessary faces** in progress photos, and take no photos in changing rooms, toilets, canteens or rest areas.
+
+## 7. How to start in two weeks
+
+1. Pick one site and a foreman willing to try.
+2. Check what the contract and technical management require.
+3. Cut the template to the fields someone will use.
+4. Set a time for the report, such as before leaving the site.
+5. Inform the team about how voice and photos are processed.
+6. In week one, send the audio through the channel you already use and type the report into the template by hand. You will see which data is always missing.
+7. In week two, run automatic conversion on those same recordings and compare results.
+8. Decide using the test numbers: review time, quantity errors and days with a complete report.
+
+The [solution we offer construction companies at IA4PYMES](https://construccion.ia4pymes.tech) builds on that way of working: the foreman sends a voice note or photos from the site, it becomes a report with tasks, people, materials and problems, and it is saved under the site for later reference, with human review.
+
+---
+
+## Frequently asked questions
+
+### Is a construction daily report mandatory in Spain?
+
+In the rules reviewed for this article, we found no general duty to keep a daily report in a specific format. Your contract, the specifications, the developer or the technical management may require it. Working time records and site logbooks carry their own obligations.
+
+### Can the daily report serve as the working time record?
+
+Not if it only states how many people worked. The working time record must include each worker's start and end time and be kept for four years.
+
+### Can I send the report through WhatsApp?
+
+You can use a voice note to capture it, but consider where it is stored, who has access, what happens when someone leaves the company and which data processing terms the channel has. A chat group does not organize information by site or make clear which version of the report was reviewed.
+
+### How does the daily report differ from the health and safety incident book?
+
+The report is an internal record of activity. The incident book is an officially issued book for monitoring the health and safety plan, with authorized authors and its own notification rules.
+
+### Can AI fill in the report on its own?
+
+It can propose one from the audio and photos. A person who was on site should confirm it, because the system can mishear a quantity or treat something merely suggested as done.
+
+---
+
+## How many days last week have a report?
+
+Take an active site and count the documented days. If some are missing, or all were written on Friday, we can review with you how to collect the information without pulling the foreman off the job.
+
+**[Book the free 30-minute diagnostic for your construction company here](https://construccion.ia4pymes.tech)** and we will tell you which part of your daily site records can be automated.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: Albaranes y facturas en la constructora, plazos, factura electrónica e IA (26 NOVIEMBRE 2026)
     {
         slug: "albaranes-facturas-constructora-ia-plazos-pago-factura-electronica-verifactu",
