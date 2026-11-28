@@ -290,3 +290,8 @@ to{top:100%}
 /* Gradient text is painted only inside the span box. With negative tracking the last
    glyph overhangs it and looks clipped, so widen the paint area without moving layout. */
 .nx .nx-hero h1 span,.home-v2 main h2 .text-blue-600{padding:.04em .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* Both hero lines live in the H1; each keeps its own type scale */
+.nx .nx-hero h1 .nx-title{display:block;font-weight:inherit;max-width:12ch;margin:0 auto 30px}
+.nx .nx-hero h1 .nx-sub{display:block;font-weight:500;line-height:1.25;letter-spacing:-0.03em;font-size:clamp(22px,2.6vw,32px)}
+.nx .nx-hero h1:has(.nx-title){max-width:none;margin-bottom:0}

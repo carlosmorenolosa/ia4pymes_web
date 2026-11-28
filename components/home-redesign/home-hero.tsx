@@ -45,12 +45,15 @@ export function HomeHero({ lang = "es" }: { lang?: "es" | "en" }) {
     <div className="nx">
       <section id="inicio" className="nx-hero" aria-labelledby="hero-heading">
         <div className="wrap">
+          {/* The subtitle stays inside the H1: it is part of the indexed page heading */}
           <h1 id="hero-heading">
-            {t.titleStart} <span>{t.titleAccent}</span> {t.titleEnd}
+            <b className="nx-title">
+              {t.titleStart} <span>{t.titleAccent}</span> {t.titleEnd}
+            </b>{" "}
+            <b className="nx-sub">
+              {t.subStart} <em>{t.subAccent}</em>.
+            </b>
           </h1>
-          <p className="nx-sub">
-            {t.subStart} <em>{t.subAccent}</em>.
-          </p>
           <p className="lead">
             <strong>IA4PYMES</strong> {t.entity} <strong>{t.offer}</strong> {t.audience}
           </p>
