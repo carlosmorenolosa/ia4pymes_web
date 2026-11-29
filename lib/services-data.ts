@@ -94,6 +94,7 @@ export interface ServiceContent {
     headingLead: string
     headingHighlight: string
     intro: string
+    guide: ServiceArticle
   }
   articles: {
     headingLead: string
@@ -335,6 +336,10 @@ const aiAgentsEs: ServiceContent = {
     headingHighlight: "agente de IA",
     intro:
       "El coste depende de los canales, las integraciones y el volumen de consultas. Por eso empezamos con una consultoría que fija el alcance y el retorno esperado antes de presupuestar el desarrollo.",
+    guide: {
+      title: "Guía: cuánto cuesta implementar IA en una pyme",
+      href: "/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
+    },
   },
   articles: {
     headingLead: "Artículos sobre",
@@ -505,6 +510,10 @@ const aiAgentsEn: ServiceContent = {
     headingHighlight: "pricing and timelines",
     intro:
       "Cost depends on the channels, the integrations and the volume of inquiries. That is why we start with a consultation that sets the scope and the expected return before we quote the build.",
+    guide: {
+      title: "Guide: how much it costs to implement AI in an SME",
+      href: "/en/blog/how-much-does-it-cost-implement-ai-sme-real-prices",
+    },
   },
   articles: {
     headingLead: "Articles about",
@@ -679,6 +688,10 @@ const customSoftwareEs: ServiceContent = {
     headingHighlight: "software a medida",
     intro:
       "El precio depende de las funcionalidades y de los sistemas que haya que integrar. Empezamos con una consultoría que fija el alcance y el retorno esperado antes de presupuestar el desarrollo.",
+    guide: {
+      title: "Guía: cuánto cuesta implementar IA en una pyme",
+      href: "/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
+    },
   },
   articles: {
     headingLead: "Artículos sobre",
@@ -851,6 +864,10 @@ const customSoftwareEn: ServiceContent = {
     headingHighlight: "pricing and timelines",
     intro:
       "Price depends on the features and on the systems to integrate. We start with a consultation that sets the scope and the expected return before we quote the build.",
+    guide: {
+      title: "Guide: how much it costs to implement AI in an SME",
+      href: "/en/blog/how-much-does-it-cost-implement-ai-sme-real-prices",
+    },
   },
   articles: {
     headingLead: "Articles about",
@@ -1023,6 +1040,10 @@ const processAutomationEs: ServiceContent = {
     headingHighlight: "automatización con IA",
     intro:
       "El coste depende del número de procesos, del volumen de documentos y de los sistemas que haya que conectar. Empezamos con una consultoría que estima el ahorro y fija el alcance antes de presupuestar.",
+    guide: {
+      title: "Guía: cuánto cuesta implementar IA en una pyme",
+      href: "/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
+    },
   },
   articles: {
     headingLead: "Artículos sobre",
@@ -1193,6 +1214,10 @@ const processAutomationEn: ServiceContent = {
     headingHighlight: "pricing and timelines",
     intro:
       "Cost depends on the number of processes, the volume of documents and the systems to connect. We start with a consultation that estimates the savings and sets the scope before we quote.",
+    guide: {
+      title: "Guide: how much it costs to implement AI in an SME",
+      href: "/en/blog/how-much-does-it-cost-implement-ai-sme-real-prices",
+    },
   },
   articles: {
     headingLead: "Articles about",
@@ -1350,6 +1375,10 @@ const aiConsultingEs: ServiceContent = {
     headingHighlight: "consultoría de IA",
     intro:
       "La sesión cuesta 299 € + IVA (361,79 € en total) y te descontamos el importe completo si después desarrollamos el proyecto contigo. Si sigues adelante, estos son los plazos del proyecto y los rangos de presupuesto entre los que eliges.",
+    guide: {
+      title: "Guía: cuánto cuesta implementar IA en una pyme",
+      href: "/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
+    },
   },
   articles: {
     headingLead: "Artículos para preparar",
@@ -1505,6 +1534,10 @@ const aiConsultingEn: ServiceContent = {
     headingHighlight: "pricing",
     intro:
       "The session costs 299 € + VAT (361.79 € in total), and we deduct the full amount if we then build the project with you. If you go ahead, these are the project timelines and the budget ranges you choose from.",
+    guide: {
+      title: "Guide: how much it costs to implement AI in an SME",
+      href: "/en/blog/how-much-does-it-cost-implement-ai-sme-real-prices",
+    },
   },
   articles: {
     headingLead: "Articles to prepare",

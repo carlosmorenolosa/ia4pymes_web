@@ -78,6 +78,12 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // Merged into the single AI cost guide.
+        source: '/blog/cuanto-cuesta-automatizar-negocio-pequeno',
+        destination: '/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios',
+        permanent: true,
+      },
+      {
         source: '/contacto',
         destination: '/#contacto',
         permanent: true,

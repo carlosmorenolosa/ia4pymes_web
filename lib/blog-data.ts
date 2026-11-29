@@ -3,6 +3,8 @@ export interface BlogPost {
     title: string
     description: string
     date: string
+    /** Date of the last substantive rewrite (YYYY-MM-DD). */
+    updatedAt?: string
     author: string
     readingTime: string
     category: string
@@ -29092,122 +29094,158 @@ AI multiplies productivity, but empathy multiplies loyalty and the long-term suc
     // ─────────────────────────────────────────────────────────
     {
         slug: "cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
-        title: "¿Cuánto cuesta realmente implementar IA en una empresa de 10 empleados? (Precios Reales)",
-        description: "Rompemos el tabú del sector tecnológico: hablamos de euros. Desglosamos con total transparencia cuánto le cuesta a una PYME estándar integrar Inteligencia Artificial para automatizar tareas, y cuánto tiempo tarda en recuperar la inversión (ROI).",
+        title: "Cuánto cuesta implementar IA en una pyme: precios y factores",
+        description: "Consultoría de 299 € + IVA, rangos de presupuesto desde 2.000 € y qué sube o baja el precio de implementar IA o automatizar un proceso en tu pyme.",
         date: "2026-05-19",
+        updatedAt: "2026-11-29",
         author: "IA4PYMES",
-        readingTime: "6 min",
+        readingTime: "4 min",
         category: "Estrategia",
         image: "/blog/ia-costes-reales-pymes.png",
         lang: "es",
         translationSlug: "how-much-does-it-cost-implement-ai-sme-real-prices",
         content: `
-Existe un gran mito en el tejido empresarial español: *"La Inteligencia Artificial es carísima y solo sirve para multinacionales del Ibex 35"*. 
+En IA4PYMES el primer paso es una consultoría de diagnóstico de 299 € + IVA (361,79 € en total), que descontamos al 100% si después desarrollamos el proyecto contigo. El desarrollo se presupuesta según su alcance, y al pedirnos presupuesto eliges uno de estos rangos: 2.000 € - 10.000 €, 10.000 € - 30.000 €, 30.000 € - 50.000 € o más de 50.000 €.
 
-Si buscas en Google "cuánto cuesta implementar IA", solo encontrarás agencias de marketing dándote respuestas vagas como "depende del proyecto" o "hacemos presupuestos a medida". 
+No publicamos una tarifa cerrada por tipo de proyecto porque dos encargos con el mismo nombre pueden pedir un trabajo muy distinto. Un chatbot que responde preguntas frecuentes en la web tiene poco que ver con uno que además consulta tu ERP y atiende por WhatsApp.
 
-En **IA4PYMES** creemos que la inmensa mayoría de las pequeñas empresas españolas (de 5 a 50 empleados) no implementan tecnología simplemente por **miedo a lo desconocido**. Por eso, hoy vamos a romper el mayor tabú del sector tecnológico: vamos a hablar de precios reales, en euros, para casos de uso reales en 2026.
+## Qué incluye la consultoría de diagnóstico
 
----
+Es una sesión de 60 minutos en la que revisamos tus procesos, analizamos la viabilidad técnica y te entregamos un plan con fases y costes. Con ese plan decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.
 
-## 1. La Auditoría Estratégica (El Punto de Partida)
-**💸 Coste estimado: 800€ - 1.500€**
+Si en los primeros 15 minutos de la videollamada vemos que tu negocio no se puede beneficiar directamente de la IA, cancelamos la sesión y te reembolsamos el 100% del importe.
 
-Nadie debería escribir una línea de código sin saber qué problema está resolviendo. El primer paso siempre es una consultoría técnica donde un ingeniero analiza cómo trabajáis: qué software usáis (ERP, CRM), cuántas horas pierde tu equipo haciendo "copia y pega", y dónde están los cuellos de botella.
-El resultado de esto no es un PDF de 40 páginas; es un plan de acción directo: *"Si automatizamos el proceso X, ahorraréis Y horas al mes, y costará Z"*.
+## Qué hace subir o bajar el precio
 
-## 2. El "Buscador Interno" (RAG Corporativo)
-**💸 Coste de implementación: 2.500€ - 4.000€**
-*(+ Coste mensual de servidor/API: ~50€/mes)*
+| Factor | Abarata el proyecto | Lo encarece |
+|--------|---------------------|-------------|
+| Alcance | Una sola tarea | Varios procesos conectados |
+| Integraciones | Herramientas con API documentada | Programas antiguos, sin API o hechos a medida |
+| Volumen | Pocos documentos o consultas | Un volumen alto y constante |
+| Canales | Un solo canal | Web, WhatsApp, correo y teléfono a la vez |
+| Personalización | Un flujo parecido al estándar | Reglas y excepciones propias de tu negocio |
 
-Imagina que tienes una empresa de 10 empleados y un catálogo de 2.000 referencias, manuales de calidad y normativas ISO. Tus empleados pierden 1 hora al día preguntándose dudas entre ellos.
-Podemos coger todos tus PDFs y documentos, y construir un ChatGPT **privado e interno** que solo responda basándose en tu documentación. 
-El coste cubre la ingesta de esos documentos, la programación del modelo (para que no alucine ni invente datos) y la creación de una interfaz segura para que tu equipo pregunte.
+La integración es el punto que conviene revisar antes. Nos conectamos con Holded, Sage, A3, Odoo y SAP, y con herramientas como Gmail, Outlook o HubSpot. Aun así, lo que cuesta cada conexión depende de tu instalación y de los datos que haya que leer o escribir.
 
-## 3. Automatización de Tareas Repetitivas (Agentes Autónomos)
-**💸 Coste de implementación: 3.500€ - 6.000€ (por flujo complejo)**
+Además del desarrollo, pregunta siempre por los gastos recurrentes: alojamiento, uso de los modelos de IA y mantenimiento. Pide que aparezcan separados del precio inicial para poder compararlos con el ahorro.
 
-Aquí es donde está el mayor Retorno de Inversión (ROI). Supongamos que tu administrativo gasta 15 horas a la semana leyendo PDFs de facturas o pedidos de clientes que llegan por email, y tecleando los datos a mano en vuestro programa (Factusol, Holded, SAP).
-Implementar un Agente de IA que lea automáticamente el email, extraiga los datos del PDF con visión artificial, y los inyecte en tu ERP cuesta unos 4.500€ de media. 
-¿El mantenimiento? Unos céntimos por factura procesada (API).
+## Cuánto cuesta automatizar un proceso
 
----
+El método es el mismo, y las variables que más pesan son el número de procesos, el volumen de documentos y los sistemas que haya que conectar. Leer facturas de proveedores y dejarlas preparadas en el ERP es un alcance. Añadir la conciliación, los albaranes y las aprobaciones es otro bastante mayor.
 
-> ### 💡 Haz las matemáticas del ROI (Retorno de Inversión)
-> Si un Agente Autónomo de 4.500€ le ahorra a tu empresa 60 horas mensuales de trabajo administrativo (calcula a 15€/hora el coste de empresa = 900€/mes ahorrados), **la IA se paga sola en apenas 5 meses**. A partir del sexto mes, es puro margen de beneficio limpio. [**Agenda una auditoría y calculemos tu caso particular aquí**](https://calendly.com/ia4pymes).
+Por eso recomendamos empezar por un proceso que se repita mucho, siga pasos parecidos y se pueda medir. En nuestra página de [automatización de procesos con IA](/automatizacion-procesos-ia) tienes ejemplos.
 
----
+## Cómo saber si la inversión compensa
 
-## 4. El Chatbot Web Avanzado (Atención al Cliente 24/7)
-**💸 Coste de implementación: 1.500€ - 3.000€**
+Antes de mirar el presupuesto, calcula lo que te cuesta hoy la tarea: personas × horas al día × días al mes × coste por hora.
 
-No hablamos del típico bot inútil que dice "Pulsa 1 para hablar con un humano". Hablamos de un Asistente de IA entrenado con tus tarifas, que sabe negociar, dar presupuestos básicos y agendar reuniones directamente en tu calendario a las 3 de la madrugada un domingo. 
+Este es un ejemplo con cifras supuestas, no un caso de cliente. Dos personas dedican 3 horas al día a copiar datos de facturas, durante 22 días al mes, con un coste de 15 € por hora. La tarea cuesta 1.980 € al mes. Si la automatización recuperase la mitad de ese tiempo, el ahorro sería de 990 € mensuales, y un proyecto de 10.000 € tardaría algo más de 10 meses en recuperarse, sin contar los gastos recurrentes.
 
-## Conclusión: El Coste de No Hacer Nada
+Ese ahorro solo es real si las horas liberadas se dedican a algo útil o reducen un gasto que ya tienes.
 
-Implementar Inteligencia Artificial en una PYME estándar en 2026 rara vez supera la barrera de los 6.000€ a 10.000€ para un proyecto transformador completo. De hecho, muchas de estas integraciones son financiables mediante subvenciones como el **Kit Digital** o el **Kit Consulting**.
+Antes de desarrollar calculamos el retorno esperado. Si los números no te benefician, no avanzamos.
 
-El coste real de la Inteligencia Artificial no está en la factura del ingeniero que te la instala. **El coste real es el dinero que pierdes cada mes pagando sueldos humanos para hacer tareas robóticas**, mientras tu competencia directa ya está invirtiendo ese mismo dinero en captar a tus clientes de forma más eficiente.
+## Cuándo no merece la pena automatizar
+
+Una tarea que haces una vez al mes y te lleva 10 minutos no justifica un desarrollo. Tampoco conviene empezar si el proceso cambia a menudo y no sigue un patrón claro, o si depende sobre todo del trato personal, como una negociación compleja.
+
+## Plazos
+
+El diagnóstico inicial de tus procesos lleva unas 2 o 3 semanas. Después, el desarrollo y la puesta en marcha duran entre 1 y 4 meses.
+
+Si quieres saber en qué rango encaja tu caso, [reserva la consultoría de diagnóstico](/#consultoria) o consulta cómo funciona la [consultoría de IA para pymes](/consultoria-ia-pymes).
+
+## Preguntas frecuentes
+
+### ¿Cuánto cuesta implementar IA en una pyme?
+
+La consultoría de diagnóstico cuesta 299 € + IVA y se descuenta si desarrollamos el proyecto. El desarrollo depende del alcance, y los rangos de presupuesto van desde 2.000 € - 10.000 € hasta más de 50.000 €.
+
+### ¿La consultoría se descuenta del presupuesto?
+
+Sí. Si después desarrollamos el proyecto contigo, descontamos el importe completo.
+
+### ¿Cuánto se tarda en implementar una solución de IA?
+
+El diagnóstico inicial lleva unas 2 o 3 semanas, y el desarrollo y la puesta en marcha duran entre 1 y 4 meses.
         `.trim(),
     },
     {
         slug: "how-much-does-it-cost-implement-ai-sme-real-prices",
-        title: "How Much Does It Really Cost to Implement AI in a 10-Employee SME? (Real Prices)",
-        description: "We break the tech sector taboo: we talk about euros. We transparently break down how much it costs a standard SME to integrate Artificial Intelligence to automate tasks, and how long it takes to recover the investment (ROI).",
+        title: "How Much Does It Cost to Implement AI in an SME?",
+        description: "A 299 € + VAT consultation, budget ranges from 2,000 €, and what raises or lowers the price of implementing AI or automating a process in your SME.",
         date: "2026-05-19",
+        updatedAt: "2026-11-29",
         author: "IA4PYMES",
-        readingTime: "6 min",
+        readingTime: "4 min",
         category: "Strategy",
         image: "/blog/ia-costes-reales-pymes.png",
         lang: "en",
         translationSlug: "cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
         content: `
-There is a great myth in the Spanish business fabric: *"Artificial Intelligence is extremely expensive and only for IBEX 35 multinationals"*.
+At IA4PYMES the first step is a diagnosis consultation that costs 299 € + VAT (361.79 € in total), and we deduct all of it if we then build the project with you. Development is quoted according to its scope, and when you ask for a quote you choose one of these budget ranges: 2,000 € - 10,000 €, 10,000 € - 30,000 €, 30,000 € - 50,000 € or more than 50,000 €.
 
-If you search Google for "how much does it cost to implement AI," you will only find marketing agencies giving you vague answers like "it depends on the project" or "we do custom quotes."
+We don't publish a fixed price per type of project because two jobs with the same name can require very different work. A chatbot that answers common questions on your website has little in common with one that also queries your ERP and replies on WhatsApp.
 
-At **IA4PYMES**, we believe that the vast majority of small Spanish companies (5 to 50 employees) do not implement technology simply out of **fear of the unknown**. That is why today we are going to break the biggest taboo in the tech sector: we are going to talk about real prices, in euros, for real use cases in 2026.
+## What the diagnosis consultation includes
 
----
+In a 60-minute session we review your processes, assess technical feasibility and give you a plan with phases and costs. With that plan you decide whether to implement it yourself or have us build it.
 
-## 1. The Strategic Audit (The Starting Point)
-**💸 Estimated cost: €800 - €1,500**
+If in the first 15 minutes of the video call we see that your business cannot benefit directly from AI, we cancel the session and refund 100% of the fee.
 
-No one should write a line of code without knowing what problem they are solving. The first step is always a technical consultancy where an engineer analyzes how you work: what software you use (ERP, CRM), how many hours your team wastes doing "copy and paste," and where the bottlenecks are.
-The result of this is not a 40-page PDF; it is a direct action plan: *"If we automate process X, you will save Y hours a month, and it will cost Z"*.
+## What raises or lowers the price
 
-## 2. The "Internal Search Engine" (Corporate RAG)
-**💸 Implementation cost: €2,500 - €4,000**
-*(+ Monthly server/API cost: ~€50/month)*
+| Factor | Lowers the cost | Raises it |
+|--------|-----------------|-----------|
+| Scope | A single task | Several connected processes |
+| Integrations | Tools with a documented API | Old or custom software, or no API |
+| Volume | Few documents or enquiries | A high, steady volume |
+| Channels | One channel | Web, WhatsApp, email and phone at once |
+| Customisation | A near-standard workflow | Rules and exceptions specific to your business |
 
-Imagine you have a 10-employee company and a catalog of 2,000 references, quality manuals, and ISO regulations. Your employees waste 1 hour a day asking each other questions.
-We can take all your PDFs and documents and build a **private, internal** ChatGPT that only answers based on your documentation.
-The cost covers the ingestion of those documents, programming the model (so it doesn't hallucinate or invent data), and creating a secure interface for your team to ask questions.
+Check integration early. We connect to Holded, Sage, A3, Odoo and SAP, and to tools such as Gmail, Outlook or HubSpot. The cost of each connection still depends on your setup and on the data that has to be read or written.
 
-## 3. Automation of Repetitive Tasks (Autonomous Agents)
-**💸 Implementation cost: €3,500 - €6,000 (per complex workflow)**
+Besides development, always ask about recurring costs: hosting, AI model usage and maintenance. Ask for them to be listed apart from the initial price so you can compare them with the savings.
 
-This is where the highest Return on Investment (ROI) is. Let's assume your administrative staff spends 15 hours a week reading PDFs of invoices or customer orders that arrive by email, and manually typing the data into your program (Factusol, Holded, SAP).
-Implementing an AI Agent that automatically reads the email, extracts the data from the PDF using computer vision, and injects it into your ERP costs an average of €4,500.
-Maintenance? A few cents per processed invoice (API).
+## What it costs to automate a process
 
----
+The method is the same, and the variables that weigh most are the number of processes, the volume of documents and the systems to be connected. Reading supplier invoices and getting them ready in your ERP is one scope. Adding reconciliation, delivery notes and approvals is a much larger one.
 
-> ### 💡 Do the ROI (Return on Investment) Math
-> If a €4,500 Autonomous Agent saves your company 60 hours of administrative work a month (calculate at €15/hour company cost = €900/month saved), **the AI pays for itself in just 5 months**. From the sixth month onwards, it is pure clean profit margin. [**Book an audit and let's calculate your specific case here**](https://calendly.com/ia4pymes).
+That is why we recommend starting with a process that repeats often, follows similar steps and can be measured. Our [AI process automation](/en/ai-process-automation) page has examples.
 
----
+## How to tell whether the investment pays off
 
-## 4. The Advanced Web Chatbot (24/7 Customer Service)
-**💸 Implementation cost: €1,500 - €3,000**
+Before looking at a quote, work out what the task costs you today: people × hours per day × days per month × cost per hour.
 
-We are not talking about the typical useless bot that says "Press 1 to speak with a human." We are talking about an AI Assistant trained with your pricing, which knows how to negotiate, give basic quotes, and schedule meetings directly in your calendar at 3 AM on a Sunday.
+This example uses assumed figures and is not a client case. Two people spend 3 hours a day copying invoice data, 22 days a month, at a cost of 15 € per hour. The task costs 1,980 € a month. If automation recovered half of that time, the saving would be 990 € a month, and a 10,000 € project would take a little over 10 months to pay back, before recurring costs.
 
-## Conclusion: The Cost of Doing Nothing
+That saving is only real if the freed hours go to useful work or cut a cost you already have.
 
-Implementing Artificial Intelligence in a standard SME in 2026 rarely exceeds the €6,000 to €10,000 barrier for a complete transformative project. In fact, many of these integrations are financeable through subsidies like the **Kit Digital** or **Kit Consulting** in Spain.
+Before building anything we calculate the expected return. If the numbers don't work in your favour, we don't go ahead.
 
-The real cost of Artificial Intelligence is not in the invoice of the engineer who installs it for you. **The real cost is the money you lose every month paying human salaries to do robotic tasks**, while your direct competition is already investing that same money to capture your clients more efficiently.
+## When automation is not worth it
+
+A task you do once a month in 10 minutes does not justify custom development. It is also a poor starting point if the process changes often and has no clear pattern, or if it relies mostly on personal contact, such as a complex negotiation.
+
+## Timelines
+
+The initial diagnosis of your processes takes about 2 to 3 weeks. After that, development and rollout take between 1 and 4 months.
+
+To find out which range fits your case, [book the diagnosis consultation](/en#consultoria) or see how our [AI consulting for SMEs](/en/ai-consulting-smes) works.
+
+## FAQ
+
+### How much does it cost to implement AI in an SME?
+
+The diagnosis consultation costs 299 € + VAT and is deducted if we build the project. Development depends on scope, and budget ranges go from 2,000 € - 10,000 € to more than 50,000 €.
+
+### Is the consultation fee deducted from the project budget?
+
+Yes. If we then build the project with you, we deduct the full amount.
+
+### How long does it take to implement an AI solution?
+
+The initial diagnosis takes about 2 to 3 weeks, and development and rollout take between 1 and 4 months.
         `.trim(),
     },
     // ─────────────────────────────────────────────────────────
@@ -35926,137 +35964,6 @@ La diferencia está en quién decide hacer algo al respecto.
 Si quieres que echemos un vistazo a tu caso concreto y te digamos qué podrías automatizar (y qué no merece la pena), escríbenos. Es gratis y sin compromiso.
 
 **[Hablamos cuando quieras](https://calendly.com/ia4pymes/30min)** - Prometemos no intentar venderte cosas que no necesitas.
-    `.trim(),
-    },
-    {
-        slug: "cuanto-cuesta-automatizar-negocio-pequeno",
-        title: "¿Cuánto Cuesta Automatizar una Empresa con IA? (Precios 2026 y ROI Real)",
-        description: "Desglose de precios reales de automatización con IA en 2026: costes por nivel (desde 500€), integración CRM/ERP y cálculo de ahorro de +1.000h al mes.",
-        date: "2026-01-12",
-        author: "IA4PYMES",
-        readingTime: "8 min",
-        category: "Inversión",
-        image: "/blog/coste-automatizacion.png",
-        content: `
-## La pregunta del millón
-
-"¿Cuánto me va a costar esto?" Es lo primero que pregunta todo el mundo. Y tiene sentido, porque nadie quiere meterse en algo sin saber en qué rango de precios se mueve.
-
-El problema es que la respuesta honesta es: depende. Pero no te preocupes, que no me voy a quedar ahí. Te voy a dar números reales basados en lo que vemos en el mercado.
-
----
-
-## Los tres niveles de automatización (y sus precios)
-
-Después de trabajar con muchas PYMES, hemos visto que hay básicamente tres niveles:
-
-### Nivel 1: Automatizaciones sencillas (500€ - 2.000€)
-
-Esto incluye cosas como:
-- Respuestas automáticas a emails frecuentes
-- Sincronización de datos entre dos herramientas
-- Recordatorios automáticos para clientes
-- Notificaciones internas cuando pasa algo importante
-
-**Ejemplo real:** Un cliente con una tienda online quería que le llegara un WhatsApp cada vez que alguien hiciera un pedido de más de 200€. Eso se monta en unas horas y cuesta alrededor de 600€.
-
-### Nivel 2: Automatizaciones intermedias (2.000€ - 8.000€)
-
-Aquí entramos en:
-- Chatbots personalizados para atención al cliente
-- Flujos de trabajo complejos con varias herramientas
-- Generación automática de documentos (presupuestos, informes)
-- Integraciones con CRM, facturación, inventario
-
-**Ejemplo real:** Una clínica dental quería un chatbot que agendara citas, respondiera preguntas frecuentes y se sincronizara con su calendario. Eso fueron unos 4.500€.
-
-### Nivel 3: Automatizaciones avanzadas (8.000€ - 25.000€+)
-
-Esto ya es otro mundo:
-- Sistemas de IA que aprenden de tus datos
-- Automatización de procesos completos de principio a fin
-- Integraciones con múltiples sistemas legacy
-- Dashboards personalizados con analítica avanzada
-
-**Ejemplo real:** Una empresa de logística quería automatizar toda la asignación de rutas usando IA. Eso fue un proyecto de unos 18.000€, pero les ahorra 3 empleados a tiempo completo.
-
----
-
-## ¿Qué hace que cueste más o menos?
-
-Hay varios factores que mueven el precio:
-
-| Factor | Más barato | Más caro |
-|--------|------------|----------|
-| **Complejidad** | Una sola tarea | Múltiples procesos conectados |
-| **Integraciones** | Herramientas populares (Google, Notion) | Software antiguo o personalizado |
-| **Volumen** | Pocas operaciones | Miles de operaciones al día |
-| **Personalización** | Plantillas existentes | Todo desde cero |
-| **Soporte** | Solo implementación | Mantenimiento incluido |
-
-La integración con sistemas antiguos es lo que más encarece las cosas. Si tienes un ERP de hace 15 años sin API, conectar cosas ahí cuesta el doble que con herramientas modernas.
-
----
-
-## El ROI: lo que de verdad importa
-
-Mira, el precio de implementación es solo una parte de la ecuación. Lo importante es cuánto te devuelve.
-
-Te pongo un ejemplo con números:
-
-**Situación:** Una gestoría tiene 2 personas dedicando 3 horas al día a copiar datos de facturas a su sistema de contabilidad.
-
-- **Coste actual:** 2 personas × 3h × 22 días × 15€/hora = 1.980€/mes
-- **Automatización:** Implementación única de 3.500€
-- **Coste post-automatización:** ~100€/mes (mantenimiento + revisiones)
-
-**Resultado:** Recuperan la inversión en menos de 2 meses. Y a partir de ahí, ahorran casi 1.900€/mes.
-
-Esto es lo que tienes que mirar. No "¿cuánto me cuesta?" sino "¿cuánto me ahorra?"
-
----
-
-## ¿Cuándo NO merece la pena automatizar?
-
-Voy a ser honesto: no todo debe automatizarse.
-
-**No automatices si:**
-
-- La tarea la haces una vez al mes y tardas 10 minutos
-- El proceso cambia constantemente y no hay patrón claro
-- El coste de automatizar es mayor que 2 años de hacerlo manual
-- Necesitas el "toque humano" (ventas complejas, negociaciones)
-
-A veces la mejor recomendación es "no hagas nada, no te merece la pena". Y eso es lo que te diremos si es el caso.
-
----
-
-## El error más caro: hacerlo mal a la primera
-
-He visto a gente gastarse 5.000€ en una automatización que no funcionaba porque:
-
-1. No definieron bien qué necesitaban
-2. Eligieron al proveedor más barato sin mirar referencias
-3. No probaron antes de lanzar
-4. No formaron a su equipo para usarlo
-
-Al final tuvieron que rehacerlo todo y gastaron el doble. Si vas a invertir, hazlo bien desde el principio.
-
----
-
-## ¿Cómo saber qué necesitas tú?
-
-Sinceramente, la mejor forma es hablar con alguien que entienda del tema. No para venderte nada, sino para analizar tu situación concreta.
-
-Nosotros hacemos consultas gratuitas donde:
-- Analizamos tus procesos actuales
-- Identificamos qué se puede automatizar
-- Te damos una estimación de coste y ahorro
-- Te decimos si merece la pena o no (de verdad)
-
-Si al final decides no hacer nada, perfecto. Al menos tendrás la información para decidir.
-
-**[Agenda una consulta gratis](https://calendly.com/ia4pymes/30min)** - Sin compromiso, sin presión, solo información útil.
     `.trim(),
     },
     {

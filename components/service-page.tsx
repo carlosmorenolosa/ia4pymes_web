@@ -245,6 +245,16 @@ export function ServicePage({ service }: { service: ServiceContent }) {
                   </ul>
                 </div>
               </div>
+
+              <p className="mt-10 sm:mt-12 text-center px-4">
+                <Link
+                  href={pricing.guide.href}
+                  className="group inline-flex items-center gap-2 text-base font-semibold text-blue-600 hover:text-blue-700"
+                >
+                  {pricing.guide.title}
+                  <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                </Link>
+              </p>
             </FadeIn>
           </div>
         </section>

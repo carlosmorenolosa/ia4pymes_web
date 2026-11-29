@@ -139,6 +139,20 @@ async function startServer() {
 
 const IGNORED_CONSOLE = [/_vercel\/insights/, /Failed to load resource: the server responded with a status of 404 \(Not Found\)$/]
 
+/** Retired URLs that must keep resolving to the page that replaced them. */
+const REDIRECTS = {
+  "/blog/cuanto-cuesta-automatizar-negocio-pequeno": "/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
+}
+
+async function checkRedirects(base) {
+  console.log("\n=== Redirecciones ===")
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    const res = await fetch(base + from, { redirect: "manual" })
+    const location = res.headers.get("location") || ""
+    record(res.status === 308 && location.endsWith(to), `${from} redirige`, `${res.status} ${location}`)
+  }
+}
+
 async function visitEachPage(browser, base) {
   const ctx = await browser.newContext({ viewport: VIEWPORT_DESKTOP, ignoreHTTPSErrors: true })
   const page = await ctx.newPage()
@@ -435,6 +449,7 @@ const runGroup = async (label, fn) => {
   }
 }
 try {
+  await runGroup("redirecciones", () => checkRedirects(server.base))
   await runGroup("páginas y enlaces", () => visitEachPage(browser, server.base))
   await runGroup("widgets de escritorio", () => checkDesktopWidgets(browser, server.base))
   await runGroup("widgets de móvil", () => checkMobileWidgets(browser, server.base))

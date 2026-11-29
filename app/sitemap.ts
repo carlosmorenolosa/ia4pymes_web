@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { getAllPosts, getEnPosts } from '@/lib/blog-data'
 
 // Fixed date of the last substantive edit to the service pages; update when their content changes.
-const SERVICES_LAST_MODIFIED = '2026-11-05'
+const SERVICES_LAST_MODIFIED = '2026-11-29'
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://ia4pymes.tech'
@@ -11,14 +11,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     const blogUrls = posts.map((post) => ({
         url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: new Date(post.date),
+        lastModified: new Date(post.updatedAt ?? post.date),
         changeFrequency: 'monthly' as const,
         priority: 0.8,
     }))
 
     const enBlogUrls = enPosts.map((post) => ({
         url: `${baseUrl}/en/blog/${post.slug}`,
-        lastModified: new Date(post.date),
+        lastModified: new Date(post.updatedAt ?? post.date),
         changeFrequency: 'monthly' as const,
         priority: 0.8,
     }))
