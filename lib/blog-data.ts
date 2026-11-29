@@ -1296,9 +1296,10 @@ Con una instalación local, no. El modelo se ejecuta en tu equipo y no necesita 
     // ARTICLE EN: Inkling 2 Mini, open model run locally and install guide (NOVEMBER 22 2026)
     {
         slug: "inkling-2-mini-thinking-machines-open-model-run-locally-install-guide-smes",
-        title: "Inkling 2 Mini: an open model that runs locally, with an install guide",
-        description: "Thinking Machines released Inkling 2 Mini on November 20: 26.4 billion parameters, Apache 2.0 and 20 GB. Results against Qwen3.8-27B and a tutorial with Ollama and GGUF.",
+        title: "Inkling 2 Mini Download: Ollama and GGUF Install Guide",
+        description: "Where to download Inkling 2 Mini: the Ollama command, official GGUF files and their sizes, hardware requirements and install steps.",
         date: "2026-11-22",
+        updatedAt: "2026-11-29",
         author: "IA4PYMES",
         readingTime: "13 min",
         category: "Technology",
@@ -1309,6 +1310,10 @@ Con una instalación local, no. El modelo se ejecuta en tu equipo y no necesita 
 Thinking Machines Lab released Inkling 2 Mini on November 20, 2026, a multimodal model with open weights under the Apache 2.0 license. It has 26.4 billion parameters in total and 3.4 billion active per token. It supports up to 1 million tokens of context, accepts text and image input and takes up about 20 GB. According to the lab, it runs on any Mac with 32 GB of RAM through Ollama.
 
 This article covers what the model is, what its results actually say against Qwen3.8-27B, what it means for a small business to run it on its own hardware, and how to install it step by step with Ollama and with llama.cpp in GGUF format. All performance figures come from the lab itself and are labeled as such.
+
+## Download Inkling 2 Mini
+
+With Ollama, the command is \`ollama run inkling-2-mini\` and the download is about 20 GB. For llama.cpp, the official GGUF files are in [ggml-org on Hugging Face](https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF): IQ4_NL takes 17.6 GB, Q8_0 27.8 GB and BF16 52.2 GB. [Unsloth](https://unsloth.ai/docs/models/inkling-2-mini) publishes smaller versions. Requirements and step-by-step instructions are in sections 4 and 5.
 
 ---
 
@@ -2595,9 +2600,10 @@ Anthropic dice que está disponible en todas las plataformas, incluidas AWS, Goo
     // ARTÍCULO EN: Claude Fable 5.2 and Mythos 5.2, what's new and what changes for SMEs (10 NOVEMBER 2026)
     {
         slug: "claude-fable-5-2-mythos-5-2-whats-new-pricing-smes",
-        title: "Claude Fable 5.2 and Mythos 5.2: What's New for SMEs",
-        description: "Anthropic launched Fable 5.2 and Mythos 5.2 on November 9: $8 and $40 per million tokens, its own benchmarks, limits, and what an SME should decide.",
+        title: "Claude Fable 5.2 Price: $8 In, $40 Out per Million Tokens",
+        description: "Fable 5.2 costs $8 per million input tokens and $40 output, twice Opus 5.5. Fast mode, discounts, what's new and what an SME should do.",
         date: "2026-11-10",
+        updatedAt: "2026-11-29",
         author: "IA4PYMES",
         readingTime: "9 min",
         category: "Technology",
@@ -3559,9 +3565,10 @@ You don't have to. GLM-5.3 and GLM-5.3-Flash already cover the usual cases today
     // ARTÍCULO ES: Qwen 4, el modelo fantasma Kalmia y los bulos (29 OCTUBRE 2026)
     {
         slug: "qwen-4-modelo-fantasma-kalmia-confirmado-bulos-2026",
-        title: "Qwen 4 se Prueba de Incógnito: lo Confirmado y los Bulos",
-        description: "Qwen 4 se prueba de incógnito: 'Kalmia' pasa el test del tokenizer y los kernels delatan el lanzamiento. Lo confirmado, los bulos y qué significa para pymes.",
+        title: "Qwen 4 y el modelo de incógnito Kalmia: fecha de salida",
+        description: "Actualizado: Qwen4-Max se abrió al público el 16 de noviembre, con pesos cerrados. Qué mostró el modelo de incógnito Kalmia y qué era un bulo.",
         date: "2026-10-29",
+        updatedAt: "2026-11-29",
         author: "IA4PYMES",
         readingTime: "9 min",
         category: "Tecnología",
@@ -3572,6 +3579,12 @@ You don't have to. GLM-5.3 and GLM-5.3-Flash already cover the usual cases today
 Si has leído que Qwen 4 ya ha salido con otro nombre, has leído la mitad de la verdad. Alibaba confirmó el 22 de septiembre que su nueva generación de modelos está en entrenamiento, sin fecha de lanzamiento oficial. Desde entonces han aparecido tres pruebas de ingeniería fechadas y un modelo anónimo en evaluación que apuntan en la misma dirección: el lanzamiento está cerca y hay un Qwen sin anunciar testeándose bajo nombre en clave.
 
 Este artículo separa lo confirmado de los bulos. Cada afirmación lleva su fuente y su fecha, para que puedas comprobarlas tú mismo.
+
+## Actualización del 29 de noviembre
+
+Alibaba abrió el acceso general a Qwen4-Max el 16 de noviembre de 2026. Sus pesos son cerrados, así que solo se puede usar mediante la API de Alibaba. Cuando contamos el lanzamiento, Alibaba había anunciado modelos Qwen4 más pequeños con pesos abiertos, sin fecha ni tamaños. El precio y las especificaciones están en nuestro [artículo sobre Qwen4-Max](/blog/qwen-4-max-alibaba-precio-contexto-1m-que-significa-para-pymes).
+
+El resto del artículo describe la situación del 29 de octubre, cuando Kalmia era un modelo anónimo en pruebas de incógnito. Lo conservamos como registro de las pruebas y de los bulos.
 
 ---
 
@@ -3647,7 +3660,7 @@ Nuestra recomendación operativa:
 
 1. **No migres nada todavía.** Tus automatizaciones sobre Qwen3.8 siguen funcionando y el lanzamiento no las afecta.
 2. **Vigila el Qwen4-27B open-weights.** Es el candidato a modelo barato para servidores locales; con sus pesos publicados habrá que medirlo contra el 27B actual y contra GLM en los casos de uso reales de tu negocio, como hicimos en [nuestra comparativa de modelos abiertos](/blog/qwen-3-8-flash-vs-glm-5-3-flash-comparativa-modelos-abiertos-empresas).
-3. **Espera benchmarks verificados antes de gastar.** La fase de pruebas de incógnito (Kalmia) y los kernels preparados indican que la espera es corta, probablemente cuestión de semanas.
+3. **Espera benchmarks verificados antes de gastar.** Prueba cualquier modelo nuevo con tus propias tareas antes de llevarle una automatización.
 4. **Ignora los benchmarks filtrados.** Ninguno de los que circulan supera la verificación de fuente primaria.
 
 Una precisión que ahorra malentendidos: los 5-10 billones de parámetros que Alibaba menciona en su hoja de ruta pertenecen a Qwen4.5 y Qwen5, según la propia presentación de Apsara. Esa cifra no describe esta generación.
@@ -3668,7 +3681,7 @@ Las señales definitivas serán públicas y verificables: un repositorio Qwen/Qw
 
 ### ¿Cuándo sale Qwen 4?
 
-Alibaba no ha anunciado fecha. Los rastros de ingeniería (kernels de Intel para Qwen4-27B del 23 de octubre, configuración de T-Head para Qwen4.0-Max) y la evaluación del modelo anónimo Kalmia apuntan a un lanzamiento inminente, y alguna estimación apunta al 30 de octubre, pero ninguna fecha está confirmada por Alibaba.
+Qwen4-Max se abrió al público el 16 de noviembre de 2026. Cuando contamos ese lanzamiento, Alibaba no había dado fecha para los modelos Qwen4 pequeños con pesos abiertos.
 
 ### ¿Qué es el modelo "Kalmia"?
 
@@ -3676,23 +3689,24 @@ Un modelo anónimo detectado el 22 de octubre en un arena de evaluación a ciega
 
 ### ¿Es verdad que Qwen 4 ya está disponible con otro nombre?
 
-A medias. Lo disponible oficialmente es Qwen3.8-Flash-Next, que Qwen describe como vista previa de la arquitectura de Qwen 4, y el Qwen3.8-27B de la generación actual. Qwen 4 como familia (Max, Flash, Plus, 27B) sigue sin lanzar. El modelo anónimo en pruebas sugiere que Qwen 4 real se está evaluando, pero no está disponible.
+Qwen4-Max está disponible con su propio nombre en la API de Alibaba desde el 16 de noviembre de 2026. Aparte, Qwen describe el modelo abierto Qwen3.8-Flash-Next como una vista previa de la arquitectura de Qwen 4, pero no es Qwen 4.
 
 ### ¿Es cierto que Qwen 4 Max puntúa 53 en Artificial Analysis?
 
-No hay fuente primaria para esa cifra. No aparece en el leaderboard del evaluador ni en sus publicaciones, y la gráfica que circula tiene ediciones manuales. Hasta que Artificial Analysis publique la medición, ese número es un rumor.
+Cuando publicamos este artículo, el 29 de octubre, no había fuente primaria para esa cifra: no aparecía en el leaderboard del evaluador ni en sus publicaciones, y la gráfica que circulaba tenía ediciones manuales.
 
 ### ¿Debería esperar a Qwen 4 para montar IA local en mi empresa?
 
-Depende del caso de uso. Si necesitas capacidad local ahora, el Qwen3.8-27B (Apache) y el Qwen3.8-Flash-Next funcionan hoy en hardware modesto. Si tu proyecto admite unas semanas de espera, el Qwen4-27B open-weights puede mejorar la relación capacidad-coste, y el momento de decidir será con benchmarks verificados y pesos descargables sobre la mesa.
+Depende del caso de uso. Qwen4-Max tiene los pesos cerrados, así que no puede ejecutarse en tu servidor. Si necesitas IA local ahora, Qwen3.8-27B (Apache) es un modelo que ya puedes descargar. Decide sobre los Qwen4 pequeños cuando estén publicados sus pesos y haya benchmarks verificables.
         `.trim(),
     },
     // ARTÍCULO EN: Qwen 4, the ghost model Kalmia and the hoaxes (29 OCTOBER 2026)
     {
         slug: "qwen-4-codename-kalmia-confirmed-facts-rumors-2026",
-        title: "Qwen 4 Is Being Tested Under a Codename: Facts vs Rumors",
-        description: "Qwen 4 is being tested under a codename: 'Kalmia' passes the tokenizer test and kernel code points to an imminent launch. Facts, hoaxes, and what SMEs should expect.",
+        title: "Qwen 4 Stealth Test (Kalmia) and Release Date: Update",
+        description: "Update: Qwen4-Max opened to general access on November 16, with closed weights. What the Kalmia stealth model showed, and what was only rumor.",
         date: "2026-10-29",
+        updatedAt: "2026-11-29",
         author: "IA4PYMES",
         readingTime: "9 min",
         category: "Technology",
@@ -3703,6 +3717,12 @@ Depende del caso de uso. Si necesitas capacidad local ahora, el Qwen3.8-27B (Apa
 If you have read that Qwen 4 already shipped under a different name, you read half the truth. Alibaba confirmed on September 22 that its next model generation is in training, with no official release date. Since then, three dated pieces of engineering evidence and one anonymous model in evaluation have pointed the same direction: the launch is close, and an unannounced Qwen is being tested under a codename.
 
 This article separates confirmed facts from hoaxes. Every claim carries its source and date so you can check them yourself.
+
+## Update, November 29
+
+Alibaba opened general access to Qwen4-Max on November 16, 2026. Its weights are closed, so it is only available through Alibaba's API. When we covered the launch, Alibaba had said that smaller Qwen4 models with open weights were coming, with no date or sizes. Price and specifications are in our [Qwen4-Max article](/en/blog/qwen-4-max-alibaba-price-1m-context-what-it-means-for-smes).
+
+The rest of this article describes the situation on October 29, when Kalmia was an anonymous model in stealth testing. It is kept as a record of the evidence and the hoaxes.
 
 ---
 
@@ -3778,7 +3798,7 @@ Our operational recommendation:
 
 1. **Don't migrate anything yet.** Your automations on Qwen3.8 keep working, and the launch does not affect them.
 2. **Watch the Qwen4-27B open-weights.** It is the leading candidate for cheap local-server models; once its weights publish, measure it against the current 27B and GLM on your actual business use cases, as we did in [our open-model comparison](/en/blog/qwen-3-8-flash-vs-glm-5-3-flash-technical-comparison-enterprise-models).
-3. **Wait for verified benchmarks before spending.** The stealth-testing phase (Kalmia) and the prepared kernels indicate a short wait, likely a matter of weeks.
+3. **Wait for verified benchmarks before spending.** Test any new model on your own tasks before moving an automation to it.
 4. **Ignore leaked benchmarks.** None of the circulating ones survives primary-source verification.
 
 One clarification that saves confusion: the 5-10 trillion parameters Alibaba mentions in its roadmap belong to Qwen4.5 and Qwen5, per the Apsara presentation itself. That figure does not describe this generation.
@@ -3799,7 +3819,7 @@ The definitive signals will be public and checkable: a Qwen/Qwen4-* repository o
 
 ### When does Qwen 4 come out?
 
-Alibaba has not announced a date. The engineering traces (Intel kernels for Qwen4-27B dated October 23, T-Head's configuration for Qwen4.0-Max) and the evaluation of the anonymous Kalmia model point to an imminent launch, and one estimate targets October 30, but Alibaba has confirmed no date.
+Qwen4-Max opened to general access on November 16, 2026. When we covered that launch, Alibaba had given no date for the smaller open-weight Qwen4 models.
 
 ### What is the "Kalmia" model?
 
@@ -3807,15 +3827,15 @@ An anonymous model detected on October 22 on a blind evaluation arena. A tokeniz
 
 ### Is Qwen 4 already available under another name?
 
-Partly. What is officially available is Qwen3.8-Flash-Next, which Qwen describes as a preview of the Qwen 4 architecture, plus the current generation's Qwen3.8-27B. The Qwen 4 family (Max, Flash, Plus, 27B) has not launched. The anonymous model in testing suggests the real Qwen 4 is being evaluated, but it is not available.
+Qwen4-Max is available under its own name through Alibaba's API since November 16, 2026. Separately, Qwen describes the open model Qwen3.8-Flash-Next as an early preview of the Qwen 4 architecture; it is not Qwen 4.
 
 ### Is it true that Qwen 4 Max scores 53 on Artificial Analysis?
 
-There is no primary source for that figure. It does not appear on the evaluator's leaderboard or posts, and the circulating chart contains manual edits. Until Artificial Analysis publishes the measurement, that number is a rumor.
+When this article was published on October 29, there was no primary source for that figure: it was not on the evaluator's leaderboard or posts, and the circulating chart had manual edits.
 
 ### Should I wait for Qwen 4 to set up local AI in my business?
 
-It depends on the use case. If you need local capability now, the Qwen3.8-27B (Apache) and Qwen3.8-Flash-Next run today on modest hardware. If your project can wait a few weeks, the open-weights Qwen4-27B may improve the capability-cost ratio, and the moment to decide will be with verified benchmarks and downloadable weights on the table.
+It depends on the use case. Qwen4-Max has closed weights, so it cannot run on your own server. If you need local AI now, Qwen3.8-27B (Apache) is a model you can already download. Decide on smaller Qwen4 models once their weights and verifiable benchmarks are available.
         `.trim(),
     },
     // ARTÍCULO ES: El 47% de los consumidores pregunta a la IA qué negocio elegir (27 OCTUBRE 2026)
@@ -24295,9 +24315,10 @@ Sea cual sea tu elección, la adopción de agentes de desarrollo open-source es 
     },
     {
         slug: "pi-coding-agent-vs-opencode-vs-aider",
-        title: "Pi vs OpenCode vs Aider: Who Wins in 2026?",
-        description: "Pi, OpenCode and Aider compared: local LLM support, token costs, LSP diagnostics and Git workflows — with a clear verdict for SME dev teams.",
+        title: "Pi vs OpenCode vs Aider: Which One to Choose in 2026",
+        description: "Pi vs OpenCode, Aider vs Pi and OpenCode vs Aider, answered one by one: Git workflow, working modes, context handling and local models.",
         date: "2026-06-18",
+        updatedAt: "2026-11-29",
         author: "IA4PYMES",
         readingTime: "9 min",
         category: "Technology",
@@ -24310,6 +24331,20 @@ The recent acquisition of proprietary tools like Cursor by large tech conglomera
 In this context, **digital sovereignty** has become a strategic priority. Open-Source AI agentic coding assistants run locally or via controlled APIs have emerged as the only real alternative for maintaining security and control.
 
 In this detailed technical comparison, we analyze the three leading open-source giants for the terminal: **Pi Coding Agent**, **OpenCode**, and **Aider**. Discover which one best fits your SME's needs.
+
+## Quick answers, pair by pair
+
+### Pi vs OpenCode
+
+Pick Pi if you want a small tool with four core functions that leaves your Git flow alone. Pick OpenCode if you want a richer terminal interface with a Plan mode, which is read-only, and a Build mode that applies the edits.
+
+### Aider vs Pi
+
+Aider commits the AI's changes to Git automatically, with a descriptive message. In this comparison, Pi leaves commits to the developer and adds capabilities through skills.
+
+### OpenCode vs Aider
+
+OpenCode is the option for a Plan and Build workflow. Aider is the option when the team wants a commit for every change and a repository map for large codebases.
 
 ---
 
@@ -24919,9 +24954,10 @@ Pi Coding Agent demuestra que la comunidad de código abierto es capaz de compet
     },
     {
         slug: "pi-coding-agent-open-source-alternative-claude-code",
-        title: "Pi Coding Agent vs Claude Code: Free & Open Source",
-        description: "Pi Coding Agent runs Claude Code-style workflows on local or open-weight LLMs — free, private and model-agnostic, cutting token costs by 90%.",
+        title: "Is Pi Coding Agent Free? Open-Source Claude Code Alternative",
+        description: "Pi is open source under the MIT license. What is free, what you still pay for with commercial APIs, and how it compares with Claude Code.",
         date: "2026-06-14",
+        updatedAt: "2026-11-29",
         author: "IA4PYMES",
         readingTime: "8 min",
         category: "Technology",
@@ -24936,6 +24972,10 @@ If your SME develops proprietary software, uploading your intellectual property 
 This is where **Pi Coding Agent** (also known simply as **Pi**) comes in—one of the best open-source alternatives on the market. This terminal-based programming agent, maintained by the \`@earendil-works\` organization on GitHub, proves that you do not need to rely on closed corporate licenses to have an extremely powerful programming assistant.
 
 In this technical analysis and review, we explain what makes Pi Coding Agent so special and why it holds its own against Claude Code.
+
+## Is Pi coding agent free
+
+Pi is open source under the MIT license, according to its [GitHub repository](https://github.com/earendil-works/pi). Model usage is a separate matter. If you connect a commercial API or subscription, that provider's pricing applies. If you run a local model through Ollama or Llama.cpp, there is no per-token bill, but you still need hardware that can run it.
 
 ---
 
@@ -35560,14 +35600,17 @@ En **IA4PYMES** seguimos implementando siempre el motor más potente para el cas
     },
     {
         slug: "skills-programacion-ia-claude-cursor",
-        title: "Skills en Claude Code y Cursor: guía práctica 2026",
-        description: "Qué son las Agent Skills, cómo instalarlas en Claude Code y Cursor desde skills.sh y cómo usarlas para programar con IA como un profesional.",
+        title: "Qué es una skill en IA y cómo usarla en Claude Code y Cursor",
+        description: "Una skill es un paquete de instrucciones, normalmente un archivo SKILL.md, que enseña a un agente de IA a hacer una tarea. Cómo instalarlas y usarlas.",
         date: "2026-03-03",
+        updatedAt: "2026-11-29",
         author: "IA4PYMES",
         readingTime: "7 min",
         category: "Formación IA",
         image: "/blog/skills-programacion-ia.jpeg",
         content: `
+Una skill de IA (Agent Skill) es un paquete de instrucciones, reglas y contexto, normalmente en un archivo llamado SKILL.md, que le indica a un agente de programación cómo hacer una tarea concreta.
+
 Si estás usando herramientas como Cursor, Claude Code, GitHub Copilot o Windsurf para programar, seguro que te has encontrado con este problema: la IA es muy lista, pero a veces usa versiones antiguas de librerías, inventa funciones que no existen (alucinaciones) o programa con un estilo que no es el tuyo.
 
 ¿La solución? Tienes que estar corrigiéndole con *prompts* eternos en cada chat. 
