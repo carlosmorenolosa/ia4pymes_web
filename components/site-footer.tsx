@@ -6,7 +6,7 @@ type FooterLang = "es" | "en"
 
 /**
  * The home page footer for pages other than the home. Markup and classes are a
- * faithful copy of the footer inlined in `app/page.tsx` (ES) and `app/en/page.tsx`
+ * faithful copy of the footer inlined in `app/(es)/page.tsx` (ES) and `app/(en)/en/page.tsx`
  * (EN). Section links are absolute (`/#faq`, `/en#faq`) because these pages do
  * not contain those sections. The home pages keep their own inline footer.
  */

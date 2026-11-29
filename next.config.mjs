@@ -12,6 +12,8 @@ const nextConfig = {
   productionBrowserSourceMaps: true,
   experimental: {
     optimizePackageImports: ['lucide-react'],
+    // Required because each language has its own root layout.
+    globalNotFound: true,
   },
   turbopack: {
     resolveAlias: {

@@ -1,4 +1,6 @@
+import type React from "react"
 import type { Metadata } from "next"
+import { RootDocument } from "@/components/root-document"
 
 export const metadata: Metadata = {
   title: "IA4PYMES | Custom AI Software Development for SMEs in Spain",
@@ -27,6 +29,11 @@ export const metadata: Metadata = {
   authors: [{ name: "IA4PYMES" }],
   creator: "IA4PYMES",
   publisher: "IA4PYMES",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   metadataBase: new URL("https://ia4pymes.tech"),
   alternates: {
     canonical: "https://ia4pymes.tech/en",
@@ -76,5 +83,5 @@ export const metadata: Metadata = {
 }
 
 export default function EnLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return <RootDocument lang="en">{children}</RootDocument>
 }

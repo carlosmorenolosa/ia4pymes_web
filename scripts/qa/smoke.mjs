@@ -168,6 +168,7 @@ async function visitEachPage(browser, base) {
       const metaDescription = document.querySelector('meta[name="description"]')
       const title = document.title
       return {
+        lang: document.documentElement.lang,
         desc: metaDescription ? metaDescription.getAttribute("content") || "" : "",
         titleLength: title.length,
         h1: h1 ? h1.innerText.replace(/\s+/g, " ").trim() : "",
@@ -180,6 +181,8 @@ async function visitEachPage(browser, base) {
     })
 
     record(res && res.status() === 200, `${path} responde 200`, res ? String(res.status()) : "sin respuesta")
+    const expectedLang = path === "/en" || path.startsWith("/en/") ? "en" : "es"
+    record(info.lang === expectedLang, `${path} declara su idioma`, `lang="${info.lang}"`)
     record(info.h1.length > 0, `${path} entrega su h1 en el HTML`, info.h1.slice(0, 48))
     if (path === "/" || path === "/en") {
       record(info.sections.length >= 5, `${path} entrega sus secciones`, `${info.sections.length} secciones`)
