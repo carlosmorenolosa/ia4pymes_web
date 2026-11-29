@@ -309,6 +309,7 @@ to{top:100%}
 /* Heading icons share the accent class: keep them out of the gradient text clip. */
 .pg.pg-legal main h2 > span.text-blue-600{margin:0;padding:0;color:#1D4ED8;background:linear-gradient(135deg,#EFF4FF,#DBE6FE);-webkit-background-clip:border-box;background-clip:border-box;box-shadow:none}
 .pg .pg-doc :is(.pl-13,.ml-13){overflow-wrap:anywhere}
+.pg .pg-doc table{overflow-wrap:normal;word-break:normal;min-width:34rem;font-size:16px}
 .pg .svc-card{transition:box-shadow .2s,border-color .2s}
 .pg a:hover > .svc-card,.pg a.svc-card:hover{border-color:#93B4F8;box-shadow:0 18px 44px -18px rgba(30,58,160,.38)}
 .pg :is(a,button):focus-visible{outline:2px solid #2563EB;outline-offset:3px}

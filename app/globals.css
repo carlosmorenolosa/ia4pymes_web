@@ -294,6 +294,7 @@ body.calendly-hover .custom-cursor {
 .blog-article-content li > p { margin-bottom: 0.6rem; }
 .blog-article-content li::marker { color: #2563eb; font-weight: 600; }
 .blog-article-content strong { font-weight: 700; color: #0f172a; }
+.blog-article-content a strong { color: inherit; }
 .blog-article-content a { color: #1d4ed8; font-weight: 500; text-decoration: underline; text-decoration-color: #93b4f8; text-underline-offset: 4px; }
 .blog-article-content a:hover { text-decoration-color: currentColor; }
 .blog-article-content blockquote { margin: 2.5rem 0; padding: 1.5rem 1.75rem; border-radius: 1.25rem; background: linear-gradient(135deg, #eff4ff, #dbe6fe); color: #1e293b; }
