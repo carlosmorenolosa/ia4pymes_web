@@ -1,8 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Plus, Minus, ArrowRight } from "lucide-react"
-import Link from "next/link"
+import { Plus, Minus } from "lucide-react"
 
 /**
  * FAQ accordion for service pages. Same markup and classes as the home
@@ -14,17 +13,11 @@ export function ServiceFaq({
   headingHighlight,
   subtitle,
   items,
-  ctaQuestion,
-  ctaLabel,
-  ctaHref,
 }: {
   headingLead: string
   headingHighlight: string
   subtitle: string
   items: { question: string; answer: string }[]
-  ctaQuestion: string
-  ctaLabel: string
-  ctaHref: string
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
@@ -38,7 +31,7 @@ export function ServiceFaq({
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">{subtitle}</p>
         </div>
 
-        <div className="space-y-4 mb-12">
+        <div className="space-y-4">
           {items.map((faq, index) => {
             const isOpen = openIndex === index
             return (
@@ -74,16 +67,6 @@ export function ServiceFaq({
           })}
         </div>
 
-        <div className="text-center">
-          <p className="text-slate-600 mb-6 font-medium max-w-[70ch] mx-auto">{ctaQuestion}</p>
-          <Link
-            href={ctaHref}
-            className="inline-flex items-center bg-blue-600 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 cursor-pointer"
-          >
-            {ctaLabel}
-            <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </section>
   )

@@ -1,8 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { motion } from "framer-motion"
-import { Calendar, Clock, ShieldCheck, HelpCircle, Check, Sparkles } from "lucide-react"
+import { ShieldCheck, HelpCircle } from "lucide-react"
 import Link from "next/link"
 import { CalIframeEmbed } from "./cal-iframe-embed"
 
@@ -11,22 +10,11 @@ const i18n = {
     heading: "Consultoría de IA: Diseña tu ",
     headingHighlight: "Hoja de Ruta",
     headingSuffix: " para PYMEs",
-    subtitle: "Reserva una sesión estratégica de 60 minutos con nuestros ingenieros. Analizamos la viabilidad técnica de tu empresa y trazamos un plano arquitectónico de desarrollo y el ROI calculado antes de escribir código.",
-    includedHeading: "¿Qué definimos en la sesión?",
-    included1Title: "1. Arquitectura y Viabilidad",
-    included1Desc: "Analizamos la viabilidad del proyecto y diseñamos la arquitectura técnica ideal (servidores, LLMs, integraciones de datos) para tus necesidades.",
-    included2Title: "2. Componentes y Tecnologías",
-    included2Desc: "Especificamos qué componentes técnicos, APIs y modelos de IA (locales o en la nube) son los más rentables y eficientes para desplegar.",
-    included3Title: "3. Estimación y Roadmap",
-    included3Desc: "Te entregamos un plan de desarrollo con una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
-    guarantee1Title: "Garantía de Reembolso en Proyecto",
-    guarantee1Desc: (
-      <span>
-        Si decides contratar el desarrollo e implementación del proyecto de IA con nosotros, <strong className="font-bold text-slate-900">te descontamos el 100% de la consultoría (361,79€)</strong> del presupuesto final. La sesión te saldrá completamente gratis.
-      </span>
-    ),
+    subtitle: "Una videollamada de 60 minutos con quien desarrolla: viabilidad, arquitectura y una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o con nosotros.",
+    guarantee1Title: "Se descuenta si desarrollas con nosotros",
+    guarantee1Desc: "Si después contratas el desarrollo, te descontamos el 100% de la sesión (361,79 €) del presupuesto final.",
     guarantee2Title: "Garantía de Viabilidad de 15 Minutos",
-    guarantee2Desc: "Si en los primeros 15 minutos de la videollamada vemos que tu negocio no se puede beneficiar directamente de la IA, cancelamos la sesión y te reembolsamos el 100% del importe de inmediato. Sin explicaciones.",
+    guarantee2Desc: "Si en los primeros 15 minutos de la videollamada vemos que tu negocio no se puede beneficiar directamente de la IA, cancelamos la sesión y te reembolsamos el 100% del importe.",
     priceTitle: "Precio de la Sesión",
     price: "299 €",
     plusVat: "+ IVA",
@@ -41,22 +29,11 @@ const i18n = {
     heading: "AI Consulting: Design Your ",
     headingHighlight: "AI Roadmap",
     headingSuffix: " for SMEs",
-    subtitle: "Book a 60-minute strategic session with our engineers. We analyze your company's technical feasibility and map out a custom development architecture and the ROI calculated before we write code.",
-    includedHeading: "What do we define in the session?",
-    included1Title: "1. Architecture & Feasibility",
-    included1Desc: "We analyze project feasibility and design the ideal technical architecture (servers, LLMs, data integrations) for your needs.",
-    included2Title: "2. Components & Stack",
-    included2Desc: "We specify which technical components, APIs, and AI models (local or cloud-based) are the most cost-effective and efficient to deploy.",
-    included3Title: "3. Estimation & Roadmap",
-    included3Desc: "We deliver a development plan with an estimate of phases and costs. You decide whether to build it yourself or have us build it.",
-    guarantee1Title: "Project Refund Guarantee",
-    guarantee1Desc: (
-      <span>
-        If you decide to hire the development and implementation of the AI project with us, <strong className="font-bold text-slate-900">we deduct 100% of the consultancy cost (361.79€)</strong> from the final budget. The session is completely free.
-      </span>
-    ),
+    subtitle: "A 60-minute video call with the people who build: feasibility, architecture and an estimate of phases and costs. You decide whether to build it yourself or with us.",
+    guarantee1Title: "Deducted if you build with us",
+    guarantee1Desc: "If you then hire us for development, we deduct 100% of the session (361.79 €) from the final budget.",
     guarantee2Title: "15-Minute Viability Guarantee",
-    guarantee2Desc: "If in the first 15 minutes of the video call we see that your business cannot benefit from AI, we cancel the session and refund 100% of the cost immediately. No questions asked.",
+    guarantee2Desc: "If in the first 15 minutes of the video call we see that your business cannot benefit from AI, we cancel the session and refund 100% of the cost.",
     priceTitle: "Session Price",
     price: "299 €",
     plusVat: "+ VAT",
@@ -125,44 +102,11 @@ export function ConsultingSection({ lang = "es" }: { lang?: "es" | "en" }) {
               </p>
             </div>
 
-            <div className="bg-slate-50 rounded-[2rem] p-6 sm:p-8 space-y-6">
-              <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                <Clock className="w-5 h-5 text-blue-600" />
-                {t.includedHeading}
-              </h3>
-              
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3 justify-center lg:justify-start text-left">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 mt-0.5">
-                    <Check className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <strong className="text-slate-900 block">{t.included1Title}</strong>
-                    <span className="text-slate-600 text-base">{t.included1Desc}</span>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3 justify-center lg:justify-start text-left">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 mt-0.5">
-                    <Check className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <strong className="text-slate-900 block">{t.included2Title}</strong>
-                    <span className="text-slate-600 text-base">{t.included2Desc}</span>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3 justify-center lg:justify-start text-left">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 mt-0.5">
-                    <Check className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <strong className="text-slate-900 block">{t.included3Title}</strong>
-                    <span className="text-slate-600 text-base">{t.included3Desc}</span>
-                  </div>
-                </li>
-              </ul>
-              <Link href={t.detailsHref} className="inline-block text-blue-600 hover:text-blue-700 text-base font-bold transition-colors">
-                {t.detailsLabel}
-              </Link>
+            <div className="flex flex-wrap items-baseline justify-center lg:justify-start gap-x-3 gap-y-1">
+              <span className="sr-only">{t.priceTitle}</span>
+              <span className="text-3xl sm:text-5xl font-black text-slate-900">{t.price}</span>
+              <span className="text-xl font-bold text-slate-600">{t.plusVat}</span>
+              <span className="text-base text-slate-600">{t.totalVat}</span>
             </div>
 
             <div className="space-y-4">
@@ -187,6 +131,9 @@ export function ConsultingSection({ lang = "es" }: { lang?: "es" | "en" }) {
               </div>
             </div>
 
+            <Link href={t.detailsHref} className="inline-block text-blue-600 hover:text-blue-800 text-base font-bold hover:underline">
+              {t.detailsLabel}
+            </Link>
           </div>
 
           <div id="cal-booking-widget-container" className="lg:col-span-6 w-full relative">
@@ -203,16 +150,6 @@ export function ConsultingSection({ lang = "es" }: { lang?: "es" | "en" }) {
               </div>
             </div>
 
-            <div className="flex flex-col items-center text-center mt-8 lg:mt-12">
-              <div>
-                <span className="text-base font-semibold text-slate-500 blockr">{t.priceTitle}</span>
-                <div className="flex items-baseline justify-center gap-2">
-                  <span className="text-3xl sm:text-5xl font-black text-slate-900">{t.price}</span>
-                  <span className="text-xl font-bold text-slate-500">{t.plusVat}</span>
-                </div>
-                <span className="text-xs text-slate-500 block mt-1">{t.totalVat}</span>
-              </div>
-            </div>
           </div>
 
         </div>

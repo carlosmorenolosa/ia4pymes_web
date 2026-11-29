@@ -201,7 +201,7 @@ async function checkSearchCopy(base) {
       const block = html.match(/aria-labelledby="process-heading".*?<\/section>/s)?.[0] ?? ""
       steps.push(...[...block.matchAll(/<h[23][^>]*>(.*?)<\/h[23]>/gs)].map((m) => m[1].replace(/<[^>]+>/g, "")))
     }
-    record(steps.length === 16 && new Set(steps).size === 16, `los servicios (${lang}) tienen un proceso propio`, `${new Set(steps).size} de ${steps.length} títulos distintos`)
+    record(steps.length === 12 && new Set(steps).size === 12, `los servicios (${lang}) tienen un proceso propio`, `${new Set(steps).size} de ${steps.length} títulos distintos`)
   }
 }
 
@@ -234,6 +234,36 @@ async function checkConsistency(base) {
     record(!schemas.some((x) => ["LocalBusiness", "ProfessionalService"].includes(x["@type"]) || x.potentialAction), `${path} no repite la entidad ni declara un buscador inexistente`)
     const faq = schemas.find((x) => x["@type"] === "FAQPage")?.mainEntity ?? []
     record(faq.length === 9 && (html.match(/<h3[^>]*><button/g) || []).length === 9, `${path} tiene sus 9 preguntas como encabezados`, String(faq.length))
+  }
+}
+
+/** The pages must stay light: no repeated blocks, and never the whole blog in the browser bundle. */
+async function checkWeight(browser, base) {
+  console.log("\n=== Peso y ruido ===")
+  for (const path of ["/", "/en", "/agentes-ia-empresas", "/en/ai-agents-for-business"]) {
+    const page = await browser.newPage({ viewport: VIEWPORT_DESKTOP })
+    let largest = 0
+    const pending = []
+    page.on("response", (res) => {
+      if (res.request().resourceType() === "script" && res.url().startsWith(base)) {
+        pending.push(res.body().then((b) => { largest = Math.max(largest, b.length) }).catch(() => {}))
+      }
+    })
+    await page.goto(base + path, { waitUntil: "load" })
+    for (let i = 0; i < 24; i++) {
+      await page.evaluate(() => scrollBy(0, 800))
+      await page.waitForTimeout(80)
+    }
+    await page.waitForTimeout(1000)
+    await Promise.all(pending)
+    record(largest > 0 && largest < 1_000_000, `${path} no descarga el blog entero`, `mayor script: ${Math.round(largest / 1024)} KB sin comprimir`)
+    await page.close()
+  }
+  for (const path of ["/", "/en"]) {
+    const html = await (await fetch(base + path)).text()
+    record(!html.includes('id="newsletter"') && html.includes('href="https://newsletter.ia4pymes.tech"'), `${path} deja la newsletter solo en el pie`)
+    record(!html.includes("#newsletter"), `${path} no enlaza una sección retirada`)
+    record(/Hablas directamente con quien programa|You talk directly to the people who code/.test(html), `${path} dice con quién se trata`)
   }
 }
 
@@ -547,6 +577,7 @@ try {
   await runGroup("redirecciones", () => checkRedirects(server.base))
   await runGroup("textos", () => checkSearchCopy(server.base))
   await runGroup("coherencia", () => checkConsistency(server.base))
+  await runGroup("peso", () => checkWeight(browser, server.base))
   await runGroup("sitemap", () => checkSitemap(server.base))
   await runGroup("enlaces de artículos", () => checkPostLinks(server.base))
   await runGroup("páginas y enlaces", () => visitEachPage(browser, server.base))

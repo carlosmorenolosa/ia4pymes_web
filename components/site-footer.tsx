@@ -34,7 +34,7 @@ const COPY = {
       { href: "/#que-hacemos", label: "Sobre nosotros" },
       { href: "/#faq", label: "Preguntas Frecuentes" },
       { href: "/#consultoria", label: "Reservar Consultoría" },
-      { href: "/#newsletter", label: "Newsletter Semanal" },
+      { href: "https://newsletter.ia4pymes.tech", label: "Newsletter Semanal" },
     ],
     legalTitle: "Legal",
     legal: [
@@ -69,7 +69,7 @@ const COPY = {
       { href: "/en#what-we-do", label: "About Us" },
       { href: "/en#faq", label: "FAQ" },
       { href: "/en#consultoria", label: "Book Consultation" },
-      { href: "/en#newsletter", label: "Weekly Newsletter" },
+      { href: "https://newsletter.ia4pymes.tech", label: "Weekly Newsletter" },
     ],
     legalTitle: "Legal",
     legal: [

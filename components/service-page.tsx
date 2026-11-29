@@ -1,11 +1,12 @@
 import Link from "next/link"
 import { ArrowRight, CheckCircle, Check, ShieldCheck, Wallet } from "lucide-react"
 import { HomeHeader } from "@/components/home-header"
+import { CompactSteps } from "@/components/compact-steps"
 import { FadeIn } from "@/components/fade-in"
 import { AnchorLink } from "@/components/anchor-link"
 import { ServiceFaq } from "@/components/service-faq"
 import { SiteFooter } from "@/components/site-footer"
-import { getService, PROCESS_STEPS, SERVICE_UI, SERVICES, type ServiceId, type ServiceCard, type ServiceContent } from "@/lib/services-data"
+import { getService, SERVICE_UI, SERVICES, type ServiceId, type ServiceCard, type ServiceContent } from "@/lib/services-data"
 import "@/components/home-redesign/home-redesign.css"
 
 /*
@@ -153,61 +154,16 @@ export function ServicePage({ service }: { service: ServiceContent }) {
           </section>
         ) : null}
 
-        {/* How we work: same markup as the home methodology, with text of its own */}
-        <section className="py-16 sm:py-24 bg-white overflow-hidden" aria-labelledby="process-heading">
-          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-            <FadeIn delay={0.1}>
-              <header className="text-center mb-10 sm:mb-14">
-                <h2 id="process-heading" className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-6">
-                  {process.headingLead} <span className="text-blue-600">{process.headingHighlight}</span>
-                </h2>
-                <p className={SECTION_LEAD_CLASS}>{process.intro}</p>
-              </header>
-            </FadeIn>
-
-            <div className="max-w-4xl mx-auto space-y-10 sm:space-y-14 relative">
-              {process.steps.map((content, index, array) => {
-                const { step, icon: Icon } = PROCESS_STEPS[index]
-                return (
-                  <FadeIn key={step} delay={0.2 + index * 0.15}>
-                    <article className="group relative">
-                      <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center md:items-start text-center md:text-left">
-                        <div className="flex flex-col items-center md:items-start shrink-0">
-                          <span
-                            aria-hidden="true"
-                            className="text-6xl sm:text-6xl font-black text-blue-600 mb-2 leading-none group-hover:text-blue-700 transition-colors duration-500"
-                          >
-                            {step}
-                          </span>
-                          <div className="mb-4 text-blue-600">
-                            <Icon className="w-6 h-6" aria-hidden="true" />
-                          </div>
-                        </div>
-
-                        <div className="flex-grow pt-2">
-                          <h3 className="text-xl sm:text-3xl font-bold text-slate-900 mb-4 tracking-tight">{content.title}</h3>
-                          <p className="text-xl sm:text-xl text-slate-600 leading-relaxed max-w-2xl mb-6">{content.description}</p>
-                          <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-lg group-hover:bg-blue-50 transition-colors duration-300">
-                            <CheckCircle className="w-4 h-4 text-blue-600" aria-hidden="true" />
-                            <span className="text-base font-semibold text-slate-700 group-hover:text-blue-700">{content.benefit}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {index !== array.length - 1 && <div className="mt-16 sm:mt-24 border-b border-slate-100 w-full" />}
-                    </article>
-                  </FadeIn>
-                )
-              })}
+        {process ? (
+          <section className="py-16 sm:py-24 bg-white overflow-hidden" aria-labelledby="process-heading">
+            <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+              <FadeIn delay={0.1}>
+                <SectionHeader id="process-heading" lead={process.headingLead} highlight={process.headingHighlight} intro={process.intro} />
+                <CompactSteps steps={process.steps} />
+              </FadeIn>
             </div>
-
-            <FadeIn delay={0.6}>
-              <div className="mt-12 sm:mt-16 text-center">
-                <PrimaryCta href={ui.cta.href} label={ui.cta.label} />
-              </div>
-            </FadeIn>
-          </div>
-        </section>
+          </section>
+        ) : null}
 
         {/* Pricing and timelines: home stat cards + consulting-section guarantee and list styles */}
         <section className="py-16 sm:py-24 bg-white relative" aria-labelledby="service-pricing-heading">
@@ -309,9 +265,6 @@ export function ServicePage({ service }: { service: ServiceContent }) {
           headingHighlight={faq.headingHighlight}
           subtitle={faq.subtitle}
           items={faq.items}
-          ctaQuestion={ui.faqCtaQuestion}
-          ctaLabel={ui.cta.label}
-          ctaHref={ui.cta.href}
         />
 
         {/* Final CTA: same header and link styles as the home contact section */}

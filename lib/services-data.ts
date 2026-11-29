@@ -1,7 +1,6 @@
 import { TIMELINE } from "@/lib/timeline"
 import type { LucideIcon } from "lucide-react"
 import {
-  BarChart2,
   Briefcase,
   Calculator,
   Code,
@@ -62,7 +61,6 @@ export interface ServiceArticle {
 export interface ProcessStep {
   title: string
   description: string
-  benefit: string
 }
 
 export interface ServiceContent {
@@ -102,7 +100,7 @@ export interface ServiceContent {
   }
   /** Optional section for a specific search need of this service. */
   focus?: { headingLead: string; headingHighlight: string; text: string }
-  process: {
+  process?: {
     headingLead: string
     headingHighlight: string
     intro: string
@@ -132,13 +130,6 @@ export interface ServiceContent {
   }
 }
 
-/** Number and icon of each process step; the text belongs to each service. */
-export const PROCESS_STEPS = [
-  { step: "01", icon: BarChart2 },
-  { step: "02", icon: Code },
-  { step: "03", icon: Settings },
-] as const
-
 /** Strings shared by every service page in one language. */
 export const SERVICE_UI = {
   es: {
@@ -149,7 +140,6 @@ export const SERVICE_UI = {
     backHomeAria: "Volver a la página de inicio",
     cta: { label: "Reservar Consultoría", href: "/#consultoria" },
     readArticle: "Leer artículo",
-    faqCtaQuestion: "¿Tienes alguna otra duda?",
     offerName: "Consultoría inicial y hoja de ruta de IA",
     pricing: {
       stats: [
@@ -173,7 +163,6 @@ export const SERVICE_UI = {
     backHomeAria: "Back to the home page",
     cta: { label: "Book a Consultation", href: "/en#consultoria" },
     readArticle: "Read article",
-    faqCtaQuestion: "Have any other questions?",
     offerName: "Initial AI consultation and roadmap",
     pricing: {
       stats: [
@@ -309,19 +298,16 @@ const aiAgentsEs: ServiceContent = {
         title: "Elegimos qué consultas atenderá",
         description:
           "Revisamos qué preguntan tus clientes o tu equipo, por qué canal llegan y cuáles deben pasar siempre a una persona.",
-        benefit: "Alcance definido",
       },
       {
         title: "Conectamos tu información",
         description:
           "Preparamos la base de conocimiento con tus tarifas, catálogos y manuales, y conectamos el agente con tu calendario, tu CRM o tu ERP.",
-        benefit: "Responde con tus datos",
       },
       {
         title: "Lo publicamos en tus canales",
         description:
           "Ponemos el agente en WhatsApp, web, correo o teléfono, en la nube europea o en tus servidores, y revisamos sus respuestas.",
-        benefit: "En tus canales",
       },
     ],
   },
@@ -514,19 +500,16 @@ const aiAgentsEn: ServiceContent = {
         title: "We choose which enquiries it handles",
         description:
           "We review what your customers or team ask, which channel they use and which enquiries must always go to a person.",
-        benefit: "Defined scope",
       },
       {
         title: "We connect your information",
         description:
           "We prepare the knowledge base with your price lists, catalogs and manuals, and connect the agent to your calendar, CRM or ERP.",
-        benefit: "Answers from your data",
       },
       {
         title: "We publish it on your channels",
         description:
           "We put the agent on WhatsApp, web, email or phone, on European cloud or your own servers, and review its answers.",
-        benefit: "On your channels",
       },
     ],
   },
@@ -717,19 +700,16 @@ const customSoftwareEs: ServiceContent = {
         title: "Definimos qué debe hacer",
         description:
           "Recogemos quién lo va a usar, qué tareas cubre y con qué sistemas tiene que intercambiar datos.",
-        benefit: "Funciones acordadas",
       },
       {
         title: "Lo programamos y lo integramos",
         description:
           "Nuestro equipo interno escribe el código y lo conecta con Holded, Sage, Odoo o tu CRM.",
-        benefit: "Conectado a tus programas",
       },
       {
         title: "Lo entregamos con su código",
         description:
           "Lo ponemos en producción y te entregamos el código fuente, que pasa a ser propiedad de tu empresa.",
-        benefit: "El código es tuyo",
       },
     ],
   },
@@ -918,19 +898,16 @@ const customSoftwareEn: ServiceContent = {
         title: "We define what it must do",
         description:
           "We record who will use it, which tasks it covers and which systems it has to exchange data with.",
-        benefit: "Agreed features",
       },
       {
         title: "We code and integrate it",
         description:
           "Our in-house team writes the code and connects it to Holded, Sage, Odoo or your CRM.",
-        benefit: "Connected to your tools",
       },
       {
         title: "We deliver it with its source code",
         description:
           "We put it into production and hand over the source code, which becomes the property of your company.",
-        benefit: "You own the code",
       },
     ],
   },
@@ -1125,19 +1102,16 @@ const processAutomationEs: ServiceContent = {
         title: "Medimos el proceso actual",
         description:
           "Contamos los documentos, las horas y los pasos manuales, y cuantificamos el ahorro esperado antes de desarrollar.",
-        benefit: "Ahorro calculado antes",
       },
       {
         title: "Extraemos y validamos los datos",
         description:
           "Desarrollamos la lectura de facturas, albaranes, contratos o correos. Una persona valida en un clic los casos sensibles.",
-        benefit: "Validación humana",
       },
       {
         title: "Los registramos en tu ERP",
         description:
           "Conectamos el flujo con tus programas para que los datos validados lleguen sin volver a teclearlos.",
-        benefit: "Sin teclear dos veces",
       },
     ],
   },
@@ -1330,19 +1304,16 @@ const processAutomationEn: ServiceContent = {
         title: "We measure the current process",
         description:
           "We count documents, hours and manual steps, and quantify the expected saving before we build.",
-        benefit: "Saving calculated first",
       },
       {
         title: "We extract and validate the data",
         description:
           "We build the reading of invoices, delivery notes, contracts or emails. A person approves sensitive cases in one click.",
-        benefit: "Human approval",
       },
       {
         title: "We post it to your ERP",
         description:
           "We connect the workflow to your software so approved data arrives without being typed again.",
-        benefit: "No double entry",
       },
     ],
   },
@@ -1507,31 +1478,6 @@ const aiConsultingEs: ServiceContent = {
       },
     },
   },
-  process: {
-    headingLead: "Qué ocurre antes y después",
-    headingHighlight: "de la consultoría",
-    intro: "Los pasos desde que reservas hasta que decides qué hacer con el plan.",
-    steps: [
-      {
-        title: "Reservas tu videollamada",
-        description:
-          "Eliges día y hora en el calendario. Es una sesión de 60 minutos con nuestros ingenieros.",
-        benefit: "60 minutos",
-      },
-      {
-        title: "Comprobamos si es viable",
-        description:
-          "Si en los primeros 15 minutos vemos que tu negocio no se puede beneficiar de la IA, cancelamos y te reembolsamos el 100%.",
-        benefit: "Reembolso si no es viable",
-      },
-      {
-        title: "Decides con el plan en la mano",
-        description:
-          "Recibes una estimación de fases y costes. Puedes ejecutarlos con tu equipo o encargarnos el desarrollo, y entonces descontamos la sesión.",
-        benefit: "Sin obligación de seguir",
-      },
-    ],
-  },
   pricing: {
     headingLead: "Precio de la",
     headingHighlight: "consultoría de IA",
@@ -1690,31 +1636,6 @@ const aiConsultingEn: ServiceContent = {
         href: "/en/custom-software-development-smes",
       },
     },
-  },
-  process: {
-    headingLead: "What happens before and after",
-    headingHighlight: "the consultation",
-    intro: "The steps from booking to deciding what to do with the plan.",
-    steps: [
-      {
-        title: "You book your video call",
-        description:
-          "You choose a day and time in the calendar. It is a 60-minute session with our engineers.",
-        benefit: "60 minutes",
-      },
-      {
-        title: "We check whether it is viable",
-        description:
-          "If in the first 15 minutes we see that your business cannot benefit from AI, we cancel and refund 100%.",
-        benefit: "Refund if not viable",
-      },
-      {
-        title: "You decide with the plan in hand",
-        description:
-          "You receive an estimate of phases and costs. You can carry them out with your own team or have us build the project, and then we deduct the session fee.",
-        benefit: "No obligation to continue",
-      },
-    ],
   },
   pricing: {
     headingLead: "AI consulting",

@@ -20,6 +20,8 @@ import { HomeHero } from "@/components/home-redesign/home-hero"
 import { IntegrationsStrip } from "@/components/home-redesign/integrations-strip"
 import { ExamplesGallery } from "@/components/home-redesign/examples-gallery"
 import "@/components/home-redesign/home-redesign.css"
+import { CompactSteps } from "@/components/compact-steps"
+import { LatestArticles } from "@/components/latest-articles"
 import { FadeIn } from "@/components/fade-in"
 import { Counter } from "@/components/counter"
 import { AnchorLink } from "@/components/anchor-link"
@@ -32,10 +34,6 @@ import {
 } from "@/components/home-dynamic-imports"
 
 // SSR habilitado, contenido indexable por Google
-const LatestArticles = dynamic(() =>
-  import("@/components/latest-articles").then((mod) => mod.LatestArticles),
-  { loading: () => <div className="h-[400px] bg-slate-50/50 rounded-3xl animate-pulse" /> }
-)
 
 const FaqSection = dynamic(() =>
   import("@/components/faq-section").then((mod) => mod.FaqSection)
@@ -97,7 +95,7 @@ export default function Home() {
                   Servicios de <span className="text-blue-600">inteligencia artificial para pymes</span>
                 </h2>
                 <p className="max-w-3xl mx-auto text-base sm:text-xl lg:text-xl text-slate-600 px-4">
-                  Tres líneas de trabajo, un mismo equipo interno que escribe y mantiene el código: entregamos en producción, no presentaciones.
+                  Hablas directamente con quien programa tu proyecto. El mismo equipo lo diseña, lo desarrolla y lo mantiene.
                 </p>
               </header>
               <div className="grid md:grid-cols-3 gap-6 sm:gap-10 max-w-6xl mx-auto">
@@ -175,204 +173,30 @@ export default function Home() {
 
 
 
-        {/* Newsletter Section */}
-        <section
-          id="newsletter"
-          className="py-20 sm:py-32 relative overflow-hidden bg-transparent"
-          aria-labelledby="newsletter-heading"
-        >
-          {/* Aesthetic Background removed for pure white theme */}
-          <div className="absolute inset-0 bg-transparent pointer-events-none"></div>
-
-          <FadeIn>
-            <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-              <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-                
-                <div className="lg:col-span-7 text-center lg:text-left">
-                  <h2
-                    id="newsletter-heading"
-                    className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-6 leading-[1.1]"
-                  >
-                    Newsletter de IA: <span className="text-blue-600">Casos Prácticos para tu Empresa</span>
-                  </h2>
-                  
-                  <p className="text-xl sm:text-xl text-slate-600 max-w-2xl leading-relaxed mb-10 mx-auto lg:mx-0">
-                    Explicamos semanalmente cómo aplicar la Inteligencia Artificial y la automatización de procesos en situaciones operativas reales. Recibe herramientas y arquitecturas listas para implementar en tu negocio.
-                  </p>
-
-                  <ul className="space-y-5 text-slate-700 font-medium hidden sm:block text-xl">
-                    <li className="flex items-center justify-center lg:justify-start gap-4">
-                      <CheckCircle className="w-6 h-6 text-blue-600" />
-                      Casos de uso reales paso a paso
-                    </li>
-                    <li className="flex items-center justify-center lg:justify-start gap-4">
-                      <CheckCircle className="w-6 h-6 text-blue-600" />
-                      Automatizaciones listas para tu PYME
-                    </li>
-                    <li className="flex items-center justify-center lg:justify-start gap-4">
-                      <CheckCircle className="w-6 h-6 text-blue-600" />
-                      Herramientas que ahorran tiempo real
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="lg:col-span-5 relative mt-8 lg:mt-0">
-                  {/* Aesthetic Background removed for pure white theme */}
-                  
-                  <div className="bg-slate-50 rounded-[2.5rem] p-8 sm:p-12 relative overflow-hidden group">
-                    <h3 className="text-xl font-bold text-slate-900 mb-6 text-center tracking-tight flex items-center justify-center gap-2.5">
-                      <Mail className="w-5 h-5 text-blue-600 shrink-0" aria-hidden="true" />
-                      Suscríbete a la newsletter
-                    </h3>
-                    
-                    <div className="relative group/btn w-full mt-8 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-300">
-                      <div className="absolute -inset-1 bg-blue-600 rounded-lg blur opacity-30 group-hover/btn:opacity-75 transition duration-500"></div>
-                      <Link
-                        href="https://newsletter.ia4pymes.tech"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="relative flex items-center justify-center gap-3 w-full bg-blue-600 text-white font-bold py-5 px-8 rounded-lg hover:bg-blue-700 transition-all duration-300 text-xl sm:text-xl"
-                      >
-                        Suscribirse Ahora
-                        <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
-                      </Link>
-                    </div>
-                    
-                    <p className="text-slate-500 text-base mt-6 text-center italic max-w-[70ch] mx-auto">
-                      * Sin spam, solo contenido de alto valor<br className="hidden sm:block" /> técnico y estratégico.
-                    </p>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </FadeIn>
-        </section>
-
         {/* Process Section */}
         <section
           id="proceso"
           className="py-16 sm:py-24 bg-white overflow-hidden"
           aria-labelledby="process-heading"
         >
-            <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-              <FadeIn delay={0.1}>
-                <header className="text-center mb-10 sm:mb-14">
-                  <h2
-                    id="process-heading"
-                    className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-6"
-                  >
-                    Metodología en 3 Pasos: <span className="text-blue-600">Auditoría, Integración y Despliegue</span>
-                  </h2>
-                  <p className="max-w-3xl mx-auto text-base sm:text-xl lg:text-xl text-slate-600 px-4">
-                    Un proceso de ingeniería transparente diseñado para maximizar el retorno de inversión y blindar la privacidad de tus datos.
-                  </p>
-                </header>
-              </FadeIn>
-
-              <div
-                className="max-w-4xl mx-auto space-y-10 sm:space-y-14 relative"
-                itemScope
-                itemType="https://schema.org/HowTo"
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <FadeIn delay={0.1}>
+              <h2
+                id="process-heading"
+                className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-10 sm:mb-14 text-center"
               >
-                <meta itemProp="name" content="Proceso de desarrollo de IA para PYMES" />
-                <meta itemProp="description" content="Proceso de 3 pasos para crear herramientas de IA personalizadas" />
-
-                { [
-                  {
-                    icon: BarChart2,
-                    step: "01",
-                    title: "Auditoría Técnica y Diagnóstico de Fugas",
-                    description:
-                      "Estudiamos a fondo los flujos operativos de tu empresa para identificar cuellos de botella y cuantificar las horas desperdiciadas en tareas manuales que la IA puede automatizar.",
-                    benefit: "Fugas de Tiempo Cuantificadas",
-                  },
-                  {
-                    icon: Code,
-                    step: "02",
-                    title: "Arquitectura de Agentes e Integración ERP/CRM",
-                    description:
-                      "Diseñamos y desarrollamos agentes de IA privados conectando directamente con tus sistemas de gestión (ERP, CRM, bases de datos), con el retorno esperado calculado antes de empezar.",
-                    benefit: "Integración con tus sistemas",
-                  },
-                  {
-                    icon: Settings,
-                    step: "03",
-                    title: "Despliegue Privado y Escalado Continuo",
-                    description:
-                      "Implementamos la solución bajo los más estrictos estándares de privacidad de datos, monitorizando el rendimiento en tiempo real y optimizando los modelos periódicamente.",
-                    benefit: "Privacidad y Control Total",
-                  },
-                ].map((process, index, array) => {
-                  const IconComponent = process.icon
-                  return (
-                    <FadeIn key={index} delay={0.2 + index * 0.15}>
-                      <article
-                      className="group relative"
-                      itemProp="step"
-                      itemScope
-                      itemType="https://schema.org/HowToStep"
-                    >
-                      <meta itemProp="position" content={`${index + 1}`} />
-                      <meta itemProp="name" content={process.title} />
-                      <meta itemProp="text" content={process.description} />
-
-                      <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center md:items-start text-center md:text-left">
-                        {/* Step Indicator & Icon */}
-                        <div className="flex flex-col items-center md:items-start shrink-0">
-                          <span aria-hidden="true" className="text-6xl sm:text-6xl font-black text-blue-600 mb-2 leading-none group-hover:text-blue-700 transition-colors duration-500">
-                            {process.step}
-                          </span>
-                          <div className="mb-4 text-blue-600">
-                            <IconComponent className="w-6 h-6" />
-                          </div>
-                        </div>
-
-                        {/* Content */}
-                        <div className="flex-grow pt-2">
-                          <h3 className="text-xl sm:text-3xl font-bold text-slate-900 mb-4 tracking-tight">
-                            {process.title}
-                          </h3>
-                          <p className="text-xl sm:text-xl text-slate-600 leading-relaxed max-w-2xl mb-6">
-                            {process.description}
-                          </p>
-                          
-                          <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-lg group-hover:bg-blue-50 transition-colors duration-300">
-                            <CheckCircle className="w-4 h-4 text-blue-600" />
-                            <span className="text-base font-semibold text-slate-700 group-hover:text-blue-700">
-                              {process.benefit}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Divider logic */}
-                      {index !== array.length - 1 && (
-                        <div className="mt-16 sm:mt-24 border-b border-slate-100 w-full" />
-                      )}
-                    </article>
-                  </FadeIn>
-                )
-              })}
-              </div>
-
-              {/* Added CTA button here as requested */}
-              <FadeIn delay={0.6}>
-                <div className="mt-12 sm:mt-16 text-center">
-                  <AnchorLink
-                    href="/#consultoria"
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap tracking-tight rounded-lg font-bold transition-all duration-300 text-white bg-blue-600 border-blue-600 hover:bg-blue-700 px-6 sm:px-8 py-3 sm:py-4 text-base group"
-                  >
-                    <span>Reservar Consultoría</span>
-                    <ArrowRight
-                      className="w-4 sm:w-5 h-4 sm:h-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </AnchorLink>
-                </div>
-              </FadeIn>
-            </div>
-          </section>
+                Cómo trabajamos: <span className="text-blue-600">diagnóstico, integración y despliegue</span>
+              </h2>
+              <CompactSteps
+                steps={[
+                  { title: "Diagnóstico", description: "Medimos las horas que se van en tareas manuales y calculamos el retorno esperado." },
+                  { title: "Desarrollo e integración", description: "Programamos la solución y la conectamos con tu ERP, tu CRM y tus datos." },
+                  { title: "Despliegue y mantenimiento", description: "La ponemos en producción en la nube europea o en tus servidores, y la mantenemos." },
+                ]}
+              />
+            </FadeIn>
+          </div>
+        </section>
 
         {/* Success Cases Section */}
         <section
@@ -395,31 +219,6 @@ export default function Home() {
                 </p>
               </header>
 
-              {/* Stats Section - Premium Redesigned Cards */}
-              <div
-                className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 mb-16 sm:mb-24 max-w-5xl mx-auto px-4"
-                itemScope
-                itemType="https://schema.org/ItemList"
-              >
-                {[
-                  { value: 15, prefix: "", suffix: " min", label: "Garantía de viabilidad o reembolso íntegro" },
-                  { value: 100, prefix: "", suffix: "%", label: "Consultoría descontada si desarrollas con nosotros" },
-                  { value: 24, prefix: "", suffix: "/7", label: "Agentes de IA operando sin turnos" }
-                ].map((stat, idx) => (
-                  <FadeIn key={idx} delay={idx * 0.1}>
-                    <div 
-                      className="relative group bg-slate-50 p-8 sm:p-10 rounded-[2.5rem] text-center transition-all duration-500"
-                      itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem"
-                    >
-                    <div className="text-5xl sm:text-6xl font-black tracking-tighter mb-3 text-slate-900 group-hover:text-blue-600 transition-colors duration-300" itemProp="name">
-                      <Counter target={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
-                    </div>
-                    <div className="text-slate-600 text-base sm:text-base font-semibold tracking-wide leading-snug">{stat.label}</div>
-                    <meta itemProp="position" content={(idx + 1).toString()} />
-                    </div>
-                  </FadeIn>
-                ))}
-              </div>
               <SuccessCasesCarousel />
 
               {/* CTA Button for Success Cases */}
@@ -460,7 +259,7 @@ export default function Home() {
                   Solicita presupuesto sin compromiso: <span className="text-blue-600">Hablemos de Tu Proyecto</span>
                 </h2>
                 <p className="max-w-4xl mx-auto text-base sm:text-xl lg:text-xl xl:text-xl text-slate-600 leading-relaxed px-4">
-                  Comienza hoy tu transformación operativa aportándonos detalles sobre tus procesos. Nuestro equipo de ingenieros analizará tu caso para diseñar la mejor arquitectura de Inteligencia Artificial.
+                  Cuéntanos qué tarea o proceso quieres mejorar y con qué programas trabajas.
                 </p>
               </header>
 
@@ -580,7 +379,7 @@ export default function Home() {
                     <AnchorLink href="/#consultoria" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Reservar Consultoría</AnchorLink>
                   </li>
                   <li>
-                    <AnchorLink href="#newsletter" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Newsletter Semanal</AnchorLink>
+                    <AnchorLink href="https://newsletter.ia4pymes.tech" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Newsletter Semanal</AnchorLink>
                   </li>
                 </ul>
                 </div>
