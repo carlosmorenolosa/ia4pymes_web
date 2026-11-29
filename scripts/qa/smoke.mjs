@@ -263,7 +263,21 @@ async function checkWeight(browser, base) {
     const html = await (await fetch(base + path)).text()
     record(!html.includes('id="newsletter"') && html.includes('href="https://newsletter.ia4pymes.tech"'), `${path} deja la newsletter solo en el pie`)
     record(!html.includes("#newsletter"), `${path} no enlaza una sección retirada`)
-    record(/Hablas directamente con quien programa|You talk directly to the people who code/.test(html), `${path} dice con quién se trata`)
+  }
+}
+
+/** The founders appear where the session is sold, and no copy implies a larger team. */
+async function checkFounders(base) {
+  console.log("\n=== Fundadores ===")
+  const team = /nuestros ingenieros|equipo interno|in-house team|our engineers|quien programa tu proyecto|people who code/i
+  for (const path of ["/", "/en", ...SERVICE_PAGES.es, ...SERVICE_PAGES.en, "/llms.txt"]) {
+    const text = await (await fetch(base + path)).text()
+    record(!team.test(text), `${path} no sugiere un equipo mayor`, text.match(team)?.[0] ?? "")
+  }
+  for (const path of ["/", "/en", "/consultoria-ia-pymes", "/en/ai-consulting-smes"]) {
+    const html = await (await fetch(base + path)).text()
+    const block = html.match(/data-founders.*?<\/dl>/s)?.[0] ?? ""
+    record(block.includes("Alejandro") && block.includes("Carlos"), `${path} presenta a los dos fundadores`)
   }
 }
 
@@ -578,6 +592,7 @@ try {
   await runGroup("textos", () => checkSearchCopy(server.base))
   await runGroup("coherencia", () => checkConsistency(server.base))
   await runGroup("peso", () => checkWeight(browser, server.base))
+  await runGroup("fundadores", () => checkFounders(server.base))
   await runGroup("sitemap", () => checkSitemap(server.base))
   await runGroup("enlaces de artículos", () => checkPostLinks(server.base))
   await runGroup("páginas y enlaces", () => visitEachPage(browser, server.base))

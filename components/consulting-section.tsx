@@ -3,6 +3,7 @@
 import { useEffect } from "react"
 import { ShieldCheck, HelpCircle } from "lucide-react"
 import Link from "next/link"
+import { Founders } from "./founders"
 import { CalIframeEmbed } from "./cal-iframe-embed"
 
 const i18n = {
@@ -10,7 +11,7 @@ const i18n = {
     heading: "Consultoría de IA: Diseña tu ",
     headingHighlight: "Hoja de Ruta",
     headingSuffix: " para PYMEs",
-    subtitle: "Una videollamada de 60 minutos con quien desarrolla: viabilidad, arquitectura y una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o con nosotros.",
+    subtitle: "En 60 minutos por videollamada sabrás si tu proyecto es viable, cómo se haría y una estimación de fases y costes. Después decides si lo haces por tu cuenta o con nosotros.",
     guarantee1Title: "Se descuenta si desarrollas con nosotros",
     guarantee1Desc: "Si después contratas el desarrollo, te descontamos el 100% de la sesión (361,79 €) del presupuesto final.",
     guarantee2Title: "Garantía de Viabilidad de 15 Minutos",
@@ -29,7 +30,7 @@ const i18n = {
     heading: "AI Consulting: Design Your ",
     headingHighlight: "AI Roadmap",
     headingSuffix: " for SMEs",
-    subtitle: "A 60-minute video call with the people who build: feasibility, architecture and an estimate of phases and costs. You decide whether to build it yourself or with us.",
+    subtitle: "In a 60-minute video call you find out whether your project is viable, how it would be done and an estimate of phases and costs. Then you decide whether to build it yourself or with us.",
     guarantee1Title: "Deducted if you build with us",
     guarantee1Desc: "If you then hire us for development, we deduct 100% of the session (361.79 €) from the final budget.",
     guarantee2Title: "15-Minute Viability Guarantee",
@@ -108,6 +109,8 @@ export function ConsultingSection({ lang = "es" }: { lang?: "es" | "en" }) {
               <span className="text-xl font-bold text-slate-600">{t.plusVat}</span>
               <span className="text-base text-slate-600">{t.totalVat}</span>
             </div>
+
+            <Founders lang={lang} />
 
             <div className="space-y-4">
               <div className="flex gap-4 items-start text-center lg:text-left bg-blue-50/50 border-blue-100/60 rounded-2xl p-5">

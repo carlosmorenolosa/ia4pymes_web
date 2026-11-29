@@ -95,7 +95,7 @@ export default function Home() {
                   Servicios de <span className="text-blue-600">inteligencia artificial para pymes</span>
                 </h2>
                 <p className="max-w-3xl mx-auto text-base sm:text-xl lg:text-xl text-slate-600 px-4">
-                  Hablas directamente con quien programa tu proyecto. El mismo equipo lo diseña, lo desarrolla y lo mantiene.
+                  Diseñamos, programamos y mantenemos cada proyecto. El código es tuyo.
                 </p>
               </header>
               <div className="grid md:grid-cols-3 gap-6 sm:gap-10 max-w-6xl mx-auto">

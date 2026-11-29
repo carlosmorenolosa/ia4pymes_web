@@ -11,7 +11,7 @@ export const HOME_FAQS: Record<"es" | "en", { question: string; answer: string }
     {
       question: "¿Qué servicios de IA para pymes ofrecéis?",
       answer:
-        "Cuatro: desarrollo de software a medida, automatización de procesos con IA, agentes de IA para web, WhatsApp, correo y teléfono, y consultoría de IA. Nuestro equipo interno diseña, programa e integra cada proyecto.",
+        "Cuatro: desarrollo de software a medida, automatización de procesos con IA, agentes de IA para web, WhatsApp, correo y teléfono, y consultoría de IA. Diseñamos, programamos e integramos cada proyecto.",
     },
     {
       question: "¿Cuánto cuesta implementar IA en una pyme?",
@@ -54,7 +54,7 @@ export const HOME_FAQS: Record<"es" | "en", { question: string; answer: string }
     {
       question: "Which AI services for SMEs do you offer?",
       answer:
-        "Four: custom software development, AI process automation, AI agents for web, WhatsApp, email and phone, and AI consulting. Our in-house team designs, codes and integrates each project.",
+        "Four: custom software development, AI process automation, AI agents for web, WhatsApp, email and phone, and AI consulting. We design, code and integrate each project.",
     },
     {
       question: "How much does it cost to implement AI in an SME?",

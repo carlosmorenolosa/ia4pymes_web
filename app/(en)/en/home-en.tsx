@@ -128,7 +128,7 @@ export function HomeEN({ latestArticles }: { latestArticles: React.ReactNode }) 
                   <span className="text-blue-600">AI services</span> for SMEs
                 </h2>
                 <p className="max-w-3xl mx-auto text-base sm:text-xl lg:text-xl text-slate-600 px-4">
-                  You talk directly to the people who code your project. The same team designs, builds and maintains it.
+                  We design, code and maintain every project. You own the code.
                 </p>
               </header>
               <div className="grid md:grid-cols-3 gap-6 sm:gap-10 max-w-6xl mx-auto">

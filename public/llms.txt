@@ -1,6 +1,6 @@
 # IA4PYMES - Empresa de Desarrollo de Software con IA para PYMEs
 
-> IA4PYMES (https://ia4pymes.tech) es una empresa de desarrollo de software especializada en inteligencia artificial para pequeñas y medianas empresas en España. Diseñamos y desarrollamos software a medida, agentes de IA privados y automatizaciones de procesos operativos (BPA), centralitas de voz con IA y despliegues de modelos de lenguaje privados (en nube europea u on-premise) que reducen costes operativos y aumentan márgenes. El ROI esperado de cada proyecto se calcula antes de iniciar el desarrollo. Las soluciones se diseñan conforme al RGPD y teniendo en cuenta el EU AI Act. A diferencia de una agencia, nuestro equipo interno desarrolla, integra y entrega el código.
+> IA4PYMES (https://ia4pymes.tech) es una empresa de desarrollo de software especializada en inteligencia artificial para pequeñas y medianas empresas en España. Diseñamos y desarrollamos software a medida, agentes de IA privados y automatizaciones de procesos operativos (BPA), centralitas de voz con IA y despliegues de modelos de lenguaje privados (en nube europea u on-premise) que reducen costes operativos y aumentan márgenes. El ROI esperado de cada proyecto se calcula antes de iniciar el desarrollo. Las soluciones se diseñan conforme al RGPD y teniendo en cuenta el EU AI Act. Desarrollamos, integramos y entregamos el código, que pasa a ser propiedad del cliente.
 
 ## Información Corporativa y Alcance
 

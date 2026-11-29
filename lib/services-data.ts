@@ -608,7 +608,7 @@ const customSoftwareEs: ServiceContent = {
     h1Lead: "Desarrollo de software a medida para pymes,",
     h1Highlight: "integrado con tu ERP y tu CRM",
     intro:
-      "IA4PYMES diseña y desarrolla aplicaciones web, herramientas internas y sistemas de gestión para pymes en España. Nuestro equipo interno escribe el código, lo conecta con Holded, Sage, Odoo o tu CRM y te entrega el código fuente, que pasa a ser propiedad de tu empresa.",
+      "IA4PYMES diseña y desarrolla aplicaciones web, herramientas internas y sistemas de gestión para pymes en España. Escribimos el código, lo conectamos con Holded, Sage, Odoo o tu CRM y te entregamos el código fuente, que pasa a ser propiedad de tu empresa.",
     secondaryCta: { label: "Ver casos de uso", href: "#casos-de-uso" },
   },
   what: {
@@ -704,7 +704,7 @@ const customSoftwareEs: ServiceContent = {
       {
         title: "Lo programamos y lo integramos",
         description:
-          "Nuestro equipo interno escribe el código y lo conecta con Holded, Sage, Odoo o tu CRM.",
+          "Escribimos el código y lo conectamos con Holded, Sage, Odoo o tu CRM.",
       },
       {
         title: "Lo entregamos con su código",
@@ -808,7 +808,7 @@ const customSoftwareEn: ServiceContent = {
     h1Lead: "Custom software development for SMEs,",
     h1Highlight: "integrated with your ERP and CRM",
     intro:
-      "IA4PYMES designs and builds web applications, internal tools and management systems for SMEs in Spain. Our in-house team writes the code, connects it to Holded, Sage, Odoo or your CRM and hands over the source code, which your company owns.",
+      "IA4PYMES designs and builds web applications, internal tools and management systems for SMEs in Spain. We write the code, connect it to Holded, Sage, Odoo or your CRM and hand over the source code, which your company owns.",
     secondaryCta: { label: "See use cases", href: "#use-cases" },
   },
   what: {
@@ -902,7 +902,7 @@ const customSoftwareEn: ServiceContent = {
       {
         title: "We code and integrate it",
         description:
-          "Our in-house team writes the code and connects it to Holded, Sage, Odoo or your CRM.",
+          "We write the code and connect it to Holded, Sage, Odoo or your CRM.",
       },
       {
         title: "We deliver it with its source code",
@@ -1412,7 +1412,7 @@ const aiConsultingEs: ServiceContent = {
     h1Lead: "Consultoría de inteligencia artificial para pymes,",
     h1Highlight: "una hoja de ruta en 60 minutos",
     intro:
-      "Una videollamada de 60 minutos con nuestros ingenieros por 299 € + IVA. Analizamos la viabilidad técnica de tu caso, diseñamos la arquitectura y te entregamos un plan de desarrollo con una estimación de fases y costes. Si después desarrollamos el proyecto contigo, te descontamos el 100% de la sesión.",
+      "Una videollamada de 60 minutos por 299 € + IVA. Analizamos la viabilidad técnica de tu caso, diseñamos la arquitectura y te entregamos un plan de desarrollo con una estimación de fases y costes. Si después desarrollamos el proyecto contigo, te descontamos el 100% de la sesión.",
     secondaryCta: { label: "¿Es para mi empresa?", href: "#para-quien" },
   },
   what: {
@@ -1514,7 +1514,7 @@ const aiConsultingEs: ServiceContent = {
       {
         question: "¿Qué incluye la consultoría de IA?",
         answer:
-          "Una videollamada de 60 minutos con nuestros ingenieros. Analizamos la viabilidad técnica de tu caso, definimos la arquitectura y los componentes, y te entregamos un plan de desarrollo con una estimación de fases y costes.",
+          "Una videollamada de 60 minutos con los dos fundadores. Analizamos la viabilidad técnica de tu caso, definimos la arquitectura y los componentes, y te entregamos un plan de desarrollo con una estimación de fases y costes.",
       },
       {
         question: "¿Cuánto cuesta la consultoría?",
@@ -1572,7 +1572,7 @@ const aiConsultingEn: ServiceContent = {
     h1Lead: "AI consulting for SMEs,",
     h1Highlight: "a roadmap in 60 minutes",
     intro:
-      "A 60-minute video call with our engineers for 299 € + VAT. We assess the technical feasibility of your case, design the architecture and hand you a development plan with an estimate of phases and costs. If we then build the project with you, we deduct 100% of the session.",
+      "A 60-minute video call for 299 € + VAT. We assess the technical feasibility of your case, design the architecture and hand you a development plan with an estimate of phases and costs. If we then build the project with you, we deduct 100% of the session.",
     secondaryCta: { label: "Is it right for my company?", href: "#who-its-for" },
   },
   what: {
@@ -1673,7 +1673,7 @@ const aiConsultingEn: ServiceContent = {
       {
         question: "What does the AI consultation include?",
         answer:
-          "A 60-minute video call with our engineers. We assess the technical feasibility of your case, define the architecture and components, and hand you a development plan with an estimate of phases and costs.",
+          "A 60-minute video call with both founders. We assess the technical feasibility of your case, define the architecture and components, and hand you a development plan with an estimate of phases and costs.",
       },
       {
         question: "How much does the consultation cost?",

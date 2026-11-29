@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight, CheckCircle, Check, ShieldCheck, Wallet } from "lucide-react"
 import { HomeHeader } from "@/components/home-header"
+import { Founders } from "@/components/founders"
 import { CompactSteps } from "@/components/compact-steps"
 import { FadeIn } from "@/components/fade-in"
 import { AnchorLink } from "@/components/anchor-link"
@@ -108,6 +109,9 @@ export function ServicePage({ service }: { service: ServiceContent }) {
             <FadeIn>
               <SectionHeader id="service-what-heading" lead={what.headingLead} highlight={what.headingHighlight} intro={what.intro} />
               <CardGrid cards={what.cards} />
+              {service.id === "ai-consulting" ? (
+                <Founders lang={service.lang} className="max-w-3xl mx-auto mt-12 sm:mt-16 px-4" />
+              ) : null}
             </FadeIn>
           </div>
         </section>
