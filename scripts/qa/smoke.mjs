@@ -159,6 +159,14 @@ const POSTS = {
   "/en/blog/connect-crm-erp-before-ai-smes": "/en/blog/how-much-does-it-cost-implement-ai-sme-real-prices",
 }
 
+async function checkSitemap(base) {
+  console.log("\n=== Sitemap ===")
+  const xml = await (await fetch(base + "/sitemap.xml")).text()
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+  const repeated = urls.filter((u, i) => urls.indexOf(u) !== i)
+  record(urls.length > 0 && repeated.length === 0, "el sitemap no repite URLs", `${urls.length} URLs, ${repeated.length} repetidas`)
+}
+
 async function checkPostLinks(base) {
   console.log("\n=== Enlaces internos de los artículos ===")
   for (const [path, guide] of Object.entries(POSTS)) {
@@ -467,6 +475,7 @@ const runGroup = async (label, fn) => {
 }
 try {
   await runGroup("redirecciones", () => checkRedirects(server.base))
+  await runGroup("sitemap", () => checkSitemap(server.base))
   await runGroup("enlaces de artículos", () => checkPostLinks(server.base))
   await runGroup("páginas y enlaces", () => visitEachPage(browser, server.base))
   await runGroup("widgets de escritorio", () => checkDesktopWidgets(browser, server.base))

@@ -39285,14 +39285,18 @@ export function getPostBySlugEN(slug: string): BlogPost | undefined {
     return blogPosts.find((post) => post.slug === slug && post.lang === "en")
 }
 
+/** A slug is a URL: keep the first entry, which is the one its page renders. */
+function uniqueBySlug(posts: BlogPost[]): BlogPost[] {
+    const seen = new Set<string>()
+    return posts.filter((p) => !seen.has(p.slug) && seen.add(p.slug))
+}
+
 export function getAllPosts(): BlogPost[] {
-    return blogPosts
-        .filter((p) => !p.lang || p.lang === "es")
+    return uniqueBySlug(blogPosts.filter((p) => !p.lang || p.lang === "es"))
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 
 export function getEnPosts(): BlogPost[] {
-    return blogPosts
-        .filter((p) => p.lang === "en")
+    return uniqueBySlug(blogPosts.filter((p) => p.lang === "en"))
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
