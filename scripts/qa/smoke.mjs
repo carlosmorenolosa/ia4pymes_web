@@ -184,6 +184,10 @@ async function checkSearchCopy(base) {
     const text = (re) => (html.match(re)?.[0] ?? "").replace(/<[^>]+>/g, "").toLowerCase()
     record(text(/<title>.*?<\/title>/s).includes(keyword), `${path} lleva "${keyword}" en el título`)
     record(text(/<h1.*?<\/h1>/s).includes(keyword), `${path} lleva "${keyword}" en el h1`)
+    record(
+      !/ROI estimado|estimated ROI/i.test(html) && /(Gestionan más de|more than) 270/.test(html),
+      `${path} muestra los casos sin ROI estimado`,
+    )
     const schemas = jsonLd(html)
     const all = JSON.stringify(schemas)
     record(!all.includes("600-000-000") && !all.includes("aggregateRating"), `${path} no marca teléfono ficticio ni valoraciones propias`)

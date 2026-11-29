@@ -2,11 +2,11 @@
 
 import dynamic from "next/dynamic"
 
-// Estos componentes necesitan ssr:false (Three.js, formularios, UI compleja)
+// Solo el chip de Three.js necesita ssr:false. El carrusel se renderiza en servidor para que su texto sea indexable,
 // y deben definirse en un Client Component
 export const SuccessCasesCarousel = dynamic(
   () => import("@/components/success-cases-carousel").then((mod) => mod.SuccessCasesCarousel),
-  { loading: () => <div className="h-[400px] bg-slate-50/50 rounded-3xl animate-pulse" />, ssr: false }
+  { loading: () => <div className="h-[400px] bg-slate-50/50 rounded-3xl animate-pulse" /> }
 )
 
 export const AnimatedChip = dynamic(

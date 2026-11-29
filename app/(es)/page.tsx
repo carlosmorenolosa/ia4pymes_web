@@ -481,7 +481,7 @@ export default function Home() {
                   Casos de Éxito: <span className="text-blue-600">Automatización e IA en Empresas Reales</span>
                 </h2>
                 <p className="max-w-3xl mx-auto text-base sm:text-xl lg:text-xl text-slate-600 px-4">
-                  Clínicas, logística, despachos de abogados y <a href="https://construccion.ia4pymes.tech" className="underline decoration-slate-300 underline-offset-4 hover:text-blue-600 transition-colors">construcción</a>: definimos el retorno esperado antes de empezar y lo medimos después.
+                  Hostelería, turismo, logística, comercio, despachos de abogados y <a href="https://construccion.ia4pymes.tech" className="underline decoration-slate-300 underline-offset-4 hover:text-blue-600 transition-colors">construcción</a>: definimos el retorno esperado antes de empezar.
                 </p>
               </header>
 

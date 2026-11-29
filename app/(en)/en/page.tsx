@@ -490,7 +490,7 @@ export default function HomeEN() {
                   Case Studies: <span className="text-blue-600">Real-World AI & Automation for SMEs</span>
                 </h2>
                 <p className="max-w-3xl mx-auto text-base sm:text-xl lg:text-xl text-slate-600 px-4">
-                  Clinics, logistics, law firms, and construction: we define the expected return before starting and measure it afterward.
+                  Hospitality, tourism, logistics, retail, law firms and construction: we define the expected return before we start.
                 </p>
               </header>
 

@@ -2,110 +2,109 @@
 
 import type React from "react"
 import { useState, useEffect, useRef } from "react"
+import Link from "next/link"
 import { motion } from "framer-motion"
-import { ChevronLeft, ChevronRight, Heart, Sliders, MessageCircle, Shield, CheckCircle, Scale, ShoppingBag } from "lucide-react"
+import { ChevronLeft, ChevronRight, Sliders, MessageCircle, Shield, CheckCircle, Scale, ShoppingBag } from "lucide-react"
 
-const caseData = {
+interface SuccessCase {
+  title: string
+  company: string
+  description: string
+  icon: typeof Scale
+  color: "blue" | "orange" | "green" | "purple"
+  benefit: string
+  link?: { label: string; href: string }
+}
+
+/** Only figures the company can back up: no estimated ROI or hours saved. */
+const caseData: Record<"es" | "en", SuccessCase[]> = {
   es: [
     {
       title: "Asociación Hostelera y Turística",
-      company: "Chatbot de Atención 24/7",
-      description: "Chatbot de IA 24/7 que responde a todas las consultas de los asociados y visitantes, mejorando la comunicación y el acceso a la información.\n\n🎯 ROI Estimado: +240% | ⏱️ Ahorro: 35h semanales | 📅 Tiempo Activo: 5 meses",
+      company: "Dos chatbots de atención 24/7",
+      description: "Un chatbot atiende a los visitantes de la web y otro a los asociados, con información de la base documental de la asociación. Gestionan más de 270 conversaciones al mes y se implantaron en 4 semanas.",
       icon: MessageCircle, color: "green",
-      benefit: "Atención 24/7 y respuestas instantáneas",
-    },
-    {
-      title: "Red de Clínicas y Salud Privada",
-      company: "IA Diagnóstica y Visión Médica",
-      description: "Implementación de visión por computadora para análisis médico, asistiendo a profesionales de la salud en diagnósticos más precisos y eficientes.\n\n🎯 ROI Estimado: +380% | ⏱️ Ahorro: 60h semanales | 📅 Tiempo Activo: 1 año",
-      icon: Heart, color: "blue",
-      benefit: "Diagnósticos más rápidos y precisos",
-    },
-    {
-      title: "Bufete de Abogados Corporativo",
-      company: "Auditoría Operativa y LegalTech",
-      description: "Auditoría integral de procesos legales para identificar ineficiencias y oportunidades de automatización. Entregamos un informe técnico detallado con el desglose de soluciones de IA, análisis de costes y ROI proyectado para su implementación inmediata.\n\n🎯 Impacto: Roadmap estratégico | ⏱️ Diagnóstico: Fugas de tiempo críticas | 📅 Proyecto: Consultoría Técnica",
-      icon: Scale, color: "blue",
-      benefit: "Roadmap técnico y análisis de ROI entregado",
+      benefit: "Más de 270 conversaciones al mes",
+      link: { label: "Leer el caso de los chatbots", href: "/blog/caso-real-chatbots-ia-hosteleria-navarra" },
     },
     {
       title: "Empresa de Construcción e Infraestructuras",
-      company: "Motor de Presupuestación Inteligente",
-      description: "Sistema inteligente de cálculo automático para el sector construcción, eliminando errores humanos y acelerando significativamente los procesos de cotización comercial.\n\n🎯 ROI Estimado: +285% | ⏱️ Ahorro: 45h semanales | 📅 Tiempo Activo: 6 meses",
+      company: "Generación de presupuestos",
+      description: "Sistema que calcula presupuestos para el sector de la construcción y acelera la preparación de ofertas comerciales.",
       icon: Sliders, color: "orange",
-      benefit: "Presupuestos en minutos, no horas",
+      benefit: "Presupuestos preparados con IA",
+    },
+    {
+      title: "Bufete de Abogados Corporativo",
+      company: "Auditoría operativa y LegalTech",
+      description: "Auditoría de los procesos legales para identificar ineficiencias y oportunidades de automatización. Entregamos un informe técnico con las soluciones de IA, el análisis de costes y el ROI proyectado.",
+      icon: Scale, color: "blue",
+      benefit: "Hoja de ruta técnica y análisis de ROI entregados",
     },
     {
       title: "Agencia de Viajes y Operador Turístico",
-      company: "Asistente Conversacional para Clientes",
-      description: "Asistente conversacional avanzado para el sector turismo, capaz de manejar consultas complejas y proporcionar atención personalizada las 24 horas del día.\n\n🎯 ROI Estimado: +420% | ⏱️ Ahorro: 40h semanales | 📅 Tiempo Activo: 2 años",
+      company: "Asistente conversacional para clientes",
+      description: "Asistente conversacional para el sector turismo que responde a las consultas de los clientes las 24 horas del día. Lleva 2 años activo.",
       icon: MessageCircle, color: "green",
-      benefit: "Atención 24/7 sin interrupciones",
+      benefit: "Atención 24/7, 2 años activo",
     },
     {
       title: "Operador Logístico Portuario",
-      company: "Mantenimiento y Análisis Predictivo",
-      description: "Modelo de machine learning para logística portuaria que anticipa incidencias, optimiza recursos y reduce costes operativos mediante análisis predictivo.\n\n🎯 ROI Estimado: +490% | ⏱️ Ahorro: 90h semanales + reducción siniestros | 📅 Tiempo Activo: 2 años",
+      company: "Mantenimiento y análisis predictivo",
+      description: "Modelo de machine learning para logística portuaria que ayuda a anticipar incidencias y a planificar recursos. Lleva 2 años activo.",
       icon: Shield, color: "purple",
-      benefit: "Prevención proactiva de incidencias",
+      benefit: "Análisis predictivo, 2 años activo",
     },
     {
       title: "Plataforma E-Commerce & Retail",
-      company: "Desarrollo Web Acelerado por IA",
-      description: "Desarrollo y lanzamiento de su plataforma web y tienda online a medida. Al optimizar nuestro flujo de trabajo con IA de última generación para la generación de código y diseño, entregamos una web profesional en la mitad de tiempo y a una fracción del precio de agencias tradicionales.\n\n🎯 Coste de Desarrollo: -50% | ⏱️ Time-to-Market: Reducido a la mitad | 📅 Estado: En Desarrollo",
+      company: "Plataforma web y tienda online",
+      description: "Desarrollo e implantación de su plataforma web y su tienda online a medida.",
       icon: ShoppingBag, color: "blue",
-      benefit: "Web premium a una fracción del coste de agencias tradicionales",
+      benefit: "Tienda online implantada",
     },
   ],
   en: [
     {
       title: "Hospitality & Tourism Association",
-      company: "24/7 AI Support Chatbot",
-      description: "24/7 AI chatbot that answers all queries from members and visitors, improving communication and access to information.\n\n🎯 Estimated ROI: +240% | ⏱️ Savings: 35h/week | 📅 Active: 5 months",
+      company: "Two 24/7 support chatbots",
+      description: "One chatbot serves website visitors and another serves members, using the association's own documents. They handle more than 270 conversations a month and were implemented in 4 weeks.",
       icon: MessageCircle, color: "green",
-      benefit: "24/7 support with instant responses",
+      benefit: "More than 270 conversations a month",
     },
     {
-      title: "Private Healthcare & Clinics Network",
-      company: "Diagnostic & Medical Vision AI",
-      description: "Computer vision implementation for medical analysis, assisting healthcare professionals in making faster, more accurate diagnoses.\n\n🎯 Estimated ROI: +380% | ⏱️ Savings: 60h/week | 📅 Active: 1 year",
-      icon: Heart, color: "blue",
-      benefit: "Faster, more accurate diagnoses",
+      title: "Construction & Infrastructure Firm",
+      company: "Quote generation",
+      description: "A system that calculates quotes for the construction sector and speeds up the preparation of commercial bids.",
+      icon: Sliders, color: "orange",
+      benefit: "Quotes prepared with AI",
     },
     {
       title: "Corporate Law Firm",
-      company: "Operational & LegalTech Audit",
-      description: "Comprehensive audit of legal processes to identify inefficiencies and automation opportunities. We delivered a detailed technical report with AI solution breakdown, cost analysis, and projected ROI for immediate implementation.\n\n🎯 Impact: Strategic Roadmap | ⏱️ Diagnosis: Critical time leaks | 📅 Project: Technical Consultancy",
+      company: "Operational and LegalTech audit",
+      description: "An audit of legal processes to identify inefficiencies and automation opportunities. We delivered a technical report with the AI solutions, cost analysis and projected ROI.",
       icon: Scale, color: "blue",
       benefit: "Technical roadmap and ROI analysis delivered",
     },
     {
-      title: "Construction & Infrastructure Firm",
-      company: "Automated Quoting Engine",
-      description: "Intelligent automatic calculation system for the construction sector, eliminating human errors and significantly accelerating commercial quoting processes.\n\n🎯 Estimated ROI: +285% | ⏱️ Savings: 45h/week | 📅 Active: 6 months",
-      icon: Sliders, color: "orange",
-      benefit: "Quotes in minutes, not hours",
-    },
-    {
       title: "Travel Agency & Tour Operator",
-      company: "Conversational Customer Assistant",
-      description: "Advanced conversational assistant for the tourism sector, capable of handling complex queries and providing personalized attention 24 hours a day.\n\n🎯 Estimated ROI: +420% | ⏱️ Savings: 40h/week | 📅 Active: 2 years",
+      company: "Conversational customer assistant",
+      description: "A conversational assistant for the tourism sector that answers customer enquiries 24 hours a day. It has been active for 2 years.",
       icon: MessageCircle, color: "green",
-      benefit: "24/7 uninterrupted customer service",
+      benefit: "24/7 support, active for 2 years",
     },
     {
       title: "Port Logistics Operator",
-      company: "Predictive Analytics & Maintenance",
-      description: "Machine learning model for port logistics that anticipates incidents, optimizes resources and reduces operational costs through predictive analysis.\n\n🎯 Estimated ROI: +490% | ⏱️ Savings: 90h/week + incident reduction | 📅 Active: 2 years",
+      company: "Predictive maintenance and analytics",
+      description: "A machine learning model for port logistics that helps anticipate incidents and plan resources. It has been active for 2 years.",
       icon: Shield, color: "purple",
-      benefit: "Proactive incident prevention",
+      benefit: "Predictive analytics, active for 2 years",
     },
     {
       title: "E-Commerce & Retail Brand",
-      company: "AI-Accelerated Web Development",
-      description: "Development and launch of their custom web platform and online store. By optimizing our workflow with next-gen AI for coding and design, we deliver a professional website in half the time and at a fraction of traditional agency costs.\n\n🎯 Development Cost: -50% | ⏱️ Time-to-Market: Reduced by half | 📅 Status: Under Development",
+      company: "Web platform and online store",
+      description: "Development and implementation of their custom web platform and online store.",
       icon: ShoppingBag, color: "blue",
-      benefit: "Premium website at a fraction of traditional agency costs",
+      benefit: "Online store implemented",
     },
   ],
 }
@@ -230,6 +229,15 @@ export const SuccessCasesCarousel = ({ lang = "es" }: { lang?: "es" | "en" }) =>
                             {case_.benefit}
                           </p>
                         </div>
+                        {case_.link ? (
+                          <Link
+                            href={case_.link.href}
+                            tabIndex={index === currentSlide ? undefined : -1}
+                            className="inline-block mt-4 text-base font-semibold text-blue-600 hover:text-blue-800 hover:underline"
+                          >
+                            {case_.link.label}
+                          </Link>
+                        ) : null}
                       </div>
                     </div>
                   </TiltCard>
