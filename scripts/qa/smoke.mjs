@@ -153,6 +153,23 @@ async function checkRedirects(base) {
   }
 }
 
+/** One post per language: both templates must keep linking to related posts and to the cost guide. */
+const POSTS = {
+  "/blog/conectar-crm-erp-antes-de-ia-pymes": "/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
+  "/en/blog/connect-crm-erp-before-ai-smes": "/en/blog/how-much-does-it-cost-implement-ai-sme-real-prices",
+}
+
+async function checkPostLinks(base) {
+  console.log("\n=== Enlaces internos de los artículos ===")
+  for (const [path, guide] of Object.entries(POSTS)) {
+    const html = await (await fetch(base + path)).text()
+    const block = html.match(/<nav[^>]*aria-labelledby="related-posts-heading"[\s\S]*?<\/nav>/)?.[0] ?? ""
+    const links = (block.match(/<a /g) || []).length
+    record(links === 4, `${path} enlaza 4 artículos relacionados`, `${links} enlaces`)
+    record(html.includes(`href="${guide}"`), `${path} enlaza la guía de precios`)
+  }
+}
+
 async function visitEachPage(browser, base) {
   const ctx = await browser.newContext({ viewport: VIEWPORT_DESKTOP, ignoreHTTPSErrors: true })
   const page = await ctx.newPage()
@@ -450,6 +467,7 @@ const runGroup = async (label, fn) => {
 }
 try {
   await runGroup("redirecciones", () => checkRedirects(server.base))
+  await runGroup("enlaces de artículos", () => checkPostLinks(server.base))
   await runGroup("páginas y enlaces", () => visitEachPage(browser, server.base))
   await runGroup("widgets de escritorio", () => checkDesktopWidgets(browser, server.base))
   await runGroup("widgets de móvil", () => checkMobileWidgets(browser, server.base))

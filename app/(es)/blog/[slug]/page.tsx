@@ -9,6 +9,7 @@ import remarkGfm from "remark-gfm"
 import ReadingProgressBar from "@/components/reading-progress-bar"
 import { BlogAuthorAvatar } from "@/components/blog-author-avatar"
 import { RelatedService } from "@/components/related-service"
+import { RelatedPosts } from "@/components/related-posts"
 
 interface PageProps {
     params: Promise<{ slug: string }>
@@ -407,6 +408,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             </article>
 
             <RelatedService post={post} lang="es" />
+
+            <RelatedPosts slug={post.slug} lang="es" />
 
             {/* CTA Section */}
             <section className="py-32 bg-slate-900 text-white relative overflow-hidden border-t border-white/5">

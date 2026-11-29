@@ -22,6 +22,7 @@ export function RelatedService({ post, lang }: RelatedServiceProps) {
     const primary = getService(match.primary, lang)
     const secondary = match.secondary ? getService(match.secondary, lang) : null
     const copy = COPY[lang]
+    const { guide } = primary.pricing
 
     return (
         <section className="py-20 bg-[#020617] border-t border-white/5">
@@ -48,6 +49,14 @@ export function RelatedService({ post, lang }: RelatedServiceProps) {
                         {copy.also}{" "}
                         <Link href={secondary.path} className="text-blue-400 hover:text-blue-300 transition-colors">
                             {secondary.name}
+                        </Link>
+                    </p>
+                )}
+
+                {!guide.href.endsWith(`/${post.slug}`) && (
+                    <p className="mt-6 text-sm font-bold">
+                        <Link href={guide.href} className="text-blue-400 hover:text-blue-300 transition-colors">
+                            {guide.title}
                         </Link>
                     </p>
                 )}
