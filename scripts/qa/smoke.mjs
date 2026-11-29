@@ -205,6 +205,38 @@ async function checkSearchCopy(base) {
   }
 }
 
+/** Facts and entities must read the same for people, search engines and AI assistants. */
+async function checkConsistency(base) {
+  console.log("\n=== Coherencia SEO y GEO ===")
+  const get = async (path) => (await fetch(base + path)).text()
+  const forbidden = /cero alucinaciones|zero hallucinations|300 ?ms|no necesita más IA|does not need more AI/i
+  for (const path of ["/llms.txt", "/llms-full.txt", "/", "/en", ...SERVICE_PAGES.es, ...SERVICE_PAGES.en]) {
+    const text = await get(path)
+    record(!forbidden.test(text), `${path} no hace promesas retiradas`, text.match(forbidden)?.[0] ?? "")
+  }
+  for (const [lang, paths] of Object.entries(SERVICE_PAGES)) {
+    for (const path of paths) {
+      const html = await get(path)
+      const main = html.match(/<main.*?<\/main>/s)?.[0] ?? ""
+      record(main.includes("<h1"), `${path} tiene el h1 dentro de main`)
+      record(paths.every((p) => p === path || main.includes(`href="${p}"`)), `${path} enlaza los otros servicios`)
+      const faq = jsonLd(html).find((x) => x["@type"] === "FAQPage")?.mainEntity ?? []
+      const headings = (main.match(/<h3[^>]*><button/g) || []).length
+      record(faq.length > 0 && headings === faq.length, `${path} marca sus preguntas como encabezados`, `${headings} de ${faq.length}`)
+      const services = jsonLd(html).filter((x) => x["@type"] === "Service")
+      record(services.length === 1 && services[0].provider["@id"]?.endsWith("/#organization"), `${path} declara un solo Service unido a la organización`)
+      record(/una estimación de|an estimate of/.test(main) && /si contratas|if you hire us/i.test(main), `${path} (${lang}) explica estimación y plazos`)
+    }
+  }
+  for (const path of ["/", "/en"]) {
+    const html = await get(path)
+    const schemas = jsonLd(html)
+    record(!schemas.some((x) => ["LocalBusiness", "ProfessionalService"].includes(x["@type"]) || x.potentialAction), `${path} no repite la entidad ni declara un buscador inexistente`)
+    const faq = schemas.find((x) => x["@type"] === "FAQPage")?.mainEntity ?? []
+    record(faq.length === 9 && (html.match(/<h3[^>]*><button/g) || []).length === 9, `${path} tiene sus 9 preguntas como encabezados`, String(faq.length))
+  }
+}
+
 async function checkPostLinks(base) {
   console.log("\n=== Enlaces internos de los artículos ===")
   for (const [path, guide] of Object.entries(POSTS)) {
@@ -514,6 +546,7 @@ const runGroup = async (label, fn) => {
 try {
   await runGroup("redirecciones", () => checkRedirects(server.base))
   await runGroup("textos", () => checkSearchCopy(server.base))
+  await runGroup("coherencia", () => checkConsistency(server.base))
   await runGroup("sitemap", () => checkSitemap(server.base))
   await runGroup("enlaces de artículos", () => checkPostLinks(server.base))
   await runGroup("páginas y enlaces", () => visitEachPage(browser, server.base))

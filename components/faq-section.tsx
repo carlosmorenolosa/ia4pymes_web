@@ -1,5 +1,6 @@
 "use client"
 
+import { HOME_FAQS } from "@/lib/home-faqs"
 import { useState } from "react"
 import { Plus, Minus, ArrowRight } from "lucide-react"
 import Link from "next/link"
@@ -13,37 +14,7 @@ const i18n = {
     ctaQuestion: "¿Tienes alguna otra duda?",
     ctaButton: "Reservar Consultoría",
     ctaHref: "/#consultoria",
-    faqs: [
-      {
-        question: "¿Qué es IA4PYMES?",
-        answer:
-          "IA4PYMES es una empresa de desarrollo de software especializada en inteligencia artificial para PYMES. Diseñamos y desarrollamos software a medida, agentes de IA privados y automatizaciones de procesos que reducen costes operativos y aumentan márgenes. Calculamos el ROI esperado de cada proyecto antes de desarrollar: si los números no salen, no avanzamos.",
-      },
-      {
-        question: "¿Es útil esta solución para mi sector?",
-        answer: "La clave no es a qué te dedicas, sino qué procesos lentos o ineficientes tienes. Si hay tareas repetitivas en tu negocio, podemos optimizarlas.",
-      },
-      {
-        question: "¿Tengo que cambiar los programas que ya utilizo?",
-        answer: "Para nada. Adaptamos la IA a tu forma de trabajar actual, integrándola en tus sistemas de siempre sin cortes operativos ni migraciones dolorosas.",
-      },
-      {
-        question: "¿Mis empleados necesitan entender de Inteligencia Artificial?",
-        answer: "Cero. Al ser proyectos a medida, nos encargamos de explicarles todo el funcionamiento de viva voz, paso a paso y de forma muy clara para que lo manejen sin problema.",
-      },
-      {
-        question: "¿Qué pasa si la inversión no sale a cuenta?",
-        answer: "Antes de crear nada, trazamos un mapa de ruta para calcular el retorno de inversión esperado. Si vemos que los números no te benefician, simplemente no avanzamos.",
-      },
-      {
-        question: "¿Están a salvo los datos de mi empresa?",
-        answer: "Por supuesto. Cumplimos con el RGPD, firmamos un acuerdo de confidencialidad y tu información jamás se usa para entrenar modelos de IA públicos.",
-      },
-      {
-        question: "¿Cuáles son los plazos de entrega?",
-        answer: "El diagnóstico inicial nos toma unas 2 o 3 semanas. Después, el desarrollo y la puesta en marcha de los sistemas dura entre 1 y 4 meses.",
-      },
-    ],
+    faqs: HOME_FAQS.es,
   },
   en: {
     heading: "Frequently Asked Questions about",
@@ -52,32 +23,7 @@ const i18n = {
     ctaQuestion: "Have any other questions?",
     ctaButton: "Book Consultation",
     ctaHref: "/en#consultoria",
-    faqs: [
-      {
-        question: "Is this solution useful for my industry?",
-        answer: "The key is not what you do, but what slow or inefficient processes you have. If there are repetitive tasks in your business, we can optimize them.",
-      },
-      {
-        question: "Do I have to change the software I already use?",
-        answer: "Not at all. We adapt the AI to your current way of working, integrating it into your existing systems without operational disruptions or painful migrations.",
-      },
-      {
-        question: "Do my employees need to understand Artificial Intelligence?",
-        answer: "Zero. Since these are custom projects, we take care of explaining everything step by step, clearly and in person, so they can handle it without any issues.",
-      },
-      {
-        question: "What if the investment doesn't pay off?",
-        answer: "Before creating anything, we map out a roadmap to calculate the expected return on investment. If we see the numbers don't benefit you, we simply don't proceed.",
-      },
-      {
-        question: "Is my company's data safe?",
-        answer: "Absolutely. We comply with GDPR, sign a confidentiality agreement, and your information is never used to train public AI models.",
-      },
-      {
-        question: "What are the delivery timelines?",
-        answer: "The initial diagnosis takes about 2 to 3 weeks. After that, development and deployment of the systems takes between 1 and 4 months.",
-      },
-    ],
+    faqs: HOME_FAQS.en,
   },
 }
 
@@ -109,7 +55,7 @@ export function FaqSection({ lang = "es" }: { lang?: "es" | "en" }) {
                                 key={index}
                                 className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${isOpen ? "border-blue-600" : "border-slate-200 hover:border-blue-200" }`}
                             >
-                                <button
+                                <h3 className="m-0"><button
                                     onClick={() => toggleFaq(index)}
                                     className="w-full text-left px-6 py-5 flex items-center justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-inset"
                                     aria-expanded={isOpen}
@@ -120,7 +66,7 @@ export function FaqSection({ lang = "es" }: { lang?: "es" | "en" }) {
                                     <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-300 ${isOpen ? "bg-blue-100 text-blue-600" : "bg-slate-100 text-slate-500" }`}>
                                         {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
                                     </div>
-                                </button>
+                                </button></h3>
 
                                 <div
                                     className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0" }`}

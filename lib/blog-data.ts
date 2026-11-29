@@ -29151,7 +29151,7 @@ No publicamos una tarifa cerrada por tipo de proyecto porque dos encargos con el
 
 ## Qué incluye la consultoría de diagnóstico
 
-Es una sesión de 60 minutos en la que revisamos tus procesos, analizamos la viabilidad técnica y te entregamos un plan con fases y costes. Con ese plan decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.
+Es una sesión de 60 minutos en la que revisamos tus procesos, analizamos la viabilidad técnica y te entregamos un plan con una estimación de fases y costes. Con ese plan decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.
 
 Si en los primeros 15 minutos de la videollamada vemos que tu negocio no se puede beneficiar directamente de la IA, cancelamos la sesión y te reembolsamos el 100% del importe.
 
@@ -29191,7 +29191,7 @@ Una tarea que haces una vez al mes y te lleva 10 minutos no justifica un desarro
 
 ## Plazos
 
-El diagnóstico inicial de tus procesos lleva unas 2 o 3 semanas. Después, el desarrollo y la puesta en marcha duran entre 1 y 4 meses.
+La sesión de 60 minutos te da la viabilidad y una estimación de fases y costes. Si contratas el proyecto, el diagnóstico detallado lleva de 2 a 3 semanas y el desarrollo, de 1 a 4 meses. Los proyectos acotados pueden ir más rápido.
 
 Si quieres saber en qué rango encaja tu caso, [reserva la consultoría de diagnóstico](/#consultoria) o consulta cómo funciona la [consultoría de IA para pymes](/consultoria-ia-pymes).
 
@@ -29207,7 +29207,7 @@ Sí. Si después desarrollamos el proyecto contigo, descontamos el importe compl
 
 ### ¿Cuánto se tarda en implementar una solución de IA?
 
-El diagnóstico inicial lleva unas 2 o 3 semanas, y el desarrollo y la puesta en marcha duran entre 1 y 4 meses.
+Si contratas el proyecto, el diagnóstico detallado lleva de 2 a 3 semanas y el desarrollo, de 1 a 4 meses. Los proyectos acotados pueden ir más rápido.
         `.trim(),
     },
     {
@@ -29229,7 +29229,7 @@ We don't publish a fixed price per type of project because two jobs with the sam
 
 ## What the diagnosis consultation includes
 
-In a 60-minute session we review your processes, assess technical feasibility and give you a plan with phases and costs. With that plan you decide whether to implement it yourself or have us build it.
+In a 60-minute session we review your processes, assess technical feasibility and give you a plan with an estimate of phases and costs. With that plan you decide whether to implement it yourself or have us build it.
 
 If in the first 15 minutes of the video call we see that your business cannot benefit directly from AI, we cancel the session and refund 100% of the fee.
 
@@ -29269,7 +29269,7 @@ A task you do once a month in 10 minutes does not justify custom development. It
 
 ## Timelines
 
-The initial diagnosis of your processes takes about 2 to 3 weeks. After that, development and rollout take between 1 and 4 months.
+The 60-minute session gives you feasibility and an estimate of phases and costs. If you hire us for the project, the detailed diagnosis takes 2 to 3 weeks and development takes 1 to 4 months. Projects with a limited scope can go faster.
 
 To find out which range fits your case, [book the diagnosis consultation](/en#consultoria) or see how our [AI consulting for SMEs](/en/ai-consulting-smes) works.
 
@@ -29285,7 +29285,7 @@ Yes. If we then build the project with you, we deduct the full amount.
 
 ### How long does it take to implement an AI solution?
 
-The initial diagnosis takes about 2 to 3 weeks, and development and rollout take between 1 and 4 months.
+If you hire us for the project, the detailed diagnosis takes 2 to 3 weeks and development takes 1 to 4 months. Projects with a limited scope can go faster.
         `.trim(),
     },
     // ─────────────────────────────────────────────────────────

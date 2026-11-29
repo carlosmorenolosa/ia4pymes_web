@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/fade-in"
 import { AnchorLink } from "@/components/anchor-link"
 import { ServiceFaq } from "@/components/service-faq"
 import { SiteFooter } from "@/components/site-footer"
-import { PROCESS_STEPS, SERVICE_UI, type ServiceCard, type ServiceContent } from "@/lib/services-data"
+import { getService, PROCESS_STEPS, SERVICE_UI, SERVICES, type ServiceId, type ServiceCard, type ServiceContent } from "@/lib/services-data"
 import "@/components/home-redesign/home-redesign.css"
 
 /*
@@ -71,33 +71,36 @@ function PrimaryCta({ href, label }: { href: string; label: string }) {
 
 export function ServicePage({ service }: { service: ServiceContent }) {
   const ui = SERVICE_UI[service.lang]
+  const others = (Object.keys(SERVICES) as ServiceId[])
+    .filter((id) => id !== service.id)
+    .map((id) => getService(id, service.lang))
   const { hero, what, useCases, focus, process, pricing, articles, faq, finalCta } = service
 
   return (
     <div className="home-v2 svc">
       <HomeHeader splashFinished={true} lang={service.lang} />
 
-      <div className="nx">
-        <section id="inicio" className="nx-hero" aria-labelledby="hero-heading">
-          <div className="wrap">
-            <h1 id="hero-heading">
-              {hero.h1Lead} <span>{hero.h1Highlight}</span>
-            </h1>
-            <p className="lead">{hero.intro}</p>
-            <div className="nx-cta">
-              <AnchorLink href={ui.cta.href} className="btn btn-p">
-                {ui.cta.label}
-                <ArrowRight size={17} aria-hidden="true" />
-              </AnchorLink>
-              <AnchorLink href={hero.secondaryCta.href} className="btn btn-g">
-                {hero.secondaryCta.label}
-              </AnchorLink>
-            </div>
-          </div>
-        </section>
-      </div>
-
       <main className="bg-transparent">
+        <div className="nx">
+          <section id="inicio" className="nx-hero" aria-labelledby="hero-heading">
+            <div className="wrap">
+              <h1 id="hero-heading">
+                {hero.h1Lead} <span>{hero.h1Highlight}</span>
+              </h1>
+              <p className="lead">{hero.intro}</p>
+              <div className="nx-cta">
+                <AnchorLink href={ui.cta.href} className="btn btn-p">
+                  {ui.cta.label}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </AnchorLink>
+                <AnchorLink href={hero.secondaryCta.href} className="btn btn-g">
+                  {hero.secondaryCta.label}
+                </AnchorLink>
+              </div>
+            </div>
+          </section>
+        </div>
+
         {/* What it is: same layout as the home "Qué hacemos" section */}
         <section className="py-16 sm:py-24 bg-white relative" aria-labelledby="service-what-heading">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
@@ -273,6 +276,18 @@ export function ServicePage({ service }: { service: ServiceContent }) {
         <section className="py-16 sm:py-24 bg-white relative" aria-labelledby="service-articles-heading">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <FadeIn>
+              <nav className="text-center mb-16 sm:mb-20 px-4" aria-label={ui.otherServices}>
+                <p className="text-xl font-bold text-slate-900 mb-4">{ui.otherServices}</p>
+                <ul className="flex flex-col sm:flex-row flex-wrap justify-center gap-x-8 gap-y-3">
+                  {others.map((other) => (
+                    <li key={other.path}>
+                      <Link href={other.path} className="text-base font-semibold text-blue-600 hover:text-blue-800 hover:underline">
+                        {other.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
               <SectionHeader id="service-articles-heading" lead={articles.headingLead} highlight={articles.headingHighlight} />
               <div className="grid md:grid-cols-3 gap-6 sm:gap-10 max-w-6xl mx-auto">
                 {articles.items.map((article) => (

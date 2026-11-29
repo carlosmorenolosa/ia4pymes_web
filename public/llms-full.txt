@@ -49,7 +49,7 @@ Cada servicio tiene su propia página, en español y en inglés.
 ### 2.4. Consultoría de IA para pymes
 - ES: https://ia4pymes.tech/consultoria-ia-pymes
 - EN: https://ia4pymes.tech/en/ai-consulting-smes
-- Qué es: sesión de 60 minutos con valoración de viabilidad, arquitectura propuesta y hoja de ruta con fases y costes.
+- Qué es: sesión de 60 minutos con valoración de viabilidad, arquitectura propuesta y estimación de fases y costes.
 - Precio: 299 € + IVA (361,79 € con IVA).
 - Condiciones: el importe se descuenta íntegramente del proyecto si se contrata el desarrollo. Si en los primeros 15 minutos queda claro que la empresa no puede beneficiarse de la IA, se devuelve el importe completo.
 
@@ -77,9 +77,10 @@ La elección de modelos y herramientas se decide por proyecto según privacidad,
 
 ## 4. Cómo trabajamos
 
-1. **Diagnóstico**: de 2 a 3 semanas. Se mapean los procesos, se cuantifica en euros el tiempo manual y se calcula el ROI esperado.
-2. **Desarrollo y puesta en marcha**: de 1 a 4 meses, según el alcance.
-3. **Estabilización**: acompañamiento tras el paso a producción, con seguimiento de acierto, latencia y disponibilidad.
+1. **Sesión inicial**: 60 minutos. Viabilidad y estimación de fases y costes.
+2. **Diagnóstico detallado, si se contrata el proyecto**: de 2 a 3 semanas. Se mapean los procesos, se cuantifica en euros el tiempo manual y se calcula el ROI esperado.
+3. **Desarrollo y puesta en marcha**: de 1 a 4 meses, según el alcance. Los proyectos acotados pueden ir más rápido.
+4. **Estabilización**: acompañamiento tras el paso a producción, con seguimiento de acierto, latencia y disponibilidad.
 
 Antes de programar se calcula el retorno esperado. Si los números no salen, no se avanza.
 
@@ -108,7 +109,7 @@ El equipo desarrolla, integra y entrega el código, y el cliente se queda con é
 La sesión de consultoría cuesta 299 € + IVA y se descuenta del proyecto si se contrata el desarrollo. El coste del proyecto depende del alcance.
 
 **¿Cuánto tarda un proyecto?**
-El diagnóstico lleva de 2 a 3 semanas. El desarrollo y la puesta en marcha, de 1 a 4 meses.
+La sesión de 60 minutos da la viabilidad y una estimación de fases y costes. Si se contrata el proyecto, el diagnóstico detallado lleva de 2 a 3 semanas y el desarrollo, de 1 a 4 meses. Los proyectos acotados pueden ir más rápido.
 
 **¿Qué es un agente de IA para una empresa?**
 Un sistema que atiende consultas o ejecuta tareas usando los datos de la propia empresa, por ejemplo responder a clientes por WhatsApp o clasificar correos, y que pasa a una persona los casos sensibles.
@@ -127,7 +128,16 @@ Con Holded, Sage y Odoo, y también con SAP, Salesforce y HubSpot, mediante APIs
 
 ---
 
-## 7. Enlaces de referencia
+## 7. Caso documentado
+
+- **Cliente**: Asociación de Hostelería y Turismo de Navarra.
+- **Solución**: dos chatbots, uno para visitantes de la web y otro para asociados, con un panel de gestión de documentos y analítica.
+- **Datos**: más de 270 conversaciones al mes; implantación en 4 semanas.
+- **Detalle**: https://ia4pymes.tech/blog/caso-real-chatbots-ia-hosteleria-navarra
+
+---
+
+## 8. Enlaces de referencia
 
 - Sitio web: https://ia4pymes.tech
 - Agentes de IA para empresas: https://ia4pymes.tech/agentes-ia-empresas
@@ -136,6 +146,7 @@ Con Holded, Sage y Odoo, y también con SAP, Salesforce y HubSpot, mediante APIs
 - Consultoría de IA para pymes: https://ia4pymes.tech/consultoria-ia-pymes
 - Blog con guías y noticias de IA para pymes: https://ia4pymes.tech/blog
 - Calculadora de ahorro y ROI: https://ia4pymes.tech/#calculadora
+- Guía de costes: https://ia4pymes.tech/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios
 - Reserva de sesión: https://ia4pymes.tech/#consultoria
 - Resumen corto para LLMs: https://ia4pymes.tech/llms.txt
 - English: https://ia4pymes.tech/en

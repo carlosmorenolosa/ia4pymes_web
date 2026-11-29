@@ -46,7 +46,7 @@ export function ServiceFaq({
                 key={faq.question}
                 className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${isOpen ? "border-blue-600" : "border-slate-200 hover:border-blue-200"}`}
               >
-                <button
+                <h3 className="m-0"><button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   className="w-full text-left px-6 py-5 flex items-center justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-inset"
@@ -60,7 +60,7 @@ export function ServiceFaq({
                   >
                     {isOpen ? <Minus className="w-5 h-5" aria-hidden="true" /> : <Plus className="w-5 h-5" aria-hidden="true" />}
                   </div>
-                </button>
+                </button></h3>
 
                 <div
                   className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}

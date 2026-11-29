@@ -14,6 +14,7 @@ import {
 import Link from "next/link"
 import dynamic from "next/dynamic"
 // framer-motion removed from Server Component
+import { HOME_FAQS } from "@/lib/home-faqs"
 import { HomeHeader } from "@/components/home-header"
 import { HomeHero } from "@/components/home-redesign/home-hero"
 import { IntegrationsStrip } from "@/components/home-redesign/integrations-strip"
@@ -46,97 +47,10 @@ const ReviewsSection = dynamic(() =>
 
 export default function Home() {
 
-  const homeFaqs = [
-    {
-      question: "¿Qué es IA4PYMES?",
-      answer: "IA4PYMES es una empresa de desarrollo de software especializada en inteligencia artificial para PYMES. Diseñamos y desarrollamos software a medida, agentes de IA privados y automatizaciones de procesos que reducen costes operativos y aumentan márgenes. Calculamos el ROI esperado de cada proyecto antes de desarrollar: si los números no salen, no avanzamos.",
-    },
-    {
-      question: "¿Es útil esta solución para mi sector?",
-      answer: "La clave no es a qué te dedicas, sino qué procesos lentos o ineficientes tienes. Si hay tareas repetitivas en tu negocio, podemos optimizarlas.",
-    },
-    {
-      question: "¿Tengo que cambiar los programas que ya utilizo?",
-      answer: "Para nada. Adaptamos la IA a tu forma de trabajar actual, integrándola en tus sistemas de siempre sin cortes operativos ni migraciones dolorosas.",
-    },
-    {
-      question: "¿Mis empleados necesitan entender de Inteligencia Artificial?",
-      answer: "Cero. Al ser proyectos a medida, nos encargamos de explicarles todo el funcionamiento de viva voz, paso a paso y de forma muy clara para que lo manejen sin problema.",
-    },
-    {
-      question: "¿Qué pasa si la inversión no sale a cuenta?",
-      answer: "Antes de crear nada, trazamos un mapa de ruta para calcular el retorno de inversión esperado. Si vemos que los números no te benefician, simplemente no avanzamos.",
-    },
-    {
-      question: "¿Están a salvo los datos de mi empresa?",
-      answer: "Por supuesto. Cumplimos con el RGPD, firmamos un acuerdo de confidencialidad y tu información jamás se usa para entrenar modelos de IA públicos.",
-    },
-    {
-      question: "¿Cuáles son los plazos de entrega?",
-      answer: "El diagnóstico inicial nos toma unas 2 o 3 semanas. Después, el desarrollo y la puesta en marcha de los sistemas dura entre 1 y 4 meses.",
-    },
-  ]
-
-  const professionalServiceSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "IA4PYMES - Consultoría y Desarrollo de IA para PYMEs",
-    "url": "https://ia4pymes.tech",
-    "image": "https://ia4pymes.tech/og-image.png",
-    "priceRange": "€€",
-    "email": "contacto@ia4pymes.tech",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "ES"
-    },
-    "areaServed": [
-      { "@type": "Country", "name": "Spain" },
-      { "@type": "AdministrativeArea", "name": "European Union" }
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Servicios de Inteligencia Artificial y Automatización",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Automatización de Procesos Operativos (BPA + IA)",
-            "description": "Extracción OCR de facturas, conciliación contable y generación de presupuestos conectada a ERP/CRM."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Agentes Conversacionales RAG 24/7",
-            "description": "Chatbots para WhatsApp, web y email conectados a bases de conocimiento internas."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Centralitas Telefónicas y Agentes de Voz con IA",
-            "description": "Atención de llamadas en lenguaje natural (<300ms) y agendamiento automático de citas."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Infraestructura de LLMs Locales y Privados",
-            "description": "Despliegue de modelos abiertos en la nube europea u on-premise para máxima confidencialidad y cumplimiento RGPD."
-          }
-        }
-      ]
-    }
-  }
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": homeFaqs.map((faq) => ({
+    "mainEntity": HOME_FAQS.es.map((faq) => ({
       "@type": "Question",
       "name": faq.question,
       "acceptedAnswer": {
@@ -161,10 +75,6 @@ export default function Home() {
 
   return (
     <div className="home-v2">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

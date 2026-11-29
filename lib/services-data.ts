@@ -1,3 +1,4 @@
+import { TIMELINE } from "@/lib/timeline"
 import type { LucideIcon } from "lucide-react"
 import {
   BarChart2,
@@ -37,6 +38,9 @@ export type ServiceLang = "es" | "en"
 export type ServiceId = "ai-agents" | "custom-software" | "process-automation" | "ai-consulting"
 
 export const SITE_URL = "https://ia4pymes.tech"
+
+/** The one entity every page refers to. */
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 
 export interface ServiceCard {
   icon: LucideIcon
@@ -140,17 +144,18 @@ export const SERVICE_UI = {
   es: {
     homePath: "/",
     homeLabel: "Inicio",
+    otherServices: "Otros servicios de IA para pymes",
     backHome: "Volver al Inicio",
     backHomeAria: "Volver a la página de inicio",
     cta: { label: "Reservar Consultoría", href: "/#consultoria" },
     readArticle: "Leer artículo",
     faqCtaQuestion: "¿Tienes alguna otra duda?",
-    offerName: "Consultoría de diagnóstico y hoja de ruta de IA",
+    offerName: "Consultoría inicial y hoja de ruta de IA",
     pricing: {
       stats: [
-        { value: "299 €", label: "Consultoría de diagnóstico + IVA, descontada al 100% si desarrollas con nosotros" },
-        { value: "2-3 sem.", label: "Diagnóstico inicial de tus procesos" },
-        { value: "1-4 meses", label: "Desarrollo y puesta en marcha" },
+        { value: "299 €", label: "Consultoría inicial + IVA, descontada al 100% si desarrollas con nosotros" },
+        { value: "2-3 sem.", label: "Diagnóstico detallado, si contratas el proyecto" },
+        { value: "1-4 meses", label: "Desarrollo y puesta en marcha; los proyectos acotados pueden ir más rápido" },
       ],
       guaranteeTitle: "Garantía de Viabilidad de 15 Minutos",
       guaranteeText:
@@ -163,17 +168,18 @@ export const SERVICE_UI = {
   en: {
     homePath: "/en",
     homeLabel: "Home",
+    otherServices: "Other AI services for SMEs",
     backHome: "Back to Home",
     backHomeAria: "Back to the home page",
     cta: { label: "Book a Consultation", href: "/en#consultoria" },
     readArticle: "Read article",
     faqCtaQuestion: "Have any other questions?",
-    offerName: "AI diagnosis and roadmap consultation",
+    offerName: "Initial AI consultation and roadmap",
     pricing: {
       stats: [
-        { value: "299 €", label: "Diagnosis consultation + VAT, 100% deducted if we build your project" },
-        { value: "2-3 wk", label: "Initial diagnosis of your processes" },
-        { value: "1-4 mo", label: "Development and deployment" },
+        { value: "299 €", label: "Initial consultation + VAT, 100% deducted if we build your project" },
+        { value: "2-3 wk", label: "Detailed diagnosis, if you hire us for the project" },
+        { value: "1-4 mo", label: "Development and deployment; limited scopes can go faster" },
       ],
       guaranteeTitle: "15-Minute Viability Guarantee",
       guaranteeText:
@@ -224,7 +230,7 @@ const aiAgentsEs: ServiceContent = {
         icon: Phone,
         title: "Agentes de voz con IA",
         description:
-          "Reciben y hacen llamadas en lenguaje natural con una latencia inferior a 300 ms. Cualifican oportunidades comerciales y reservan citas en Google Calendar, Cal.com o tu CRM.",
+          "Reciben y hacen llamadas en lenguaje natural. Cualifican oportunidades comerciales y reservan citas en Google Calendar, Cal.com o tu CRM.",
         benefit: "Citas en tu calendario",
       },
       {
@@ -281,7 +287,7 @@ const aiAgentsEs: ServiceContent = {
       },
     ],
     example: {
-      text: "Para la Asociación de Hostelería y Turismo de Navarra desarrollamos un chatbot con IA que atiende al instante las consultas de asociados y visitantes en su web.",
+      text: "Para la Asociación de Hostelería y Turismo de Navarra desarrollamos dos chatbots con IA, uno para los visitantes de su web y otro para los asociados. Gestionan más de 270 conversaciones al mes y se implantaron en 4 semanas.",
       link: {
         title: "Lee el caso completo",
         href: "/blog/caso-real-chatbots-ia-hosteleria-navarra",
@@ -375,12 +381,12 @@ const aiAgentsEs: ServiceContent = {
       {
         question: "¿Cuánto cuesta un agente de IA para una pyme?",
         answer:
-          "Empezamos con una consultoría de diagnóstico de 299 € + IVA que te descontamos al 100% si desarrollamos el proyecto. El presupuesto del agente depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
+          "Empezamos con una consultoría inicial de 299 € + IVA que te descontamos al 100% si desarrollamos el proyecto. El presupuesto del agente depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
       },
       {
         question: "¿Cuáles son los plazos de entrega?",
         answer:
-          "El diagnóstico inicial nos toma unas 2 o 3 semanas. Después, el desarrollo y la puesta en marcha del agente dura entre 1 y 4 meses.",
+          TIMELINE.es,
       },
       {
         question: "¿Mis empleados necesitan entender de Inteligencia Artificial?",
@@ -393,7 +399,7 @@ const aiAgentsEs: ServiceContent = {
     headingLead: "Reserva tu consultoría y",
     headingHighlight: "calcula el ROI de tu agente",
     text:
-      "En una sesión de 60 minutos analizamos la viabilidad técnica de tu caso y te entregamos un plan de desarrollo con fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
+      "En una sesión de 60 minutos analizamos la viabilidad técnica de tu caso y te entregamos un plan de desarrollo con una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
   },
 }
 
@@ -434,7 +440,7 @@ const aiAgentsEn: ServiceContent = {
         icon: Phone,
         title: "AI voice agents",
         description:
-          "They take and make calls in natural language with latency under 300 ms. They qualify sales leads and book appointments in Google Calendar, Cal.com or your CRM.",
+          "They take and make calls in natural language. They qualify sales leads and book appointments in Google Calendar, Cal.com or your CRM.",
         benefit: "Bookings in your calendar",
       },
       {
@@ -490,7 +496,7 @@ const aiAgentsEn: ServiceContent = {
       },
     ],
     example: {
-      text: "For the Hospitality and Tourism Association of Navarra we built an AI chatbot that answers questions from members and visitors on their website, instantly.",
+      text: "For the Hospitality and Tourism Association of Navarra we built two AI chatbots, one for website visitors and one for members. They handle more than 270 conversations a month and were implemented in 4 weeks.",
     },
   },
   focus: {
@@ -580,12 +586,12 @@ const aiAgentsEn: ServiceContent = {
       {
         question: "How much does an AI agent cost for an SME?",
         answer:
-          "We start with a 299 € + VAT diagnosis consultation, which we deduct in full if we build the project. The agent's budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
+          "We start with a 299 € + VAT initial consultation, which we deduct in full if we build the project. The agent's budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
       },
       {
         question: "What are the delivery timelines?",
         answer:
-          "The initial diagnosis takes about 2 to 3 weeks. After that, building and deploying the agent takes between 1 and 4 months.",
+          TIMELINE.en,
       },
       {
         question: "Do my employees need to understand Artificial Intelligence?",
@@ -598,7 +604,7 @@ const aiAgentsEn: ServiceContent = {
     headingLead: "Book your consultation and",
     headingHighlight: "calculate your agent's ROI",
     text:
-      "In a 60-minute session we assess the technical feasibility of your case and hand you a development plan with phases and costs. You decide whether to build it yourself or have us build it.",
+      "In a 60-minute session we assess the technical feasibility of your case and hand you a development plan with an estimate of phases and costs. You decide whether to build it yourself or have us build it.",
   },
 }
 
@@ -783,12 +789,12 @@ const customSoftwareEs: ServiceContent = {
       {
         question: "¿Cuánto cuesta un software a medida para una pyme?",
         answer:
-          "Empezamos con una consultoría de diagnóstico de 299 € + IVA que te descontamos al 100% si desarrollamos el proyecto. El presupuesto depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
+          "Empezamos con una consultoría inicial de 299 € + IVA que te descontamos al 100% si desarrollamos el proyecto. El presupuesto depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
       },
       {
         question: "¿Cuánto se tarda en desarrollarlo?",
         answer:
-          "El diagnóstico inicial nos toma unas 2 o 3 semanas. Después, el desarrollo y la puesta en marcha duran entre 1 y 4 meses.",
+          TIMELINE.es,
       },
       {
         question: "¿Quién se ocupa del software después de la entrega?",
@@ -801,7 +807,7 @@ const customSoftwareEs: ServiceContent = {
     headingLead: "Reserva tu consultoría y",
     headingHighlight: "define tu software a medida",
     text:
-      "En una sesión de 60 minutos analizamos la viabilidad técnica del proyecto y te entregamos un plan de desarrollo con fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
+      "En una sesión de 60 minutos analizamos la viabilidad técnica del proyecto y te entregamos un plan de desarrollo con una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
   },
 }
 
@@ -984,12 +990,12 @@ const customSoftwareEn: ServiceContent = {
       {
         question: "How much does custom software cost for an SME?",
         answer:
-          "We start with a 299 € + VAT diagnosis consultation, which we deduct in full if we build the project. The budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
+          "We start with a 299 € + VAT initial consultation, which we deduct in full if we build the project. The budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
       },
       {
         question: "How long does it take to build?",
         answer:
-          "The initial diagnosis takes about 2 to 3 weeks. After that, development and deployment take between 1 and 4 months.",
+          TIMELINE.en,
       },
       {
         question: "Who looks after the software after delivery?",
@@ -1002,7 +1008,7 @@ const customSoftwareEn: ServiceContent = {
     headingLead: "Book your consultation and",
     headingHighlight: "scope your custom software",
     text:
-      "In a 60-minute session we assess the technical feasibility of the project and hand you a development plan with phases and costs. You decide whether to build it yourself or have us build it.",
+      "In a 60-minute session we assess the technical feasibility of the project and hand you a development plan with an estimate of phases and costs. You decide whether to build it yourself or have us build it.",
   },
 }
 
@@ -1191,12 +1197,12 @@ const processAutomationEs: ServiceContent = {
       {
         question: "¿Cuánto cuesta automatizar un proceso?",
         answer:
-          "Empezamos con una consultoría de diagnóstico de 299 € + IVA que te descontamos al 100% si desarrollamos el proyecto. El presupuesto depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
+          "Empezamos con una consultoría inicial de 299 € + IVA que te descontamos al 100% si desarrollamos el proyecto. El presupuesto depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
       },
       {
         question: "¿Cuáles son los plazos de entrega?",
         answer:
-          "El diagnóstico inicial nos toma unas 2 o 3 semanas. Después, el desarrollo y la puesta en marcha de la automatización duran entre 1 y 4 meses.",
+          TIMELINE.es,
       },
       {
         question: "¿Están a salvo los datos de mi empresa?",
@@ -1209,7 +1215,7 @@ const processAutomationEs: ServiceContent = {
     headingLead: "Reserva tu consultoría y",
     headingHighlight: "calcula cuánto ahorras",
     text:
-      "En una sesión de 60 minutos revisamos tus procesos, analizamos la viabilidad técnica y te entregamos un plan con fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
+      "En una sesión de 60 minutos revisamos tus procesos, analizamos la viabilidad técnica y te entregamos un plan con una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
   },
 }
 
@@ -1396,12 +1402,12 @@ const processAutomationEn: ServiceContent = {
       {
         question: "How much does it cost to automate a process?",
         answer:
-          "We start with a 299 € + VAT diagnosis consultation, which we deduct in full if we build the project. The budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
+          "We start with a 299 € + VAT initial consultation, which we deduct in full if we build the project. The budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
       },
       {
         question: "What are the delivery timelines?",
         answer:
-          "The initial diagnosis takes about 2 to 3 weeks. After that, building and deploying the automation takes between 1 and 4 months.",
+          TIMELINE.en,
       },
       {
         question: "Is my company's data safe?",
@@ -1414,7 +1420,7 @@ const processAutomationEn: ServiceContent = {
     headingLead: "Book your consultation and",
     headingHighlight: "calculate your savings",
     text:
-      "In a 60-minute session we review your processes, assess technical feasibility and hand you a plan with phases and costs. You decide whether to build it yourself or have us build it.",
+      "In a 60-minute session we review your processes, assess technical feasibility and hand you a plan with an estimate of phases and costs. You decide whether to build it yourself or have us build it.",
   },
 }
 
@@ -1426,7 +1432,7 @@ const aiConsultingEs: ServiceContent = {
   meta: {
     title: "Consultoría de IA para PYMES: Sesión de 60 Minutos | IA4PYMES",
     description:
-      "Consultoría de IA para pymes en 60 minutos: viabilidad, arquitectura y hoja de ruta con fases y costes. 299 € + IVA, descontados si desarrollamos el proyecto.",
+      "Consultoría de IA para pymes en 60 minutos: viabilidad, arquitectura y estimación de fases y costes. 299 € + IVA, descontados si desarrollamos el proyecto.",
     ogTitle: "Consultoría de IA para pymes | IA4PYMES",
   },
   name: "Consultoría de IA para pymes",
@@ -1435,7 +1441,7 @@ const aiConsultingEs: ServiceContent = {
     h1Lead: "Consultoría de inteligencia artificial para pymes,",
     h1Highlight: "una hoja de ruta en 60 minutos",
     intro:
-      "Una videollamada de 60 minutos con nuestros ingenieros por 299 € + IVA. Analizamos la viabilidad técnica de tu caso, diseñamos la arquitectura y te entregamos un plan de desarrollo con fases y costes. Si después desarrollamos el proyecto contigo, te descontamos el 100% de la sesión.",
+      "Una videollamada de 60 minutos con nuestros ingenieros por 299 € + IVA. Analizamos la viabilidad técnica de tu caso, diseñamos la arquitectura y te entregamos un plan de desarrollo con una estimación de fases y costes. Si después desarrollamos el proyecto contigo, te descontamos el 100% de la sesión.",
     secondaryCta: { label: "¿Es para mi empresa?", href: "#para-quien" },
   },
   what: {
@@ -1462,8 +1468,8 @@ const aiConsultingEs: ServiceContent = {
         icon: Route,
         title: "Estimación y hoja de ruta",
         description:
-          "Te entregamos un plan de desarrollo detallado con fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
-        benefit: "Plan con fases y costes",
+          "Te entregamos un plan de desarrollo con una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
+        benefit: "Fases y costes estimados",
       },
     ],
   },
@@ -1484,7 +1490,7 @@ const aiConsultingEs: ServiceContent = {
         icon: Briefcase,
         title: "Dudas entre hacerlo tú o contratarlo",
         description:
-          "Puedes ejecutar la hoja de ruta con tu propio equipo o encargarnos el desarrollo. El plan con fases y costes te sirve en los dos casos.",
+          "Puedes ejecutar la hoja de ruta con tu propio equipo o encargarnos el desarrollo. El plan te sirve en los dos casos.",
       },
       {
         icon: Database,
@@ -1521,7 +1527,7 @@ const aiConsultingEs: ServiceContent = {
       {
         title: "Decides con el plan en la mano",
         description:
-          "Recibes las fases y los costes. Puedes ejecutarlos con tu equipo o encargarnos el desarrollo, y entonces descontamos la sesión.",
+          "Recibes una estimación de fases y costes. Puedes ejecutarlos con tu equipo o encargarnos el desarrollo, y entonces descontamos la sesión.",
         benefit: "Sin obligación de seguir",
       },
     ],
@@ -1562,7 +1568,7 @@ const aiConsultingEs: ServiceContent = {
       {
         question: "¿Qué incluye la consultoría de IA?",
         answer:
-          "Una videollamada de 60 minutos con nuestros ingenieros. Analizamos la viabilidad técnica de tu caso, definimos la arquitectura y los componentes, y te entregamos un plan de desarrollo con fases y costes.",
+          "Una videollamada de 60 minutos con nuestros ingenieros. Analizamos la viabilidad técnica de tu caso, definimos la arquitectura y los componentes, y te entregamos un plan de desarrollo con una estimación de fases y costes.",
       },
       {
         question: "¿Cuánto cuesta la consultoría?",
@@ -1581,7 +1587,7 @@ const aiConsultingEs: ServiceContent = {
       {
         question: "¿Qué plazos tiene el proyecto si sigo adelante?",
         answer:
-          "El diagnóstico inicial de tus procesos nos toma unas 2 o 3 semanas. Después, el desarrollo y la puesta en marcha duran entre 1 y 4 meses.",
+          TIMELINE.es,
       },
       {
         question: "¿Cuánto cuesta el proyecto completo?",
@@ -1611,7 +1617,7 @@ const aiConsultingEn: ServiceContent = {
   meta: {
     title: "AI Consulting for SMEs: 60-Minute Session | IA4PYMES",
     description:
-      "AI consulting for SMEs in 60 minutes: feasibility, architecture and a roadmap with phases and costs. 299 € + VAT, deducted if we build your project.",
+      "AI consulting for SMEs in 60 minutes: feasibility, architecture and an estimate of phases and costs. 299 € + VAT, deducted if we build your project.",
     ogTitle: "AI consulting for SMEs | IA4PYMES",
   },
   name: "AI consulting for SMEs",
@@ -1620,7 +1626,7 @@ const aiConsultingEn: ServiceContent = {
     h1Lead: "AI consulting for SMEs,",
     h1Highlight: "a roadmap in 60 minutes",
     intro:
-      "A 60-minute video call with our engineers for 299 € + VAT. We assess the technical feasibility of your case, design the architecture and hand you a development plan with phases and costs. If we then build the project with you, we deduct 100% of the session.",
+      "A 60-minute video call with our engineers for 299 € + VAT. We assess the technical feasibility of your case, design the architecture and hand you a development plan with an estimate of phases and costs. If we then build the project with you, we deduct 100% of the session.",
     secondaryCta: { label: "Is it right for my company?", href: "#who-its-for" },
   },
   what: {
@@ -1646,8 +1652,8 @@ const aiConsultingEn: ServiceContent = {
         icon: Route,
         title: "Estimate and roadmap",
         description:
-          "We deliver a detailed development plan with phases and costs. You decide whether to build it yourself or have us build it.",
-        benefit: "Plan with phases and costs",
+          "We deliver a development plan with an estimate of phases and costs. You decide whether to build it yourself or have us build it.",
+        benefit: "Estimated phases and costs",
       },
     ],
   },
@@ -1668,7 +1674,7 @@ const aiConsultingEn: ServiceContent = {
         icon: Briefcase,
         title: "You're unsure whether to build or hire",
         description:
-          "You can carry out the roadmap with your own team or have us build it. The plan with phases and costs works for either choice.",
+          "You can carry out the roadmap with your own team or have us build it. The plan works for either choice.",
       },
       {
         icon: Database,
@@ -1705,7 +1711,7 @@ const aiConsultingEn: ServiceContent = {
       {
         title: "You decide with the plan in hand",
         description:
-          "You receive phases and costs. You can carry them out with your own team or have us build the project, and then we deduct the session fee.",
+          "You receive an estimate of phases and costs. You can carry them out with your own team or have us build the project, and then we deduct the session fee.",
         benefit: "No obligation to continue",
       },
     ],
@@ -1746,7 +1752,7 @@ const aiConsultingEn: ServiceContent = {
       {
         question: "What does the AI consultation include?",
         answer:
-          "A 60-minute video call with our engineers. We assess the technical feasibility of your case, define the architecture and components, and hand you a development plan with phases and costs.",
+          "A 60-minute video call with our engineers. We assess the technical feasibility of your case, define the architecture and components, and hand you a development plan with an estimate of phases and costs.",
       },
       {
         question: "How much does the consultation cost?",
@@ -1765,7 +1771,7 @@ const aiConsultingEn: ServiceContent = {
       {
         question: "What are the project timelines if I go ahead?",
         answer:
-          "The initial diagnosis of your processes takes about 2 to 3 weeks. After that, development and deployment take between 1 and 4 months.",
+          TIMELINE.en,
       },
       {
         question: "How much does the full project cost?",
@@ -1843,18 +1849,13 @@ export function buildServiceJsonLd(service: ServiceContent) {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${url}#service`,
     name: service.name,
     serviceType: service.serviceType,
     description: service.meta.description,
     url,
     inLanguage: service.lang === "es" ? "es-ES" : "en",
-    provider: {
-      "@type": "Organization",
-      name: "IA4PYMES",
-      url: SITE_URL,
-      logo: `${SITE_URL}/LOGO.png`,
-      email: "contacto@ia4pymes.tech",
-    },
+    provider: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "IA4PYMES", url: SITE_URL },
     areaServed: { "@type": "Country", name: "Spain" },
     offers: {
       "@type": "Offer",

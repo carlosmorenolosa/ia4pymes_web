@@ -1,6 +1,6 @@
 # IA4PYMES - Empresa de Desarrollo de Software con IA para PYMEs
 
-> IA4PYMES (https://ia4pymes.tech) es una empresa de desarrollo de software especializada en inteligencia artificial para pequeñas y medianas empresas en España. Diseñamos y desarrollamos software a medida, agentes de IA privados y automatizaciones de procesos operativos (BPA), centralitas de voz con IA y despliegues de modelos de lenguaje privados (en nube europea u on-premise) que reducen costes operativos y aumentan márgenes. El ROI de cada proyecto se calcula y audita antes de iniciar el desarrollo, con cumplimiento normativo estricto del RGPD y el EU AI Act. A diferencia de una agencia, nuestro equipo interno desarrolla, integra y entrega el código.
+> IA4PYMES (https://ia4pymes.tech) es una empresa de desarrollo de software especializada en inteligencia artificial para pequeñas y medianas empresas en España. Diseñamos y desarrollamos software a medida, agentes de IA privados y automatizaciones de procesos operativos (BPA), centralitas de voz con IA y despliegues de modelos de lenguaje privados (en nube europea u on-premise) que reducen costes operativos y aumentan márgenes. El ROI esperado de cada proyecto se calcula antes de iniciar el desarrollo. Las soluciones se diseñan conforme al RGPD y teniendo en cuenta el EU AI Act. A diferencia de una agencia, nuestro equipo interno desarrolla, integra y entrega el código.
 
 ## Información Corporativa y Alcance
 
@@ -21,10 +21,10 @@
 
 2. **Agentes Conversacionales RAG 24/7 (WhatsApp, Web y Correo)**
    - Asistentes multicanal conectados a bases de conocimiento corporativas (tarifas, catálogos, normativas internas, manuales técnicos).
-   - Recuperación híbrida de información (Dense + BM25 Sparse Search + Reranking) con cero alucinaciones y guardarraíles de seguridad.
+   - Recuperación híbrida de información (Dense + BM25 Sparse Search + Reranking), con respuestas limitadas a la documentación de la empresa y guardarraíles de seguridad.
 
 3. **Centralitas Telefónicas y Agentes de Voz con IA**
-   - Recepción y emisión de llamadas en lenguaje natural con latencia ultrabaja (<300 ms).
+   - Recepción y emisión de llamadas en lenguaje natural.
    - Cualificación de oportunidades comerciales y reserva autónoma de citas sincronizada con Google Calendar, Cal.com o CRM de salud/legal.
 
 4. **Despliegue de LLMs Locales, Privados y Soberanos**
@@ -41,7 +41,7 @@
 - [Agentes de IA para empresas](https://ia4pymes.tech/agentes-ia-empresas): agentes de IA que atienden WhatsApp, web, correo y teléfono con los datos de tu empresa, en nube europea u on-premise.
 - [Desarrollo de software a medida para pymes](https://ia4pymes.tech/desarrollo-software-a-medida-pymes): aplicaciones web, herramientas internas y sistemas conectados a Holded, Sage u Odoo; el código es del cliente, sin lock-in.
 - [Automatización de procesos con IA](https://ia4pymes.tech/automatizacion-procesos-ia): facturas, albaranes, presupuestos y correos procesados con validación en un clic y registrados en el ERP.
-- [Consultoría de IA para pymes](https://ia4pymes.tech/consultoria-ia-pymes): sesión de 60 minutos con viabilidad, arquitectura y hoja de ruta con fases y costes; 299 € + IVA, descontados si desarrollamos el proyecto.
+- [Consultoría de IA para pymes](https://ia4pymes.tech/consultoria-ia-pymes): sesión de 60 minutos con viabilidad, arquitectura y estimación de fases y costes; 299 € + IVA, descontados si desarrollamos el proyecto.
 
 English versions: https://ia4pymes.tech/en/ai-agents-for-business, https://ia4pymes.tech/en/custom-software-development-smes, https://ia4pymes.tech/en/ai-process-automation, https://ia4pymes.tech/en/ai-consulting-smes
 
@@ -62,10 +62,18 @@ English versions: https://ia4pymes.tech/en/ai-agents-for-business, https://ia4py
 ## Política de Garantía y Soberanía Tecnológica
 
 - **ROI previo al desarrollo**: Calculamos el retorno esperado antes de programar. Si los números no salen, el proyecto no avanza.
-- **Garantía de Cero Alucinaciones**: Arquitectura Human-in-the-Loop en todos los flujos sensibles de facturación, contratos o presupuestos comerciales.
+- **Validación humana**: una persona aprueba el resultado (Human-in-the-Loop) en todos los flujos sensibles de facturación, contratos o presupuestos comerciales.
 - **Propiedad Intelectual 100% del Cliente**: Código fuente, pipelines de n8n, bases vectoriales y configuraciones entregados llave en mano sin dependencias cautivas (*no vendor lock-in*).
-- **Cumplimiento Regulatorio Europeo**: Soluciones auditadas bajo el RGPD y el Reglamento de Inteligencia Artificial de la UE (EU AI Act).
-- **SLA de Estabilización**: Soporte técnico directo, monitorización de latencias y calibración de precisión tras el despliegue en producción.
+- **Normativa europea**: diseño conforme al RGPD y teniendo en cuenta el Reglamento de Inteligencia Artificial de la UE (EU AI Act).
+- **Estabilización**: soporte técnico directo, monitorización de latencias y calibración de precisión tras el despliegue en producción.
+
+---
+
+## Precio, plazos y caso documentado
+
+- **Precio**: consultoría inicial de 299 € + IVA, descontada si se contrata el desarrollo. Rangos de proyecto: 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € y más de 50.000 €. [Guía de costes](https://ia4pymes.tech/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios)
+- **Plazos**: La sesión de 60 minutos da la viabilidad y una estimación de fases y costes. Si se contrata el proyecto, el diagnóstico detallado lleva de 2 a 3 semanas y el desarrollo, de 1 a 4 meses. Los proyectos acotados pueden ir más rápido.
+- **Caso**: dos chatbots para la Asociación de Hostelería y Turismo de Navarra, con más de 270 conversaciones al mes e implantados en 4 semanas. [Caso completo](https://ia4pymes.tech/blog/caso-real-chatbots-ia-hosteleria-navarra)
 
 ---
 

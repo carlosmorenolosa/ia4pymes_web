@@ -18,7 +18,7 @@ const i18n = {
     included2Title: "2. Componentes y Tecnologías",
     included2Desc: "Especificamos qué componentes técnicos, APIs y modelos de IA (locales o en la nube) son los más rentables y eficientes para desplegar.",
     included3Title: "3. Estimación y Roadmap",
-    included3Desc: "Te entregamos un plan de desarrollo detallado con fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
+    included3Desc: "Te entregamos un plan de desarrollo con una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
     guarantee1Title: "Garantía de Reembolso en Proyecto",
     guarantee1Desc: (
       <span>
@@ -48,7 +48,7 @@ const i18n = {
     included2Title: "2. Components & Stack",
     included2Desc: "We specify which technical components, APIs, and AI models (local or cloud-based) are the most cost-effective and efficient to deploy.",
     included3Title: "3. Estimation & Roadmap",
-    included3Desc: "We deliver a detailed development plan with phases and costs. You decide whether to build it yourself or have us build it.",
+    included3Desc: "We deliver a development plan with an estimate of phases and costs. You decide whether to build it yourself or have us build it.",
     guarantee1Title: "Project Refund Guarantee",
     guarantee1Desc: (
       <span>
