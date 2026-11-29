@@ -94,10 +94,11 @@ components:
     padding: "0.75rem 1rem"
 ---
 
-## Home and service pages (ES and EN)
+## Home, service, blog and legal pages (ES and EN)
 
-The home and service landing pages follow a newer art direction, implemented in
-`components/home-redesign/`. Where it conflicts with the rules below, it wins on
+The home, the service landing pages, the blog (index and articles) and the legal
+pages follow a newer art direction, implemented in `components/home-redesign/`.
+Both languages of the blog render the same components, in `components/blog/`. Where it conflicts with the rules below, it wins on
 those pages only: the gradient headline accent, gradient primary buttons, soft
 radial section glows, the hero grid, the navy examples section, 12px button radius,
 and Geist Mono for kickers and mock-up tags. Fonts remain Inter and Geist Mono.

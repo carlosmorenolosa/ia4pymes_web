@@ -29145,11 +29145,11 @@ AI multiplies productivity, but empathy multiplies loyalty and the long-term suc
         lang: "es",
         translationSlug: "how-much-does-it-cost-implement-ai-sme-real-prices",
         content: `
-En IA4PYMES el primer paso es una consultoría de diagnóstico de 299 € + IVA (361,79 € en total), que descontamos al 100% si después desarrollamos el proyecto contigo. El desarrollo se presupuesta según su alcance, y al pedirnos presupuesto eliges uno de estos rangos: 2.000 € - 10.000 €, 10.000 € - 30.000 €, 30.000 € - 50.000 € o más de 50.000 €.
+En IA4PYMES el primer paso es una consultoría inicial de 299 € + IVA (361,79 € en total), que descontamos al 100% si después desarrollamos el proyecto contigo. El desarrollo se presupuesta según su alcance, y al pedirnos presupuesto eliges uno de estos rangos: 2.000 € - 10.000 €, 10.000 € - 30.000 €, 30.000 € - 50.000 € o más de 50.000 €.
 
 No publicamos una tarifa cerrada por tipo de proyecto porque dos encargos con el mismo nombre pueden pedir un trabajo muy distinto. Un chatbot que responde preguntas frecuentes en la web tiene poco que ver con uno que además consulta tu ERP y atiende por WhatsApp.
 
-## Qué incluye la consultoría de diagnóstico
+## Qué incluye la consultoría inicial
 
 Es una sesión de 60 minutos en la que revisamos tus procesos, analizamos la viabilidad técnica y te entregamos un plan con una estimación de fases y costes. Con ese plan decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.
 
@@ -29193,13 +29193,13 @@ Una tarea que haces una vez al mes y te lleva 10 minutos no justifica un desarro
 
 La sesión de 60 minutos te da la viabilidad y una estimación de fases y costes. Si contratas el proyecto, el diagnóstico detallado lleva de 2 a 3 semanas y el desarrollo, de 1 a 4 meses. Los proyectos acotados pueden ir más rápido.
 
-Si quieres saber en qué rango encaja tu caso, [reserva la consultoría de diagnóstico](/#consultoria) o consulta cómo funciona la [consultoría de IA para pymes](/consultoria-ia-pymes).
+Si quieres saber en qué rango encaja tu caso, [reserva la consultoría inicial](/#consultoria) o consulta cómo funciona la [consultoría de IA para pymes](/consultoria-ia-pymes).
 
 ## Preguntas frecuentes
 
 ### ¿Cuánto cuesta implementar IA en una pyme?
 
-La consultoría de diagnóstico cuesta 299 € + IVA y se descuenta si desarrollamos el proyecto. El desarrollo depende del alcance, y los rangos de presupuesto van desde 2.000 € - 10.000 € hasta más de 50.000 €.
+La consultoría inicial cuesta 299 € + IVA y se descuenta si desarrollamos el proyecto. El desarrollo depende del alcance, y los rangos de presupuesto van desde 2.000 € - 10.000 € hasta más de 50.000 €.
 
 ### ¿La consultoría se descuenta del presupuesto?
 
@@ -29223,11 +29223,11 @@ Si contratas el proyecto, el diagnóstico detallado lleva de 2 a 3 semanas y el 
         lang: "en",
         translationSlug: "cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
         content: `
-At IA4PYMES the first step is a diagnosis consultation that costs 299 € + VAT (361.79 € in total), and we deduct all of it if we then build the project with you. Development is quoted according to its scope, and when you ask for a quote you choose one of these budget ranges: 2,000 € - 10,000 €, 10,000 € - 30,000 €, 30,000 € - 50,000 € or more than 50,000 €.
+At IA4PYMES the first step is an initial consultation that costs 299 € + VAT (361.79 € in total), and we deduct all of it if we then build the project with you. Development is quoted according to its scope, and when you ask for a quote you choose one of these budget ranges: 2,000 € - 10,000 €, 10,000 € - 30,000 €, 30,000 € - 50,000 € or more than 50,000 €.
 
 We don't publish a fixed price per type of project because two jobs with the same name can require very different work. A chatbot that answers common questions on your website has little in common with one that also queries your ERP and replies on WhatsApp.
 
-## What the diagnosis consultation includes
+## What the initial consultation includes
 
 In a 60-minute session we review your processes, assess technical feasibility and give you a plan with an estimate of phases and costs. With that plan you decide whether to implement it yourself or have us build it.
 
@@ -29271,13 +29271,13 @@ A task you do once a month in 10 minutes does not justify custom development. It
 
 The 60-minute session gives you feasibility and an estimate of phases and costs. If you hire us for the project, the detailed diagnosis takes 2 to 3 weeks and development takes 1 to 4 months. Projects with a limited scope can go faster.
 
-To find out which range fits your case, [book the diagnosis consultation](/en#consultoria) or see how our [AI consulting for SMEs](/en/ai-consulting-smes) works.
+To find out which range fits your case, [book the initial consultation](/en#consultoria) or see how our [AI consulting for SMEs](/en/ai-consulting-smes) works.
 
 ## FAQ
 
 ### How much does it cost to implement AI in an SME?
 
-The diagnosis consultation costs 299 € + VAT and is deducted if we build the project. Development depends on scope, and budget ranges go from 2,000 € - 10,000 € to more than 50,000 €.
+The initial consultation costs 299 € + VAT and is deducted if we build the project. Development depends on scope, and budget ranges go from 2,000 € - 10,000 € to more than 50,000 €.
 
 ### Is the consultation fee deducted from the project budget?
 

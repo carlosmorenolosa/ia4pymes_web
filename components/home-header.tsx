@@ -49,7 +49,16 @@ const COPY = {
   },
 }
 
-export function HomeHeader({ splashFinished, lang = "es" }: { splashFinished: boolean; lang?: Lang }) {
+export function HomeHeader({
+  splashFinished,
+  lang = "es",
+  switchHref,
+}: {
+  splashFinished: boolean
+  lang?: Lang
+  /** Same page in the other language; defaults to the other home. */
+  switchHref?: string
+}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const t = COPY[lang]
@@ -109,7 +118,7 @@ export function HomeHeader({ splashFinished, lang = "es" }: { splashFinished: bo
               <div className="flex items-center gap-1 px-2">
                 <span className="text-base font-bold text-blue-600 cursor-default">{t.current}</span>
                 <span className="text-slate-300 text-xs">|</span>
-                <Link href={t.switchTo.href} className="text-base font-semibold text-slate-600 hover:text-slate-700 transition-colors">{t.switchTo.label}</Link>
+                <Link href={switchHref ?? t.switchTo.href} className="text-base font-semibold text-slate-600 hover:text-slate-700 transition-colors">{t.switchTo.label}</Link>
               </div>
               <div className="w-px h-6 bg-slate-200 mx-2" />
               <div className="hover:scale-105 active:scale-95 transition-transform duration-300">
@@ -162,7 +171,7 @@ export function HomeHeader({ splashFinished, lang = "es" }: { splashFinished: bo
           <div className="flex items-center gap-4">
             <span className="text-xl font-bold text-blue-600">{t.current}</span>
             <span className="text-slate-300">|</span>
-            <Link href={t.switchTo.href} onClick={() => setMobileMenuOpen(false)} className="text-xl font-bold text-slate-600 hover:text-slate-700 transition-colors">{t.switchTo.label}</Link>
+            <Link href={switchHref ?? t.switchTo.href} onClick={() => setMobileMenuOpen(false)} className="text-xl font-bold text-slate-600 hover:text-slate-700 transition-colors">{t.switchTo.label}</Link>
           </div>
           <div className="w-full h-px bg-slate-100 my-4 max-w-xs" />
           <AnchorLink

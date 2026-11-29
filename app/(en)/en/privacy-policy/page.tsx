@@ -1,5 +1,6 @@
 import { Shield, Lock, Eye, FileText, CheckCircle, Cpu } from "lucide-react"
 import { HomeHeader } from "@/components/home-header"
+import "@/components/home-redesign/home-redesign.css"
 import { LegalFooter } from "@/components/legal-footer"
 
 import type { Metadata } from "next"
@@ -19,28 +20,30 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyEN() {
   return (
-    <>
-      <HomeHeader splashFinished={true} lang="en" />
+    <div className="home-v2 svc pg pg-legal">
+      <HomeHeader splashFinished={true} lang="en" switchHref="/politica-privacidad" />
 
-      <main className="min-h-screen bg-white text-slate-800 pt-28 sm:pt-36">
+      <main className="bg-transparent">
         {/* Hero Section */}
-        <section className="py-12 sm:py-16 bg-white relative">
-          <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-6 drop-shadow-sm leading-[1.1]">
-              Privacy <span className="text-blue-600">Policy</span>
-            </h1>
-            <p className="text-xl sm:text-xl text-slate-600 max-w-3xl leading-relaxed mb-4">
-              At IA4PYMES, we ensure data confidentiality, strict GDPR compliance, and maximum transparency in accordance with the European Union Artificial Intelligence Act (EU AI Act).
-            </p>
-            <p className="text-xs font-bold text-slate-600 max-w-[70ch]">
-              Last updated: November 2026
-            </p>
-          </div>
-        </section>
+        <div className="nx">
+          <section id="inicio" className="nx-hero">
+            <div className="wrap">
+              <h1>
+                Privacy <span>Policy</span>
+              </h1>
+              <p className="lead">
+                At IA4PYMES, we ensure data confidentiality, strict GDPR compliance, and maximum transparency in accordance with the European Union Artificial Intelligence Act (EU AI Act).
+              </p>
+              <p className="pg-meta">
+                Last updated: November 2026
+              </p>
+            </div>
+          </section>
+        </div>
 
         {/* Content Section (Open Layout, Same Style as Landing) */}
-        <section className="py-12 sm:py-16 bg-slate-50/50 border-t border-slate-100">
-          <div className="container mx-auto px-4 sm:px-6 max-w-3xl space-y-16">
+        <section className="py-12 sm:py-20">
+          <div className="pg-doc space-y-14">
 
             {/* Section 1 */}
             <div className="space-y-4">
@@ -185,9 +188,9 @@ export default function PrivacyPolicyEN() {
 
           </div>
         </section>
-
-        <LegalFooter lang="en" />
       </main>
-    </>
+
+      <LegalFooter lang="en" />
+    </div>
   )
 }

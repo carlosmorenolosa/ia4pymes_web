@@ -281,6 +281,53 @@ async function checkFounders(base) {
   }
 }
 
+/** Legal and blog pages share the art direction of the home and the service pages. */
+const STYLED = {
+  "/aviso-legal": "/en/legal-notice",
+  "/politica-privacidad": "/en/privacy-policy",
+  "/politica-cookies": "/en/cookie-policy",
+  "/terminos": "/en/terms",
+  "/blog": "/en/blog",
+  "/blog/conectar-crm-erp-antes-de-ia-pymes": "/en/blog/connect-crm-erp-before-ai-smes",
+}
+
+async function checkArtDirection(browser, base) {
+  console.log("\n=== Sintonía visual ===")
+  const page = await browser.newPage({ viewport: VIEWPORT_MOBILE })
+  for (const [es, en] of Object.entries(STYLED)) {
+    for (const [path, other] of [[es, en], [en, es]]) {
+      await page.goto(base + path, { waitUntil: "load" })
+      const info = await page.evaluate((target) => {
+        const rgb = (v) => (v.match(/[\d.]+/g) || []).map(Number)
+        const bright = (el) => {
+          for (let n = el; n; n = n.parentElement) {
+            const c = rgb(getComputedStyle(n).backgroundColor)
+            if (c.length === 3 || c[3] > 0.9) return (c[0] + c[1] + c[2]) / 3
+          }
+          return 255
+        }
+        const h1 = document.querySelector(".nx-hero h1")
+        const body = document.querySelector("article p, main section:not(.nx-hero):not(.svc-cta) p")
+        const wide = [...document.querySelectorAll("main h1, main h2, main p, main li")].find((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest(".pg-table, .overflow-x-auto, pre"))
+        return {
+          hero: !!h1,
+          h1s: document.querySelectorAll("h1").length,
+          light: bright(document.querySelector("main")) > 200 && (!body || bright(body) > 200),
+          nav: !!document.querySelector("header nav"),
+          switches: !!document.querySelector(`header a[href="${target}"]`),
+          icons: [...document.querySelectorAll("main h2 svg")].every((i) => !/, 0\)$|transparent/.test(getComputedStyle(i).color)),
+          overflow: document.documentElement.scrollWidth > innerWidth || !!wide,
+          jargon: /Retornar al|CORE_SYSTEM|Iniciar Despliegue|Start Deployment|Research Team|Leer Documento/i.test(document.body.innerText),
+        }
+      }, other)
+      record(info.hero && info.h1s === 1 && info.light && info.nav && info.icons, `${path} comparte portada, fondo y menú con la home`, JSON.stringify(info))
+      record(info.switches, `${path} cambia de idioma a su equivalente`)
+      record(!info.overflow && !info.jargon, `${path} no desborda en móvil ni conserva la jerga anterior`)
+    }
+  }
+  await page.close()
+}
+
 async function checkPostLinks(base) {
   console.log("\n=== Enlaces internos de los artículos ===")
   for (const [path, guide] of Object.entries(POSTS)) {
@@ -593,6 +640,7 @@ try {
   await runGroup("coherencia", () => checkConsistency(server.base))
   await runGroup("peso", () => checkWeight(browser, server.base))
   await runGroup("fundadores", () => checkFounders(server.base))
+  await runGroup("sintonía", () => checkArtDirection(browser, server.base))
   await runGroup("sitemap", () => checkSitemap(server.base))
   await runGroup("enlaces de artículos", () => checkPostLinks(server.base))
   await runGroup("páginas y enlaces", () => visitEachPage(browser, server.base))
