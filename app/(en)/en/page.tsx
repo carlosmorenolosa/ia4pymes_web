@@ -102,24 +102,6 @@ export default function HomeEN() {
     },
   ]
 
-  const organizationSchemaEN = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "IA4PYMES",
-    "url": "https://ia4pymes.tech/en",
-    "logo": "https://ia4pymes.tech/LOGO.png",
-    "description": "AI & Process Automation Consultancy and Engineering for Small and Medium-Sized Enterprises in Europe.",
-    "email": "contacto@ia4pymes.tech",
-    "sameAs": [
-      "https://es.linkedin.com/company/ia4pymestech",
-      "https://www.instagram.com/ia4pymes/",
-      "https://www.youtube.com/@IA4PYMES",
-      "https://x.com/Ia4Pymes",
-      "https://www.tiktok.com/@ia4pymes",
-      "https://www.facebook.com/profile.php?id=61560704600913"
-    ]
-  }
-
   const professionalServiceSchemaEN = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -127,7 +109,6 @@ export default function HomeEN() {
     "url": "https://ia4pymes.tech/en",
     "image": "https://ia4pymes.tech/og-image.png",
     "priceRange": "€€",
-    "telephone": "+34-600-000-000",
     "email": "contacto@ia4pymes.tech",
     "address": {
       "@type": "PostalAddress",
@@ -136,54 +117,6 @@ export default function HomeEN() {
     "areaServed": [
       { "@type": "Country", "name": "Spain" },
       { "@type": "AdministrativeArea", "name": "European Union" }
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "3",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "review": [
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Organization",
-          "name": "Apartamento Club — Creative Agency"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5"
-        },
-        "reviewBody": "We needed a high-performance agency website without inflated agency fees or delays. Communication with IA4PYMES was direct, fast, and delivered on time."
-      },
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Organization",
-          "name": "Vandalverse"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5"
-        },
-        "reviewBody": "They built a blazing-fast e-commerce platform and automated order management at a fraction of traditional agency quotes. Outstanding post-launch support."
-      },
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Organization",
-          "name": "Navarra Hospitality & Tourism Association"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5"
-        },
-        "reviewBody": "They developed an AI chatbot that instantly answers inquiries from members and visitors on our website. Their team has been remarkably fast, diligent, and responsive to every need."
-      }
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -202,7 +135,7 @@ export default function HomeEN() {
           "itemOffered": {
             "@type": "Service",
             "name": "24/7 Conversational RAG Agents",
-            "description": "WhatsApp, web, and email chatbots connected to private company knowledge bases with zero hallucinations."
+            "description": "WhatsApp, web, and email chatbots connected to private company knowledge bases."
           }
         },
         {
@@ -255,10 +188,6 @@ export default function HomeEN() {
     <div className="home-v2">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchemaEN) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchemaEN) }}
       />
       <script
@@ -283,7 +212,7 @@ export default function HomeEN() {
             <FadeIn>
               <header className="text-center mb-12 sm:mb-16">
                 <h2 id="what-we-do-heading" className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-6 leading-[1.1]">
-                  What we do: <span className="text-blue-600">AI software development</span> for your SME
+                  <span className="text-blue-600">AI services</span> for SMEs
                 </h2>
                 <p className="max-w-3xl mx-auto text-base sm:text-xl lg:text-xl text-slate-600 px-4">
                   Three lines of work, one in-house team that writes and maintains the code: we ship to production, not slide decks.
@@ -402,7 +331,7 @@ export default function HomeEN() {
                   <div className="bg-slate-50 rounded-[2.5rem] p-8 sm:p-12 relative overflow-hidden group">
                     <h3 className="text-xl font-bold text-slate-900 mb-6 text-center tracking-tight flex items-center justify-center gap-2.5">
                       <Mail className="w-5 h-5 text-blue-600 shrink-0" aria-hidden="true" />
-                      Join hundreds of SMEs
+                      Subscribe to the newsletter
                     </h3>
                     <div className="relative group/btn w-full mt-8 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-300">
                       <div className="absolute -inset-1 bg-blue-600 rounded-full blur opacity-30 group-hover/btn:opacity-75 transition duration-500"></div>
@@ -469,7 +398,7 @@ export default function HomeEN() {
                   step: "02",
                   title: "Agent Architecture & ERP/CRM Integration",
                   description:
-                    "We design and build private AI agents connecting directly to your management systems (ERP, CRM, databases), ensuring positive ROI in record time.",
+                    "We design and build private AI agents connecting directly to your management systems (ERP, CRM, databases), with the expected return calculated before we start.",
                   benefit: "Integration with your systems",
                 },
                 {
@@ -623,7 +552,7 @@ export default function HomeEN() {
                   id="contact-heading"
                   className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-6"
                 >
-                  Request Your Free Diagnosis: <span className="text-blue-600">Let&apos;s Discuss Your Project</span>
+                  Request a quote with no commitment: <span className="text-blue-600">Let&apos;s Discuss Your Project</span>
                 </h2>
                 <p className="max-w-4xl mx-auto text-base sm:text-xl lg:text-xl xl:text-xl text-slate-600 leading-relaxed px-4">
                   Start your operational transformation today by sharing details about your processes. Our engineering team will evaluate your case to design the optimal Artificial Intelligence architecture.
@@ -636,7 +565,7 @@ export default function HomeEN() {
                 <ul className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-4 sm:gap-8 text-slate-600 list-none">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 sm:w-5 h-4 sm:h-5 text-green-500" aria-hidden="true" />
-                    <span className="font-medium text-base sm:text-base">100% Free</span>
+                    <span className="font-medium text-base sm:text-base">Free request</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 sm:w-5 h-4 sm:h-5 text-green-500" aria-hidden="true" />
@@ -644,7 +573,7 @@ export default function HomeEN() {
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 sm:w-5 h-4 sm:h-5 text-green-500" aria-hidden="true" />
-                    <span className="font-medium text-base sm:text-base">Immediate Response</span>
+                    <span className="font-medium text-base sm:text-base">GDPR-compliant data handling</span>
                   </li>
                 </ul>
                 <Link

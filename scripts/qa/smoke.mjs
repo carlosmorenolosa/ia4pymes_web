@@ -167,6 +167,40 @@ async function checkSitemap(base) {
   record(urls.length > 0 && repeated.length === 0, "el sitemap no repite URLs", `${urls.length} URLs, ${repeated.length} repetidas`)
 }
 
+const HOME_KEYWORD = { "/": "ia para pymes", "/en": "ai for smes" }
+const SERVICE_PAGES = {
+  es: ["/agentes-ia-empresas", "/desarrollo-software-a-medida-pymes", "/automatizacion-procesos-ia", "/consultoria-ia-pymes"],
+  en: ["/en/ai-agents-for-business", "/en/custom-software-development-smes", "/en/ai-process-automation", "/en/ai-consulting-smes"],
+}
+
+function jsonLd(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]))
+}
+
+async function checkSearchCopy(base) {
+  console.log("\n=== Textos y datos estructurados ===")
+  for (const [path, keyword] of Object.entries(HOME_KEYWORD)) {
+    const html = await (await fetch(base + path)).text()
+    const text = (re) => (html.match(re)?.[0] ?? "").replace(/<[^>]+>/g, "").toLowerCase()
+    record(text(/<title>.*?<\/title>/s).includes(keyword), `${path} lleva "${keyword}" en el título`)
+    record(text(/<h1.*?<\/h1>/s).includes(keyword), `${path} lleva "${keyword}" en el h1`)
+    const schemas = jsonLd(html)
+    const all = JSON.stringify(schemas)
+    record(!all.includes("600-000-000") && !all.includes("aggregateRating"), `${path} no marca teléfono ficticio ni valoraciones propias`)
+    record(schemas.filter((x) => x["@type"] === "Organization").length === 1, `${path} declara una sola Organization`)
+    record(schemas.find((x) => x["@type"] === "WebSite")?.inLanguage === (path === "/" ? "es-ES" : "en"), `${path} declara su idioma en WebSite`)
+  }
+  for (const [lang, paths] of Object.entries(SERVICE_PAGES)) {
+    const steps = []
+    for (const path of paths) {
+      const html = await (await fetch(base + path)).text()
+      const block = html.match(/aria-labelledby="process-heading".*?<\/section>/s)?.[0] ?? ""
+      steps.push(...[...block.matchAll(/<h[23][^>]*>(.*?)<\/h[23]>/gs)].map((m) => m[1].replace(/<[^>]+>/g, "")))
+    }
+    record(steps.length === 16 && new Set(steps).size === 16, `los servicios (${lang}) tienen un proceso propio`, `${new Set(steps).size} de ${steps.length} títulos distintos`)
+  }
+}
+
 async function checkPostLinks(base) {
   console.log("\n=== Enlaces internos de los artículos ===")
   for (const [path, guide] of Object.entries(POSTS)) {
@@ -475,6 +509,7 @@ const runGroup = async (label, fn) => {
 }
 try {
   await runGroup("redirecciones", () => checkRedirects(server.base))
+  await runGroup("textos", () => checkSearchCopy(server.base))
   await runGroup("sitemap", () => checkSitemap(server.base))
   await runGroup("enlaces de artículos", () => checkPostLinks(server.base))
   await runGroup("páginas y enlaces", () => visitEachPage(browser, server.base))

@@ -77,24 +77,6 @@ export default function Home() {
     },
   ]
 
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "IA4PYMES",
-    "url": "https://ia4pymes.tech",
-    "logo": "https://ia4pymes.tech/LOGO.png",
-    "description": "Empresa de desarrollo de software especializada en inteligencia artificial para PYMES en España: software a medida, agentes de IA privados y automatización de procesos.",
-    "email": "contacto@ia4pymes.tech",
-    "sameAs": [
-      "https://es.linkedin.com/company/ia4pymestech",
-      "https://www.instagram.com/ia4pymes/",
-      "https://www.youtube.com/@IA4PYMES",
-      "https://x.com/Ia4Pymes",
-      "https://www.tiktok.com/@ia4pymes",
-      "https://www.facebook.com/profile.php?id=61560704600913"
-    ]
-  }
-
   const professionalServiceSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -102,7 +84,6 @@ export default function Home() {
     "url": "https://ia4pymes.tech",
     "image": "https://ia4pymes.tech/og-image.png",
     "priceRange": "€€",
-    "telephone": "+34-600-000-000",
     "email": "contacto@ia4pymes.tech",
     "address": {
       "@type": "PostalAddress",
@@ -111,54 +92,6 @@ export default function Home() {
     "areaServed": [
       { "@type": "Country", "name": "Spain" },
       { "@type": "AdministrativeArea", "name": "European Union" }
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "3",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "review": [
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Organization",
-          "name": "Apartamento Club, Creative Agency"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5"
-        },
-        "reviewBody": "Buscábamos una web de agencia con máximo rendimiento sin los presupuestos inflados ni retrasos habituales. La comunicación con IA4PYMES fue directa y la entrega, impecable y en tiempo récord."
-      },
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Organization",
-          "name": "Vandalverse"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5"
-        },
-        "reviewBody": "Montaron un e-commerce rápido y automatizaron la gestión de pedidos a una fracción del coste de otros proveedores. El soporte post-lanzamiento ha sido inmejorable."
-      },
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Organization",
-          "name": "Asociación de Hostelería y Turismo de Navarra"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5"
-        },
-        "reviewBody": "Desarrollaron un chatbot con IA que atiende al instante las consultas de asociados y visitantes en nuestra web. El equipo ha sido extraordinariamente diligente, rápido y resolutivo en cada ajuste."
-      }
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -177,7 +110,7 @@ export default function Home() {
           "itemOffered": {
             "@type": "Service",
             "name": "Agentes Conversacionales RAG 24/7",
-            "description": "Chatbots para WhatsApp, web y email conectados a bases de conocimiento internas con cero alucinaciones."
+            "description": "Chatbots para WhatsApp, web y email conectados a bases de conocimiento internas."
           }
         },
         {
@@ -230,10 +163,6 @@ export default function Home() {
     <div className="home-v2">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchema) }}
       />
       <script
@@ -255,7 +184,7 @@ export default function Home() {
             <FadeIn>
               <header className="text-center mb-12 sm:mb-16">
                 <h2 id="que-hacemos-heading" className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-6 leading-[1.1]">
-                  Qué hacemos: <span className="text-blue-600">desarrollo de software con IA</span> para tu PYME
+                  Servicios de <span className="text-blue-600">inteligencia artificial para pymes</span>
                 </h2>
                 <p className="max-w-3xl mx-auto text-base sm:text-xl lg:text-xl text-slate-600 px-4">
                   Tres líneas de trabajo, un mismo equipo interno que escribe y mantiene el código: entregamos en producción, no presentaciones.
@@ -383,7 +312,7 @@ export default function Home() {
                   <div className="bg-slate-50 rounded-[2.5rem] p-8 sm:p-12 relative overflow-hidden group">
                     <h3 className="text-xl font-bold text-slate-900 mb-6 text-center tracking-tight flex items-center justify-center gap-2.5">
                       <Mail className="w-5 h-5 text-blue-600 shrink-0" aria-hidden="true" />
-                      Únete a cientos de PYMES
+                      Suscríbete a la newsletter
                     </h3>
                     
                     <div className="relative group/btn w-full mt-8 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-300">
@@ -453,7 +382,7 @@ export default function Home() {
                     step: "02",
                     title: "Arquitectura de Agentes e Integración ERP/CRM",
                     description:
-                      "Diseñamos y desarrollamos agentes de IA privados conectando directamente con tus sistemas de gestión (ERP, CRM, bases de datos), garantizando un ROI positivo en tiempo récord.",
+                      "Diseñamos y desarrollamos agentes de IA privados conectando directamente con tus sistemas de gestión (ERP, CRM, bases de datos), con el retorno esperado calculado antes de empezar.",
                     benefit: "Integración con tus sistemas",
                   },
                   {
@@ -618,7 +547,7 @@ export default function Home() {
                   id="contact-heading"
                   className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-6"
                 >
-                  Solicita tu Diagnóstico Gratuito: <span className="text-blue-600">Hablemos de Tu Proyecto</span>
+                  Solicita presupuesto sin compromiso: <span className="text-blue-600">Hablemos de Tu Proyecto</span>
                 </h2>
                 <p className="max-w-4xl mx-auto text-base sm:text-xl lg:text-xl xl:text-xl text-slate-600 leading-relaxed px-4">
                   Comienza hoy tu transformación operativa aportándonos detalles sobre tus procesos. Nuestro equipo de ingenieros analizará tu caso para diseñar la mejor arquitectura de Inteligencia Artificial.
@@ -635,7 +564,7 @@ export default function Home() {
                 <ul className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-4 sm:gap-8 text-slate-600 list-none">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 sm:w-5 h-4 sm:h-5 text-green-500" aria-hidden="true" />
-                    <span className="font-medium text-base sm:text-base">100% Gratuito</span>
+                    <span className="font-medium text-base sm:text-base">Solicitud gratuita</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 sm:w-5 h-4 sm:h-5 text-green-500" aria-hidden="true" />
@@ -643,7 +572,7 @@ export default function Home() {
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 sm:w-5 h-4 sm:h-5 text-green-500" aria-hidden="true" />
-                    <span className="font-medium text-base sm:text-base">Respuesta Inmediata</span>
+                    <span className="font-medium text-base sm:text-base">Datos tratados según el RGPD</span>
                   </li>
                 </ul>
                 <Link

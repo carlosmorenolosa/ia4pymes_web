@@ -7,7 +7,7 @@ import { ThreeAnimatedChip } from "@/components/hero-chip-client"
 
 const COPY = {
   es: {
-    titleStart: "Reduce costes y",
+    titleStart: "IA para pymes que reduce costes y",
     titleAccent: "multiplica",
     titleEnd: "márgenes",
     subStart: "Tu negocio no necesita más IA. Necesita",
@@ -19,7 +19,7 @@ const COPY = {
     secondary: { href: "/#ejemplos", label: "Explorar ejemplos" },
   },
   en: {
-    titleStart: "Cut costs and",
+    titleStart: "AI for SMEs to cut costs and",
     titleAccent: "multiply",
     titleEnd: "margins",
     subStart: "Your business does not need more AI. It needs",

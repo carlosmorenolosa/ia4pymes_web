@@ -3,9 +3,9 @@ import type { Metadata } from "next"
 import { RootDocument } from "@/components/root-document"
 
 export const metadata: Metadata = {
-  title: "IA4PYMES | Software y Automatización con IA para PYMES",
+  title: "IA para pymes: software a medida y automatización | IA4PYMES",
   description:
-    "Empresa de desarrollo de software con IA para PYMES: reducimos costes y multiplicamos márgenes con software a medida.",
+    "Desarrollamos IA para pymes en España: software a medida, agentes de IA y automatización conectados a tu ERP. Calculamos el ROI antes de empezar.",
   keywords: [
     // Intención comercial y entidad corporativa
     "IA4PYMES",
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "IA4PYMES | Software y Automatización con IA para PYMES",
+    title: "IA para pymes: software a medida y automatización | IA4PYMES",
     description:
-      "Empresa de desarrollo de software con IA para PYMES: reducimos costes y multiplicamos márgenes con software a medida.",
+      "Desarrollamos IA para pymes en España: software a medida, agentes de IA y automatización conectados a tu ERP. Calculamos el ROI antes de empezar.",
     url: "https://ia4pymes.tech",
     siteName: "IA4PYMES",
     images: [
@@ -61,9 +61,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "IA4PYMES | Software y Automatización con IA para PYMES",
+    title: "IA para pymes: software a medida y automatización | IA4PYMES",
     description:
-      "Empresa de desarrollo de software con IA para PYMES: reducimos costes y multiplicamos márgenes con software a medida.",
+      "Desarrollamos IA para pymes en España: software a medida, agentes de IA y automatización conectados a tu ERP. Calculamos el ROI antes de empezar.",
     images: ["/og-image.png"],
     creator: "@ia4pymes",
   },

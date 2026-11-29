@@ -8,7 +8,7 @@ import { EXAMPLES_EN } from "./examples-en"
 const COPY = {
   es: {
     kicker: "Ejemplos",
-    title: "Doce proyectos que podríamos montar en tu empresa.",
+    title: "Ejemplos de IA para pymes: doce proyectos para tu empresa.",
     lead: "Cada uno es un ejemplo de algo que hacemos a medida. Si una tarea se repite en tu negocio, probablemente se parece a alguno de estos.",
     filterLabel: "Filtrar ejemplos",
     filters: ["Todos", "Automatización", "Agentes de IA", "Software a medida"],
@@ -18,7 +18,7 @@ const COPY = {
   },
   en: {
     kicker: "Examples",
-    title: "Twelve projects we could build for your company.",
+    title: "Examples of AI for SMEs: twelve projects for your company.",
     lead: "Each one is an example of something we build to order. If a task keeps repeating in your business, it probably looks like one of these.",
     filterLabel: "Filter examples",
     filters: ["All", "Automation", "AI agents", "Custom software"],

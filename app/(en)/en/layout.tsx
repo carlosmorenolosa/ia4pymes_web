@@ -3,9 +3,9 @@ import type { Metadata } from "next"
 import { RootDocument } from "@/components/root-document"
 
 export const metadata: Metadata = {
-  title: "IA4PYMES | Custom AI Software Development for SMEs in Spain",
+  title: "AI for SMEs: Custom Software and Automation | IA4PYMES",
   description:
-    "AI software development company for SMEs: we cut costs and multiply margins with custom software and AI.",
+    "We build AI for SMEs in Spain: custom software, AI agents and process automation connected to your ERP. We calculate the ROI before we start.",
   keywords: [
     // Direct commercial intent
     "AI automation for SMEs Spain",
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "IA4PYMES - AI Automation for SMEs",
+    title: "AI for SMEs: Custom Software and Automation | IA4PYMES",
     description:
-      "AI software development company for SMEs: we cut costs and multiply margins with custom software and AI.",
+      "We build AI for SMEs in Spain: custom software, AI agents and process automation connected to your ERP. We calculate the ROI before we start.",
     url: "https://ia4pymes.tech/en",
     siteName: "IA4PYMES",
     images: [
@@ -63,9 +63,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "IA4PYMES - AI Automation for SMEs",
+    title: "AI for SMEs: Custom Software and Automation | IA4PYMES",
     description:
-      "AI software development company for SMEs: we cut costs and multiply margins with custom software and AI.",
+      "We build AI for SMEs in Spain: custom software, AI agents and process automation connected to your ERP. We calculate the ROI before we start.",
     images: ["/og-image.png"],
     creator: "@ia4pymes",
   },

@@ -55,6 +55,12 @@ export interface ServiceArticle {
   href: string
 }
 
+export interface ProcessStep {
+  title: string
+  description: string
+  benefit: string
+}
+
 export interface ServiceContent {
   id: ServiceId
   lang: ServiceLang
@@ -90,6 +96,14 @@ export interface ServiceContent {
     cards: ServiceCard[]
     example?: { text: string; link?: ServiceArticle }
   }
+  /** Optional section for a specific search need of this service. */
+  focus?: { headingLead: string; headingHighlight: string; text: string }
+  process: {
+    headingLead: string
+    headingHighlight: string
+    intro: string
+    steps: [ProcessStep, ProcessStep, ProcessStep]
+  }
   pricing: {
     headingLead: string
     headingHighlight: string
@@ -114,6 +128,13 @@ export interface ServiceContent {
   }
 }
 
+/** Number and icon of each process step; the text belongs to each service. */
+export const PROCESS_STEPS = [
+  { step: "01", icon: BarChart2 },
+  { step: "02", icon: Code },
+  { step: "03", icon: Settings },
+] as const
+
 /** Strings shared by every service page in one language. */
 export const SERVICE_UI = {
   es: {
@@ -125,38 +146,6 @@ export const SERVICE_UI = {
     readArticle: "Leer artículo",
     faqCtaQuestion: "¿Tienes alguna otra duda?",
     offerName: "Consultoría de diagnóstico y hoja de ruta de IA",
-    process: {
-      headingLead: "Metodología en 3 Pasos:",
-      headingHighlight: "Auditoría, Integración y Despliegue",
-      intro:
-        "Un proceso de ingeniería transparente diseñado para maximizar el retorno de inversión y blindar la privacidad de tus datos.",
-      steps: [
-        {
-          icon: BarChart2,
-          step: "01",
-          title: "Auditoría Técnica y Diagnóstico de Fugas",
-          description:
-            "Estudiamos a fondo los flujos operativos de tu empresa para identificar cuellos de botella y cuantificar las horas desperdiciadas en tareas manuales que la IA puede automatizar.",
-          benefit: "Fugas de Tiempo Cuantificadas",
-        },
-        {
-          icon: Code,
-          step: "02",
-          title: "Arquitectura de Agentes e Integración ERP/CRM",
-          description:
-            "Diseñamos y desarrollamos agentes de IA privados conectando directamente con tus sistemas de gestión (ERP, CRM, bases de datos), garantizando un ROI positivo en tiempo récord.",
-          benefit: "Integración con tus sistemas",
-        },
-        {
-          icon: Settings,
-          step: "03",
-          title: "Despliegue Privado y Escalado Continuo",
-          description:
-            "Implementamos la solución bajo los más estrictos estándares de privacidad de datos, monitorizando el rendimiento en tiempo real y optimizando los modelos periódicamente.",
-          benefit: "Privacidad y Control Total",
-        },
-      ],
-    },
     pricing: {
       stats: [
         { value: "299 €", label: "Consultoría de diagnóstico + IVA, descontada al 100% si desarrollas con nosotros" },
@@ -180,38 +169,6 @@ export const SERVICE_UI = {
     readArticle: "Read article",
     faqCtaQuestion: "Have any other questions?",
     offerName: "AI diagnosis and roadmap consultation",
-    process: {
-      headingLead: "3-Step Methodology:",
-      headingHighlight: "Audit, Integration & Deployment",
-      intro:
-        "A transparent engineering process designed to maximize return on investment and protect your data privacy.",
-      steps: [
-        {
-          icon: BarChart2,
-          step: "01",
-          title: "Technical Audit & Inefficiency Diagnosis",
-          description:
-            "We deeply analyze your company's operational workflows to pinpoint bottlenecks and quantify wasted hours on manual tasks that AI can automate.",
-          benefit: "Quantified Time Savings",
-        },
-        {
-          icon: Code,
-          step: "02",
-          title: "Agent Architecture & ERP/CRM Integration",
-          description:
-            "We design and build private AI agents connecting directly to your management systems (ERP, CRM, databases), ensuring positive ROI in record time.",
-          benefit: "Integration with your systems",
-        },
-        {
-          icon: Settings,
-          step: "03",
-          title: "Private Deployment & Continuous Scaling",
-          description:
-            "We deploy the solution under the strictest data privacy standards, monitoring performance in real time and regularly optimizing the models.",
-          benefit: "Total Privacy & Control",
-        },
-      ],
-    },
     pricing: {
       stats: [
         { value: "299 €", label: "Diagnosis consultation + VAT, 100% deducted if we build your project" },
@@ -330,6 +287,37 @@ const aiAgentsEs: ServiceContent = {
         href: "/blog/caso-real-chatbots-ia-hosteleria-navarra",
       },
     },
+  },
+  focus: {
+    headingLead: "Chatbot de IA interno",
+    headingHighlight: "conforme al RGPD",
+    text:
+      "También desarrollamos chatbots de uso interno para que tu equipo consulte manuales y procedimientos. Firmamos un acuerdo de confidencialidad, los desplegamos en la nube europea o en tus servidores, y tus datos nunca se usan para entrenar modelos públicos.",
+  },
+  process: {
+    headingLead: "Cómo desarrollamos",
+    headingHighlight: "tu agente de IA",
+    intro: "De la primera conversación a un agente conectado a tus canales.",
+    steps: [
+      {
+        title: "Elegimos qué consultas atenderá",
+        description:
+          "Revisamos qué preguntan tus clientes o tu equipo, por qué canal llegan y cuáles deben pasar siempre a una persona.",
+        benefit: "Alcance definido",
+      },
+      {
+        title: "Conectamos tu información",
+        description:
+          "Preparamos la base de conocimiento con tus tarifas, catálogos y manuales, y conectamos el agente con tu calendario, tu CRM o tu ERP.",
+        benefit: "Responde con tus datos",
+      },
+      {
+        title: "Lo publicamos en tus canales",
+        description:
+          "Ponemos el agente en WhatsApp, web, correo o teléfono, en la nube europea o en tus servidores, y revisamos sus respuestas.",
+        benefit: "En tus canales",
+      },
+    ],
   },
   pricing: {
     headingLead: "Precio y plazos de un",
@@ -504,6 +492,37 @@ const aiAgentsEn: ServiceContent = {
     example: {
       text: "For the Hospitality and Tourism Association of Navarra we built an AI chatbot that answers questions from members and visitors on their website, instantly.",
     },
+  },
+  focus: {
+    headingLead: "GDPR-compliant AI chatbot",
+    headingHighlight: "for internal use",
+    text:
+      "We also build internal chatbots that let your team consult manuals and procedures. We sign a confidentiality agreement, deploy on European cloud or on your own servers, and your data is never used to train public models.",
+  },
+  process: {
+    headingLead: "How we build",
+    headingHighlight: "your AI agent",
+    intro: "From the first conversation to an agent connected to your channels.",
+    steps: [
+      {
+        title: "We choose which enquiries it handles",
+        description:
+          "We review what your customers or team ask, which channel they use and which enquiries must always go to a person.",
+        benefit: "Defined scope",
+      },
+      {
+        title: "We connect your information",
+        description:
+          "We prepare the knowledge base with your price lists, catalogs and manuals, and connect the agent to your calendar, CRM or ERP.",
+        benefit: "Answers from your data",
+      },
+      {
+        title: "We publish it on your channels",
+        description:
+          "We put the agent on WhatsApp, web, email or phone, on European cloud or your own servers, and review its answers.",
+        benefit: "On your channels",
+      },
+    ],
   },
   pricing: {
     headingLead: "AI agent",
@@ -683,6 +702,31 @@ const customSoftwareEs: ServiceContent = {
       },
     },
   },
+  process: {
+    headingLead: "Cómo desarrollamos",
+    headingHighlight: "tu software a medida",
+    intro: "Del problema que quieres resolver a una aplicación en producción.",
+    steps: [
+      {
+        title: "Definimos qué debe hacer",
+        description:
+          "Recogemos quién lo va a usar, qué tareas cubre y con qué sistemas tiene que intercambiar datos.",
+        benefit: "Funciones acordadas",
+      },
+      {
+        title: "Lo programamos y lo integramos",
+        description:
+          "Nuestro equipo interno escribe el código y lo conecta con Holded, Sage, Odoo o tu CRM.",
+        benefit: "Conectado a tus programas",
+      },
+      {
+        title: "Lo entregamos con su código",
+        description:
+          "Lo ponemos en producción y te entregamos el código fuente, que pasa a ser propiedad de tu empresa.",
+        benefit: "El código es tuyo",
+      },
+    ],
+  },
   pricing: {
     headingLead: "Precio y plazos del",
     headingHighlight: "software a medida",
@@ -858,6 +902,31 @@ const customSoftwareEn: ServiceContent = {
         href: "/en/ai-process-automation",
       },
     },
+  },
+  process: {
+    headingLead: "How we build",
+    headingHighlight: "your custom software",
+    intro: "From the problem you want to solve to an application in production.",
+    steps: [
+      {
+        title: "We define what it must do",
+        description:
+          "We record who will use it, which tasks it covers and which systems it has to exchange data with.",
+        benefit: "Agreed features",
+      },
+      {
+        title: "We code and integrate it",
+        description:
+          "Our in-house team writes the code and connects it to Holded, Sage, Odoo or your CRM.",
+        benefit: "Connected to your tools",
+      },
+      {
+        title: "We deliver it with its source code",
+        description:
+          "We put it into production and hand over the source code, which becomes the property of your company.",
+        benefit: "You own the code",
+      },
+    ],
   },
   pricing: {
     headingLead: "Custom software",
@@ -1035,6 +1104,37 @@ const processAutomationEs: ServiceContent = {
       },
     },
   },
+  focus: {
+    headingLead: "Automatización conectada a",
+    headingHighlight: "tu ERP y tu CRM",
+    text:
+      "La integración de la IA con el ERP y el CRM de una pyme evita copiar datos entre programas. Nos conectamos con Holded, Sage, A3, Odoo y SAP, y con Gmail, Outlook o HubSpot. No tienes que cambiar los programas que ya usas.",
+  },
+  process: {
+    headingLead: "Cómo automatizamos",
+    headingHighlight: "un proceso de tu empresa",
+    intro: "De las horas que hoy se van en teclear a un flujo con revisión humana.",
+    steps: [
+      {
+        title: "Medimos el proceso actual",
+        description:
+          "Contamos los documentos, las horas y los pasos manuales, y cuantificamos el ahorro esperado antes de desarrollar.",
+        benefit: "Ahorro calculado antes",
+      },
+      {
+        title: "Extraemos y validamos los datos",
+        description:
+          "Desarrollamos la lectura de facturas, albaranes, contratos o correos. Una persona valida en un clic los casos sensibles.",
+        benefit: "Validación humana",
+      },
+      {
+        title: "Los registramos en tu ERP",
+        description:
+          "Conectamos el flujo con tus programas para que los datos validados lleguen sin volver a teclearlos.",
+        benefit: "Sin teclear dos veces",
+      },
+    ],
+  },
   pricing: {
     headingLead: "Precio y plazos de una",
     headingHighlight: "automatización con IA",
@@ -1209,6 +1309,37 @@ const processAutomationEn: ServiceContent = {
       },
     },
   },
+  focus: {
+    headingLead: "Automation connected to",
+    headingHighlight: "your ERP and CRM",
+    text:
+      "Integrating AI with your ERP and CRM removes the need to copy data between programs. We connect to Holded, Sage, A3, Odoo and SAP, and to Gmail, Outlook or HubSpot. You keep the software you already use.",
+  },
+  process: {
+    headingLead: "How we automate",
+    headingHighlight: "a process in your company",
+    intro: "From hours spent typing to a workflow with human review.",
+    steps: [
+      {
+        title: "We measure the current process",
+        description:
+          "We count documents, hours and manual steps, and quantify the expected saving before we build.",
+        benefit: "Saving calculated first",
+      },
+      {
+        title: "We extract and validate the data",
+        description:
+          "We build the reading of invoices, delivery notes, contracts or emails. A person approves sensitive cases in one click.",
+        benefit: "Human approval",
+      },
+      {
+        title: "We post it to your ERP",
+        description:
+          "We connect the workflow to your software so approved data arrives without being typed again.",
+        benefit: "No double entry",
+      },
+    ],
+  },
   pricing: {
     headingLead: "AI automation",
     headingHighlight: "pricing and timelines",
@@ -1301,7 +1432,7 @@ const aiConsultingEs: ServiceContent = {
   name: "Consultoría de IA para pymes",
   serviceType: "Consultoría de inteligencia artificial",
   hero: {
-    h1Lead: "Consultoría de IA para pymes,",
+    h1Lead: "Consultoría de inteligencia artificial para pymes,",
     h1Highlight: "una hoja de ruta en 60 minutos",
     intro:
       "Una videollamada de 60 minutos con nuestros ingenieros por 299 € + IVA. Analizamos la viabilidad técnica de tu caso, diseñamos la arquitectura y te entregamos un plan de desarrollo con fases y costes. Si después desarrollamos el proyecto contigo, te descontamos el 100% de la sesión.",
@@ -1341,7 +1472,7 @@ const aiConsultingEs: ServiceContent = {
     headingLead: "Para quién es",
     headingHighlight: "esta consultoría",
     intro:
-      "La sesión está pensada para pymes con un problema operativo concreto que quieren saber si la IA lo resuelve y cuánto costaría.",
+      "La sesión está pensada para pymes de España con un problema operativo concreto que quieren saber si la IA lo resuelve y cuánto costaría.",
     cards: [
       {
         icon: Settings,
@@ -1369,6 +1500,31 @@ const aiConsultingEs: ServiceContent = {
         href: "/desarrollo-software-a-medida-pymes",
       },
     },
+  },
+  process: {
+    headingLead: "Qué ocurre antes y después",
+    headingHighlight: "de la consultoría",
+    intro: "Los pasos desde que reservas hasta que decides qué hacer con el plan.",
+    steps: [
+      {
+        title: "Reservas tu videollamada",
+        description:
+          "Eliges día y hora en el calendario. Es una sesión de 60 minutos con nuestros ingenieros.",
+        benefit: "60 minutos",
+      },
+      {
+        title: "Comprobamos si es viable",
+        description:
+          "Si en los primeros 15 minutos vemos que tu negocio no se puede beneficiar de la IA, cancelamos y te reembolsamos el 100%.",
+        benefit: "Reembolso si no es viable",
+      },
+      {
+        title: "Decides con el plan en la mano",
+        description:
+          "Recibes las fases y los costes. Puedes ejecutarlos con tu equipo o encargarnos el desarrollo, y entonces descontamos la sesión.",
+        benefit: "Sin obligación de seguir",
+      },
+    ],
   },
   pricing: {
     headingLead: "Precio de la",
@@ -1528,6 +1684,31 @@ const aiConsultingEn: ServiceContent = {
         href: "/en/custom-software-development-smes",
       },
     },
+  },
+  process: {
+    headingLead: "What happens before and after",
+    headingHighlight: "the consultation",
+    intro: "The steps from booking to deciding what to do with the plan.",
+    steps: [
+      {
+        title: "You book your video call",
+        description:
+          "You choose a day and time in the calendar. It is a 60-minute session with our engineers.",
+        benefit: "60 minutes",
+      },
+      {
+        title: "We check whether it is viable",
+        description:
+          "If in the first 15 minutes we see that your business cannot benefit from AI, we cancel and refund 100%.",
+        benefit: "Refund if not viable",
+      },
+      {
+        title: "You decide with the plan in hand",
+        description:
+          "You receive phases and costs. You can carry them out with your own team or have us build the project, and then we deduct the session fee.",
+        benefit: "No obligation to continue",
+      },
+    ],
   },
   pricing: {
     headingLead: "AI consulting",

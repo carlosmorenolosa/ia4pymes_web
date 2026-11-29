@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/fade-in"
 import { AnchorLink } from "@/components/anchor-link"
 import { ServiceFaq } from "@/components/service-faq"
 import { SiteFooter } from "@/components/site-footer"
-import { SERVICE_UI, type ServiceCard, type ServiceContent } from "@/lib/services-data"
+import { PROCESS_STEPS, SERVICE_UI, type ServiceCard, type ServiceContent } from "@/lib/services-data"
 import "@/components/home-redesign/home-redesign.css"
 
 /*
@@ -71,7 +71,7 @@ function PrimaryCta({ href, label }: { href: string; label: string }) {
 
 export function ServicePage({ service }: { service: ServiceContent }) {
   const ui = SERVICE_UI[service.lang]
-  const { hero, what, useCases, pricing, articles, faq, finalCta } = service
+  const { hero, what, useCases, focus, process, pricing, articles, faq, finalCta } = service
 
   return (
     <div className="home-v2 svc">
@@ -140,23 +140,33 @@ export function ServicePage({ service }: { service: ServiceContent }) {
           </div>
         </section>
 
-        {/* How we work: the home 3-step methodology, same markup */}
+        {focus ? (
+          <section className="py-16 sm:py-24 bg-white relative" aria-labelledby="service-focus-heading">
+            <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+              <FadeIn>
+                <SectionHeader id="service-focus-heading" lead={focus.headingLead} highlight={focus.headingHighlight} intro={focus.text} />
+              </FadeIn>
+            </div>
+          </section>
+        ) : null}
+
+        {/* How we work: same markup as the home methodology, with text of its own */}
         <section className="py-16 sm:py-24 bg-white overflow-hidden" aria-labelledby="process-heading">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <FadeIn delay={0.1}>
               <header className="text-center mb-10 sm:mb-14">
                 <h2 id="process-heading" className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-slate-900 mb-6">
-                  {ui.process.headingLead} <span className="text-blue-600">{ui.process.headingHighlight}</span>
+                  {process.headingLead} <span className="text-blue-600">{process.headingHighlight}</span>
                 </h2>
-                <p className={SECTION_LEAD_CLASS}>{ui.process.intro}</p>
+                <p className={SECTION_LEAD_CLASS}>{process.intro}</p>
               </header>
             </FadeIn>
 
             <div className="max-w-4xl mx-auto space-y-10 sm:space-y-14 relative">
-              {ui.process.steps.map((step, index, array) => {
-                const Icon = step.icon
+              {process.steps.map((content, index, array) => {
+                const { step, icon: Icon } = PROCESS_STEPS[index]
                 return (
-                  <FadeIn key={step.step} delay={0.2 + index * 0.15}>
+                  <FadeIn key={step} delay={0.2 + index * 0.15}>
                     <article className="group relative">
                       <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center md:items-start text-center md:text-left">
                         <div className="flex flex-col items-center md:items-start shrink-0">
@@ -164,7 +174,7 @@ export function ServicePage({ service }: { service: ServiceContent }) {
                             aria-hidden="true"
                             className="text-6xl sm:text-6xl font-black text-blue-600 mb-2 leading-none group-hover:text-blue-700 transition-colors duration-500"
                           >
-                            {step.step}
+                            {step}
                           </span>
                           <div className="mb-4 text-blue-600">
                             <Icon className="w-6 h-6" aria-hidden="true" />
@@ -172,11 +182,11 @@ export function ServicePage({ service }: { service: ServiceContent }) {
                         </div>
 
                         <div className="flex-grow pt-2">
-                          <h3 className="text-xl sm:text-3xl font-bold text-slate-900 mb-4 tracking-tight">{step.title}</h3>
-                          <p className="text-xl sm:text-xl text-slate-600 leading-relaxed max-w-2xl mb-6">{step.description}</p>
+                          <h3 className="text-xl sm:text-3xl font-bold text-slate-900 mb-4 tracking-tight">{content.title}</h3>
+                          <p className="text-xl sm:text-xl text-slate-600 leading-relaxed max-w-2xl mb-6">{content.description}</p>
                           <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-lg group-hover:bg-blue-50 transition-colors duration-300">
                             <CheckCircle className="w-4 h-4 text-blue-600" aria-hidden="true" />
-                            <span className="text-base font-semibold text-slate-700 group-hover:text-blue-700">{step.benefit}</span>
+                            <span className="text-base font-semibold text-slate-700 group-hover:text-blue-700">{content.benefit}</span>
                           </div>
                         </div>
                       </div>
