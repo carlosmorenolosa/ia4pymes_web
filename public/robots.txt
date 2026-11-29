@@ -1,31 +1,15 @@
-# Allow search engine crawlers
+# Allow search engine and AI crawlers (Generative Engine Optimization - GEO).
+# All user agents share one group: a crawler with its own group ignores the "*" rules.
 User-agent: *
-Allow: /
-
-# Explicit AI Search Engine Crawlers (Generative Engine Optimization - GEO)
 User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Amazonbot
-Allow: /
-
 User-agent: Bytespider
 Allow: /
-
-# Block administrative and internal API routes
-Disallow: /admin/
+# Block internal API routes
 Disallow: /api/
 
 # Sitemap and LLM documentation locations
