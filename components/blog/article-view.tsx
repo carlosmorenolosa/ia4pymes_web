@@ -8,6 +8,7 @@ import { RelatedService } from "@/components/related-service"
 import { RelatedPosts } from "@/components/related-posts"
 import { BlogCta } from "@/components/blog/blog-cta"
 import { formatPostDate } from "@/components/blog/format-post-date"
+import { promotesConstructionLanding } from "@/lib/construction"
 import type { BlogPost } from "@/lib/blog-data"
 import "@/components/home-redesign/home-redesign.css"
 
@@ -96,7 +97,7 @@ export function ArticleView({ post, lang }: { post: BlogPost; lang: "es" | "en" 
 
         <RelatedService post={post} lang={lang} />
         <RelatedPosts slug={post.slug} lang={lang} />
-        <BlogCta lang={lang} />
+        <BlogCta lang={lang} variant={promotesConstructionLanding(post) ? "construction" : undefined} />
       </main>
       <SiteFooter lang={lang} />
     </div>

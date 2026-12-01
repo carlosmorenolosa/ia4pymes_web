@@ -2,15 +2,12 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { getService, type ServiceLang } from "@/lib/services-data"
 import { mapPostToServices } from "@/lib/blog-service-map"
+import { CONSTRUCTION_LANDING, isConstructionPost } from "@/lib/construction"
 
 interface RelatedServiceProps {
     post: { slug: string; title: string; category: string; description?: string }
     lang: ServiceLang
 }
-
-/** Spanish posts about construction link to the dedicated landing (separate subdomain). */
-const CONSTRUCTION_POST = /constructora|construccion/
-const CONSTRUCTION_LANDING = "https://construccion.ia4pymes.tech"
 
 const COPY = {
     es: { heading: "Servicios", highlight: "relacionados", also: "Ver también:" },
@@ -61,7 +58,7 @@ export function RelatedService({ post, lang }: RelatedServiceProps) {
                     </p>
                 )}
 
-                {lang === "es" && CONSTRUCTION_POST.test(post.slug) && (
+                {lang === "es" && isConstructionPost(post) && (
                     <p className="mt-6 text-base font-semibold text-slate-600">
                         ¿Tienes una constructora o empresa de reformas?{" "}
                         <a href={CONSTRUCTION_LANDING} className="text-blue-700 hover:text-blue-900 underline underline-offset-4 transition-colors">

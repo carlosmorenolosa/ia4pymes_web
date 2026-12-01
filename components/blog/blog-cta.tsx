@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { CONSTRUCTION_LANDING } from "@/lib/construction"
 
 const COPY = {
   es: {
@@ -18,8 +19,25 @@ const COPY = {
   },
 } as const
 
-export function BlogCta({ lang }: { lang: "es" | "en" }) {
-  const copy = COPY[lang]
+const CONSTRUCTION_COPY = {
+  es: {
+    lead: "Menos papeleo,",
+    highlight: "más obra",
+    text: "En un diagnóstico gratuito de 30 minutos por videollamada vemos qué parte del papeleo de tu constructora o empresa de reformas se puede automatizar. Sin compromiso.",
+    href: CONSTRUCTION_LANDING,
+    label: "Pedir diagnóstico gratuito",
+  },
+  en: {
+    lead: "Less paperwork,",
+    highlight: "more building",
+    text: "In a free 30-minute video call we look at which part of your construction or renovation company's paperwork can be automated. No commitment. The booking page is in Spanish.",
+    href: CONSTRUCTION_LANDING,
+    label: "Book the free diagnostic",
+  },
+} as const
+
+export function BlogCta({ lang, variant }: { lang: "es" | "en"; variant?: "construction" }) {
+  const copy = (variant === "construction" ? CONSTRUCTION_COPY : COPY)[lang]
 
   return (
     <section className="svc-cta py-20 sm:py-28" aria-labelledby="blog-cta-heading">
