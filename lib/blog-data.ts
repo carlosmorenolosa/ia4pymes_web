@@ -168,7 +168,7 @@ Qwen3.6-35B-A3B o Qwen3.8-27B, probados con tus tareas. Si tu equipo es modesto,
 
 En IA4PYMES partimos de tus tareas y de tu equipo, probamos modelos que se pueden descargar hoy y dejamos el sistema preparado para cambiar cuando salga uno mejor.
 
-**[Reserva una consultoría gratuita](/#consultoria)** y revisamos contigo qué merece la pena probar primero.
+**[Reserva una consultoría de diagnóstico](/#consultoria)** y revisamos contigo qué merece la pena probar primero.
         `.trim(),
     },
 
@@ -323,7 +323,7 @@ Qwen3.6-35B-A3B or Qwen3.8-27B, tested on your tasks. If your hardware is modest
 
 At IA4PYMES we start from your tasks and your hardware, test models you can download today and leave the system ready to switch when a better one comes out.
 
-**[Book a free consultation](/en#consultoria)** and we will review with you what is worth testing first.
+**[Book a diagnostic consultation](/en#consultoria)** and we will review with you what is worth testing first.
         `.trim(),
     },
 
