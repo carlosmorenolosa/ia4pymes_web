@@ -18,6 +18,316 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: Qwen4-35B-A3B filtrado (3 DICIEMBRE 2026)
+    {
+        slug: "qwen4-35b-a3b-filtracion-codigo-especificaciones-pymes",
+        title: "Qwen4-35B-A3B: qué revela el código filtrado",
+        description: "Qwen4-35B-A3B aparece en código público: especificaciones, memoria que podría pedir, qué ha confirmado Alibaba y qué puede hacer hoy una pyme.",
+        date: "2026-12-03",
+        author: "IA4PYMES",
+        readingTime: "9 min",
+        category: "Modelos IA",
+        image: "/images/qwen4_35b_a3b_filtracion_2026_es.jpg",
+        lang: "es",
+        translationSlug: "qwen4-35b-a3b-leak-code-specs-what-smes-can-expect",
+        content: `
+El 30 de noviembre apareció en un repositorio público de GitHub el soporte para un modelo que Alibaba no ha anunciado con ese nombre: **Qwen4-35B-A3B**. El código incluye su configuración, el tamaño de los pesos y la ruta de un fichero llamado \`Qwen4-35B-A3B-1118\`.
+
+La respuesta corta, a 3 de diciembre de 2026: **el código es real, el modelo no se puede descargar**. Alibaba ha prometido versiones pequeñas de Qwen4 con pesos abiertos, sin confirmar tamaños, fecha ni licencia. Hemos revisado el commit, la nota oficial de Alibaba y las fichas de los modelos en Hugging Face para separar lo comprobado de lo que todavía es rumor.
+
+---
+
+## 1. Qué se sabe y qué no sobre Qwen4-35B-A3B
+
+| Afirmación | Estado | De dónde sale |
+| :--- | :--- | :--- |
+| Existe código de soporte para Qwen4-35B-A3B | Comprobado | Commit público en el repositorio de GitHub sgl-amd-mono |
+| Alibaba publicará modelos Qwen4 pequeños con pesos abiertos | Anunciado, sin fecha | Nota oficial de Qwen4-Max |
+| Habrá uno de 35B | Sin confirmar | Solo el código filtrado y referencias de terceros |
+| Contexto de 1.048.576 tokens | Aparece en el código filtrado | Una prueba unitaria del mismo commit |
+| Pesos de 105 GB en BF16 | Aparece en el código filtrado | Comentario del propio código |
+| Fecha de lanzamiento, licencia y benchmarks | Desconocidos | No hay fuente |
+
+---
+
+## 2. Dónde apareció el código
+
+El fichero está en un [commit de sgl-amd-mono](https://github.com/sgl-project/sgl-amd-mono/commit/2a72a846a2dc5712848e64adfbf2edfa7efedfb3), un repositorio del proyecto SGLang con núcleos de inferencia para GPU de AMD. El commit está fechado el 30 de noviembre y declara que construye el modelo a partir del \`config.json\` de \`Qwen/Qwen4-35B-A3B-1118\`.
+
+![Fragmento del commit filtrado con la configuración de Qwen4-35B-A3B](/images/qwen4_35b_a3b_leak_sglang_commit.jpg)
+
+Según [la reconstrucción publicada por OrcaRouter](https://www.orcarouter.ai/blog/qwen4-35b-a3b-leak), la propuesta de cambios se abrió esa tarde y se retiró unas dos horas después. Cuando la consultamos el 3 de diciembre, la propuesta ya no respondía en la API de GitHub, pero el commit seguía accesible. No sabemos por qué se retiró.
+
+Dos detalles del código ayudan a entender su alcance. Es una adaptación para la GPU AMD MI355X que, en esa versión, todavía ejecutaba las capas estándar de SGLang a la espera de los núcleos optimizados. Y la prueba de servidor apunta a una ruta local con los pesos, algo coherente con que quien lo escribió tuviera acceso al modelo, aunque el código no lo demuestra.
+
+Los dígitos "1118" podrían indicar un 18 de noviembre. Es una suposición.
+
+## 3. Qué ha dicho Alibaba
+
+Alibaba presentó [Qwen4-Max en una nota fechada el 16 de noviembre](https://www.alibabagroup.com/en-US/document-2060139246777270272), un modelo que se usa por API. En esa nota afirma que los modelos de la serie Qwen4 de menor tamaño y pesos abiertos "will soon be released", es decir, que se publicarán pronto. No menciona ningún tamaño. Repasamos el modelo grande en nuestro [análisis de Qwen 4 Max](/blog/qwen-4-max-alibaba-precio-contexto-1m-que-significa-para-pymes).
+
+La otra pista oficial es [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next), publicado en agosto. Su ficha lo describe como una vista previa experimental de la arquitectura que sostendrá Qwen4. El código filtrado usa esa misma familia de arquitectura. Lo explicamos en su día en el [artículo sobre Qwen3.8-Flash-Next](/blog/qwen-3-8-flash-next-arquitectura-hibrida-moe-125b-pymes-2026).
+
+## 4. Especificaciones filtradas frente a Qwen3.6-35B-A3B
+
+Hemos comparado el código filtrado con los ficheros \`config.json\` publicados de [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json) y Qwen3.8-Flash-Next.
+
+| Característica | Qwen3.6-35B-A3B (publicado) | Qwen4-35B-A3B (filtrado) | Qwen3.8-Flash-Next (publicado) |
+| :--- | :--- | :--- | :--- |
+| Capas | 40 | 40 | 48 |
+| Tamaño oculto | 2.048 | 2.048 | 2.560 |
+| Expertos MoE y activos | 256, 8 activos | 256, 8 activos | 512, 10 activos más 1 compartido |
+| Capa de atención de cada bloque de cuatro | Atención completa | Atención dispersa QSA | Atención dispersa QSA |
+| Embedding de n-gramas | No | Sí, en la capa 2 | Sí, en la capa 2 |
+| Residual con compuertas | No | Sí, 4 ramas | Sí, 4 ramas |
+| Contexto declarado | 262.144 | 1.048.576 en la prueba del código | 262.144, ampliable a 1.000.000 |
+
+El esqueleto del 35B filtrado repite el de Qwen3.6: mismas capas, mismo ancho y mismo reparto de expertos. Los cambios se concentran en tres piezas que la ficha de Flash-Next describe así:
+
+* **Atención dispersa QSA.** En una de cada cuatro capas, un indexador elige bloques de texto relevantes en lugar de atender a todo. En el código filtrado el presupuesto es de 2.048 tokens. Qwen afirma que esta técnica reduce mucho la latencia en contextos largos.
+* **Embedding de n-gramas.** Una tabla grande de parámetros que se consulta según grupos cortos de palabras. Requiere poco cálculo y Qwen señala que se presta a sacarla de la memoria de la GPU.
+* **Residual con compuertas.** Regula cuánta información pasa de una capa a otra. Corresponde a los campos \`hc_count\` y \`hc_lowrank\` del código.
+
+Las otras tres capas de cada bloque usan Gated DeltaNet, una atención lineal que Qwen3.6 ya declaraba.
+
+Sobre el nombre: "A3B" indica unos 3.000 millones de parámetros activos por token. El fragmento muestra 8 expertos activos de 256, pero no da esa cifra de parámetros.
+
+## 5. Cuánta memoria podría pedir
+
+Para quien quiera ejecutarlo en local, un comentario del código dice que el modelo completo ocupa **105 GB en BF16** en una sola GPU.
+
+BF16 usa 2 bytes por parámetro, así que 105 GB equivalen a unos 52.000 millones de valores, bastante más que 35.000 millones. Una explicación posible es la tabla de n-gramas: en Flash-Next suma 51.000 millones de parámetros además de los 125.000 millones del modelo. Esto es una inferencia nuestra, porque el código no desglosa los 105 GB.
+
+Como referencia, estos son tamaños de ficheros que ya se pueden descargar:
+
+| Modelo publicado | Fichero GGUF de Unsloth | Tamaño |
+| :--- | :--- | :--- |
+| Qwen3.6-35B-A3B | Q4_K_M UD | 22,1 GB |
+| Qwen3.6-35B-A3B | Q8_0 | 36,9 GB |
+| Qwen3.8-Flash-Next | El más pequeño, UD-IQ1_S | 66,4 GB |
+| Qwen3.8-Flash-Next | UD-Q4_K_XL | 111,3 GB |
+
+Si Qwen4-35B-A3B mantiene la tabla de n-gramas, no conviene dar por hecho que cabrá donde cabe hoy Qwen3.6-35B-A3B. A la vez, en Flash-Next esa tabla ya se puede tratar aparte: Unsloth publica [varias versiones de la tabla](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/blob/main/engram/README.md), llama.cpp permite cargarla como fichero externo y la [guía de Unsloth](https://unsloth.ai/docs/models/qwen3.8-next) indica que puede descargarse a un SSD. Cuánto cuesta eso en velocidad en un equipo concreto hay que medirlo.
+
+En un modelo MoE, además, los 3.000 millones de parámetros activos reducen el cálculo por token, pero todos los expertos tienen que estar guardados en algún sitio, sea memoria de vídeo, RAM o disco.
+
+## 6. Qué puede hacer una pyme ahora
+
+Con la información actual no recomendamos comprar hardware pensando en Qwen4-35B-A3B ni retrasar un proyecto a su espera. Esto sí se puede adelantar:
+
+1. **Prueba con un modelo que ya existe.** [Qwen3.6-35B-A3B](/blog/qwen-3-6-35b-a3b-modelo-abierto-eficiente-alibaba) tiene licencia Apache 2.0 y comparte el esqueleto con el filtrado. [Qwen3.8-27B](/blog/qwen-3-8-27b-hugging-face-descargar-ejecutar-local-pymes-2026) es la otra opción de tamaño parecido.
+2. **Prepara tu banco de pruebas.** Reúne entre 20 y 50 tareas reales: correos que clasificar, facturas que extraer, preguntas sobre tus documentos. Anota la respuesta correcta de cada una.
+3. **Mide en tu equipo.** Calidad, tokens por segundo, memoria usada y tiempo hasta la primera palabra.
+4. **Mantén el modelo intercambiable.** Si tu aplicación habla con una API compatible, cambiar de modelo será repetir las pruebas sin rehacer el sistema.
+
+Cuando Qwen publique algo, revisa cinco cosas antes de llevarlo a producción:
+
+* Que el repositorio sea de la organización oficial \`Qwen\`. En Hugging Face ya hay repositorios de terceros con "Qwen4" en el nombre, que no son el modelo de Alibaba.
+* La licencia. Qwen3.6-35B-A3B y Qwen3.8-27B usan Apache 2.0, mientras Qwen3.8-Flash-Next usa la [Qwen Community License](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE), que exige una licencia aparte para ciertos negocios, como ofrecer el modelo como servicio a terceros.
+* El tamaño real de los pesos, incluida la tabla de n-gramas.
+* El soporte en tu motor de inferencia. Que llama.cpp ejecute Flash-Next es buena señal, sin garantizar que el 35B funcione el primer día.
+* Tus propias pruebas, antes que cualquier tabla de benchmarks.
+
+## 7. Cautela con las filtraciones
+
+En agosto publicamos un artículo sobre la [aparición de Qwen 3.8-35B-A3B en código de ModelScope](/blog/qwen-3-8-35b-a3b-moe-filtracion-modelscope-rendimiento-pymes-2026). A 3 de diciembre ese modelo no figura publicado en la organización de Qwen en Hugging Face. Una referencia en un repositorio demuestra que alguien escribió código para un nombre, y el producto puede salir con cambios o no salir. También hubo bulos antes del anuncio del modelo grande, como contamos en [Qwen 4: hechos y rumores](/blog/qwen-4-modelo-fantasma-kalmia-confirmado-bulos-2026).
+
+El commit actual es más detallado que una línea en una lista de modelos, con configuración, pruebas y tamaño de pesos. Aun así, no es un anuncio.
+
+---
+
+## Preguntas frecuentes
+
+### ¿Ha salido ya Qwen4-35B-A3B?
+
+No. A 3 de diciembre de 2026 no está publicado en la organización oficial de Qwen en Hugging Face y Alibaba no lo ha anunciado con ese nombre.
+
+### ¿Cuándo saldrá?
+
+No hay fecha. Alibaba ha dicho que los modelos pequeños de Qwen4 con pesos abiertos llegarán pronto, sin concretar cuáles.
+
+### ¿Será gratis para uso comercial?
+
+No se sabe. La familia Qwen ha usado Apache 2.0 en varios modelos y una licencia propia con condiciones en otros.
+
+### ¿Podré ejecutarlo en una tarjeta gráfica de consumo?
+
+No se puede afirmar todavía. El código indica 105 GB en BF16. Las versiones cuantizadas ocuparán menos, y el resultado dependerá de la tabla de n-gramas y de cómo la gestione cada motor.
+
+### ¿Qué significa A3B?
+
+Que se activan en torno a 3.000 millones de parámetros por token de un total de 35.000 millones, gracias a una arquitectura de mezcla de expertos.
+
+### ¿Qué uso mientras tanto?
+
+Qwen3.6-35B-A3B o Qwen3.8-27B, probados con tus tareas. Si tu equipo es modesto, mira también [Inkling 2 Mini](/blog/inkling-2-mini-thinking-machines-modelo-abierto-local-guia-instalar-pymes).
+
+---
+
+## ¿Quieres saber qué modelo local encaja en tu empresa?
+
+En IA4PYMES partimos de tus tareas y de tu equipo, probamos modelos que se pueden descargar hoy y dejamos el sistema preparado para cambiar cuando salga uno mejor.
+
+**[Reserva una consultoría gratuita](/#consultoria)** y revisamos contigo qué merece la pena probar primero.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: Qwen4-35B-A3B leak (DECEMBER 3 2026)
+    {
+        slug: "qwen4-35b-a3b-leak-code-specs-what-smes-can-expect",
+        title: "Qwen4-35B-A3B Leak: What the Code Reveals",
+        description: "Qwen4-35B-A3B shows up in public code: specs, the memory it might need, what Alibaba has confirmed and what an SME can do today.",
+        date: "2026-12-03",
+        author: "IA4PYMES",
+        readingTime: "9 min",
+        category: "AI Models",
+        image: "/images/qwen4_35b_a3b_filtracion_2026_en.jpg",
+        lang: "en",
+        translationSlug: "qwen4-35b-a3b-filtracion-codigo-especificaciones-pymes",
+        content: `
+On November 30, support for a model Alibaba has not announced under that name appeared in a public GitHub repository: **Qwen4-35B-A3B**. The code includes its configuration, the size of its weights and a file path called \`Qwen4-35B-A3B-1118\`.
+
+The short answer, as of December 3, 2026: **the code is real, the model cannot be downloaded**. Alibaba has promised smaller open-weight versions of Qwen4 without confirming sizes, date or license. We reviewed the commit, Alibaba's official announcement and the model cards on Hugging Face to separate what we could check from what is still rumor.
+
+---
+
+## 1. What is known about Qwen4-35B-A3B and what is not
+
+| Claim | Status | Source |
+| :--- | :--- | :--- |
+| Support code for Qwen4-35B-A3B exists | Checked | Public commit in the sgl-amd-mono GitHub repository |
+| Alibaba will release smaller open-weight Qwen4 models | Announced, no date | Official Qwen4-Max announcement |
+| One of them will be 35B | Unconfirmed | Only the leaked code and third-party references |
+| 1,048,576-token context | Appears in the leaked code | A unit test in the same commit |
+| 105 GB of weights in BF16 | Appears in the leaked code | A comment in the code itself |
+| Release date, license and benchmarks | Unknown | No source |
+
+---
+
+## 2. Where the code showed up
+
+The file is in a [commit to sgl-amd-mono](https://github.com/sgl-project/sgl-amd-mono/commit/2a72a846a2dc5712848e64adfbf2edfa7efedfb3), a repository of the SGLang project with inference kernels for AMD GPUs. The commit is dated November 30 and states that it builds the model from the \`config.json\` of \`Qwen/Qwen4-35B-A3B-1118\`.
+
+![Excerpt of the leaked commit with the Qwen4-35B-A3B configuration](/images/qwen4_35b_a3b_leak_sglang_commit.jpg)
+
+According to [OrcaRouter's reconstruction](https://www.orcarouter.ai/blog/qwen4-35b-a3b-leak), the pull request was opened that afternoon and withdrawn about two hours later. When we checked on December 3, the pull request no longer responded in the GitHub API, but the commit was still accessible. We do not know why it was withdrawn.
+
+Two details help gauge its scope. It is an adaptation for the AMD MI355X GPU that, in that version, still ran SGLang's standard layers while the optimized kernels were pending. And the server test points to a local path with the weights, which fits its author having access to the model, although the code does not prove it.
+
+The digits "1118" could mean November 18. That is a guess.
+
+## 3. What Alibaba has said
+
+Alibaba introduced [Qwen4-Max in an announcement dated November 16](https://www.alibabagroup.com/en-US/document-2060139246777270272), a model used through an API. The same announcement says that smaller open-weight models of the Qwen4 series "will soon be released". It names no size. We covered the large model in our [Qwen 4 Max analysis](/en/blog/qwen-4-max-alibaba-price-1m-context-what-it-means-for-smes).
+
+The other official clue is [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next), released in August. Its model card describes it as an experimental preview of the architecture that will underpin Qwen4. The leaked code uses that same architecture family. We explained it in our [Qwen3.8-Flash-Next article](/en/blog/qwen-3-8-flash-next-hybrid-moe-125b-architecture-smes-2026).
+
+## 4. Leaked specs compared with Qwen3.6-35B-A3B
+
+We compared the leaked code with the published \`config.json\` files of [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json) and Qwen3.8-Flash-Next.
+
+| Feature | Qwen3.6-35B-A3B (released) | Qwen4-35B-A3B (leaked) | Qwen3.8-Flash-Next (released) |
+| :--- | :--- | :--- | :--- |
+| Layers | 40 | 40 | 48 |
+| Hidden size | 2,048 | 2,048 | 2,560 |
+| MoE experts and active ones | 256, 8 active | 256, 8 active | 512, 10 active plus 1 shared |
+| Attention layer in each block of four | Full attention | QSA sparse attention | QSA sparse attention |
+| N-gram embedding | No | Yes, at layer 2 | Yes, at layer 2 |
+| Gated residual | No | Yes, 4 branches | Yes, 4 branches |
+| Declared context | 262,144 | 1,048,576 in the code's test | 262,144, extensible to 1,000,000 |
+
+The skeleton of the leaked 35B repeats Qwen3.6: same layers, same width and same expert layout. The changes sit in three pieces that the Flash-Next card describes like this:
+
+* **QSA sparse attention.** In one of every four layers, an indexer picks relevant blocks of text instead of attending to everything. In the leaked code the budget is 2,048 tokens. Qwen says the technique cuts long-context latency significantly.
+* **N-gram embedding.** A large table of parameters looked up by short groups of words. It needs little compute, and Qwen notes it lends itself to being moved off GPU memory.
+* **Gated residual.** It regulates how much information passes from one layer to the next. It matches the \`hc_count\` and \`hc_lowrank\` fields in the code.
+
+The other three layers in each block use Gated DeltaNet, a linear attention that Qwen3.6 already declared.
+
+About the name: "A3B" indicates around 3 billion active parameters per token. The excerpt shows 8 active experts out of 256 but does not give that parameter count.
+
+## 5. How much memory it might need
+
+For anyone who wants to run it locally, a comment in the code says the full model takes **105 GB in BF16** on a single GPU.
+
+BF16 uses 2 bytes per parameter, so 105 GB equals about 52 billion values, well above 35 billion. One possible explanation is the n-gram table: in Flash-Next it adds 51 billion parameters on top of the model's 125 billion. This is our inference, since the code does not break down the 105 GB.
+
+For reference, these are sizes of files you can download today:
+
+| Released model | Unsloth GGUF file | Size |
+| :--- | :--- | :--- |
+| Qwen3.6-35B-A3B | Q4_K_M UD | 22.1 GB |
+| Qwen3.6-35B-A3B | Q8_0 | 36.9 GB |
+| Qwen3.8-Flash-Next | Smallest, UD-IQ1_S | 66.4 GB |
+| Qwen3.8-Flash-Next | UD-Q4_K_XL | 111.3 GB |
+
+If Qwen4-35B-A3B keeps the n-gram table, do not assume it will fit where Qwen3.6-35B-A3B fits today. At the same time, in Flash-Next that table can already be handled separately: Unsloth publishes [several versions of the table](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/blob/main/engram/README.md), llama.cpp can load it as an external file and [Unsloth's guide](https://unsloth.ai/docs/models/qwen3.8-next) says it can be offloaded to an SSD. What that costs in speed on a given machine has to be measured.
+
+In a MoE model, the 3 billion active parameters also reduce compute per token, but every expert still has to be stored somewhere, whether video memory, RAM or disk.
+
+## 6. What an SME can do now
+
+With the current information we do not recommend buying hardware with Qwen4-35B-A3B in mind, or delaying a project to wait for it. This you can do in advance:
+
+1. **Test with a model that already exists.** [Qwen3.6-35B-A3B](/en/blog/qwen-3-6-35b-a3b-efficient-open-model-alibaba) is Apache 2.0 licensed and shares its skeleton with the leaked one. [Qwen3.8-27B](/en/blog/qwen-3-8-27b-hugging-face-download-run-local-smes-2026) is the other option of similar size.
+2. **Build your test set.** Collect 20 to 50 real tasks: emails to classify, invoices to extract, questions about your documents. Write down the correct answer for each.
+3. **Measure on your own machine.** Quality, tokens per second, memory used and time to first word.
+4. **Keep the model swappable.** If your application talks to a compatible API, changing models means rerunning the tests without rebuilding the system.
+
+When Qwen publishes something, check five things before taking it to production:
+
+* That the repository belongs to the official \`Qwen\` organization. Hugging Face already hosts third-party repositories with "Qwen4" in the name that are not Alibaba's model.
+* The license. Qwen3.6-35B-A3B and Qwen3.8-27B use Apache 2.0, while Qwen3.8-Flash-Next uses the [Qwen Community License](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE), which requires a separate license for certain businesses, such as offering the model as a service to third parties.
+* The real size of the weights, including the n-gram table.
+* Support in your inference engine. llama.cpp running Flash-Next is a good sign, with no guarantee that the 35B will work on day one.
+* Your own tests, before any benchmark table.
+
+## 7. Caution with leaks
+
+In August we published an article on [Qwen 3.8-35B-A3B showing up in ModelScope code](/en/blog/qwen-3-8-35b-a3b-moe-leak-modelscope-sme-efficiency-2026). As of December 3, that model is not listed as published in Qwen's Hugging Face organization. A reference in a repository shows that someone wrote code for a name, and the product may ship with changes or not ship at all. There were also hoaxes before the large model was announced, as we covered in [Qwen 4: facts and rumors](/en/blog/qwen-4-codename-kalmia-confirmed-facts-rumors-2026).
+
+The current commit is more detailed than a line in a model list, with configuration, tests and weight size. It is still not an announcement.
+
+---
+
+## Frequently asked questions
+
+### Is Qwen4-35B-A3B out?
+
+No. As of December 3, 2026, it is not published in the official Qwen organization on Hugging Face and Alibaba has not announced it under that name.
+
+### When will it be released?
+
+There is no date. Alibaba has said smaller open-weight Qwen4 models are coming soon, without saying which ones.
+
+### Will it be free for commercial use?
+
+Nobody knows yet. The Qwen family has used Apache 2.0 on several models and its own license with conditions on others.
+
+### Will it run on a consumer graphics card?
+
+It cannot be stated yet. The code indicates 105 GB in BF16. Quantized versions will be smaller, and the result will depend on the n-gram table and how each engine handles it.
+
+### What does A3B mean?
+
+Around 3 billion parameters are activated per token out of 35 billion, thanks to a mixture-of-experts architecture.
+
+### What should I use in the meantime?
+
+Qwen3.6-35B-A3B or Qwen3.8-27B, tested on your tasks. If your hardware is modest, look at [Inkling 2 Mini](/en/blog/inkling-2-mini-thinking-machines-open-model-run-locally-install-guide-smes) too.
+
+---
+
+## Want to know which local model fits your company?
+
+At IA4PYMES we start from your tasks and your hardware, test models you can download today and leave the system ready to switch when a better one comes out.
+
+**[Book a free consultation](/en#consultoria)** and we will review with you what is worth testing first.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: Asistente de IA para clientes de obra (1 DICIEMBRE 2026)
     {
         slug: "asistente-ia-clientes-obra-constructora-reformas-informar-avances",
