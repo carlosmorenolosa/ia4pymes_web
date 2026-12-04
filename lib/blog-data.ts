@@ -18,12 +18,515 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: Qwen4-35B-A3B publicado (4 DICIEMBRE 2026)
+    {
+        slug: "qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes",
+        title: "Qwen4-35B-A3B: benchmarks y cómo instalarlo en local",
+        description: "Qwen4-35B-A3B ya está disponible con licencia Apache 2.0: novedades, benchmarks, memoria necesaria y guía con Ollama, llama.cpp, Unsloth y vLLM.",
+        date: "2026-12-04",
+        author: "IA4PYMES",
+        readingTime: "12 min",
+        category: "Modelos IA",
+        image: "/images/qwen4_35b_a3b_release_2026_es.jpg",
+        lang: "es",
+        translationSlug: "qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes",
+        content: `
+Qwen publicó el 4 de diciembre de 2026 los pesos de [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B): un modelo de mezcla de expertos con 35.000 millones de parámetros principales, unos 3.000 millones activos por token, entrada de texto, imagen y vídeo, 1.048.576 tokens de contexto y licencia Apache 2.0. En su versión cuantizada a 4 bits, [Unsloth indica](https://unsloth.ai/docs/models/qwen4) que arranca en una GPU de 24 GB o en un Mac con 24 GB de memoria unificada, leyendo parte del modelo desde el SSD.
+
+Este artículo repasa qué trae, qué dicen sus resultados, qué equipo hace falta y cómo instalarlo en local con Ollama, llama.cpp, Unsloth o vLLM. Los datos salen de la ficha oficial y de la documentación de cada herramienta, consultadas el 4 de diciembre. No hemos medido el rendimiento en equipos propios: las cifras de velocidad y calidad son de quienes las publican.
+
+---
+
+## 1. Qwen4-35B-A3B en una tabla
+
+| Dato | Valor |
+| :--- | :--- |
+| Publicación | 4 de diciembre de 2026 |
+| Licencia | Apache 2.0 |
+| Parámetros del modelo | 35.000 millones, unos 3.000 millones activos por token |
+| Parámetros adicionales | 20.000 millones en la tabla de n-gramas y 2.000 millones en el módulo MTP |
+| Arquitectura | 40 capas, 256 expertos con 8 activos más 1 compartido |
+| Contexto nativo | 1.048.576 tokens |
+| Entrada y salida | Entran texto, imagen y vídeo. Sale texto |
+| Esfuerzo de razonamiento | \`off\`, \`low\`, \`high\` (por defecto) y \`xhigh\` |
+| Pesos oficiales | BF16 y [FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) |
+
+Sobre los parámetros activos verás dos cifras: la ficha de Qwen dice 3.000 millones y el [artículo de lanzamiento de Hugging Face](https://huggingface.co/blog/qwen4), unos 3.800 millones.
+
+Ayer publicamos lo que mostraba el [código filtrado de Qwen4-35B-A3B](/blog/qwen4-35b-a3b-filtracion-codigo-especificaciones-pymes). Las capas, los expertos, el contexto y el tamaño de los pesos han resultado ciertos, y la tabla de n-gramas que planteamos como explicación de su volumen existe y suma 20.000 millones de parámetros.
+
+## 2. Qué novedades trae
+
+La ficha oficial resume tres mejoras:
+
+* **Arquitectura híbrida para textos largos.** En cada bloque de cuatro capas, tres usan Gated DeltaNet, una atención lineal, y una usa Qwen Sparse Attention (QSA), que atiende solo a los bloques de texto que elige un indexador, hasta 2.048 tokens. Qwen afirma que así acelera la inferencia en secuencias largas y reduce mucho la memoria de caché.
+* **Tabla de n-gramas.** Un gran diccionario de 10 millones de entradas para grupos de dos y tres tokens, consultado en la capa 2. Según Qwen, mejora la calidad sin añadir cómputo ni memoria en el acelerador, porque la tabla puede quedarse fuera de él.
+* **Tareas largas de agente.** Qwen dice haber mejorado el trabajo profesional prolongado y la programación de entregables visuales, como interfaces, modelado 3D y videojuegos, con respuestas que requieren menos turnos y un razonamiento más breve.
+
+Los antecedentes de esta arquitectura están en nuestro análisis de [Qwen3.8-Flash-Next](/blog/qwen-3-8-flash-next-arquitectura-hibrida-moe-125b-pymes-2026).
+
+## 3. Benchmarks oficiales
+
+Estas son las cifras que publica Qwen. Según las notas de su ficha, Terminal Bench 4.1, FrontierCode-AA, AA-Briefcase y AutomationBench-AA proceden de Artificial Analysis, APEX-Agents de la clasificación de Mercor y Work360 es una prueba propia de Qwen.
+
+| Prueba | Qué mide | Qwen4-35B-A3B | Qwen3.8-Flash-Next | Qwen3.8-27B | Inkling 2 Mini |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| DeepSWE v1.1 | Ingeniería de software | **61,8** | 58,7 | 42,2 | 48,2 |
+| Terminal Bench 4.1 | Agente en terminal | 21,2 | **24,2** | 5,6 | 5,6 |
+| FrontierCode-AA 2.0 | Programación | 16,1 | **27,1** | 14,9 | 15,1 |
+| NL2Repo | Crear repositorios | **51,7** | 48,1 | 42,3 | 41,8 |
+| Work360 | Trabajo profesional | 42,9 | **43,7** | 37,1 | 30,4 |
+| APEX Agents v1.1 | Tareas profesionales | 59,0 | **61,0** | 47,5 | 50,9 |
+| AA-Briefcase v1.1 (Elo) | Trabajo profesional | 1486 | **1567** | 1391 | 1263 |
+| AutomationBench-AA | Automatización | **57,9** | 55,9 | 48,2 | 41,8 |
+| HealthBench Professional | Razonamiento sanitario | **47,4** | 34,8 | 29,8 | 45,7 |
+| GPQA | Razonamiento de posgrado | 86,9 | **91,7** | 89,2 | 86,9 |
+| Chartography | Lectura de gráficos | **27,8** | 24,6 | **27,8** | 22,1 |
+| VideoIndex | Comprensión de vídeo | **52,9** | 51,4 | 51,9 | 44,0 |
+
+En estas doce pruebas:
+
+* Frente a **Qwen3.8-27B** gana en diez, empata en Chartography y pierde en GPQA.
+* Frente a **Qwen3.8-Flash-Next**, un modelo de 125.000 millones de parámetros, gana seis y pierde seis. La distancia mayor en contra está en FrontierCode-AA (16,1 frente a 27,1).
+* Frente a [Inkling 2 Mini](/blog/inkling-2-mini-thinking-machines-modelo-abierto-local-guia-instalar-pymes) gana en once y empata en GPQA.
+
+Son resultados de lanzamiento, seleccionados por el fabricante. Antes de decidir nada, pruébalo con tus tareas.
+
+## 4. Qué equipo hace falta
+
+El modelo completo en BF16 pesa unos 114 GB. En local se usa cuantizado, y la tabla de n-gramas puede leerse desde el SSD. Estas son las necesidades que publica Unsloth para sus versiones GGUF, sumando RAM y memoria de vídeo, o memoria unificada:
+
+| Cuantización | 2 bits | 3 bits | 4 bits | 5 bits | 6 bits | 8 bits |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Memoria necesaria | 12-16 GB | 17-19 GB | 21-25 GB | 26-28 GB | 29-31 GB | 41 GB |
+
+El espacio en disco es mayor que esa memoria porque incluye la tabla. Estos son algunos ficheros publicados:
+
+| Fichero | Descarga | Peso en memoria con la tabla en disco | Para qué equipo |
+| :--- | :--- | :--- | :--- |
+| Unsloth \`UD-IQ3_XXS\` | 28,7 GB | 17,2 GB | Unos 18 GB en total, con contexto corto |
+| Unsloth \`UD-IQ4_XS\` | 32,0 GB | 20,5 GB | GPU de 24 GB o Mac de 24 GB |
+| Unsloth \`UD-Q4_K_XL\` | 36,2 GB | 24,7 GB | 32 GB de memoria |
+| [ggml-org](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) \`Q4_K_M\` | 36,0 GB | 21,9 GB | Mac de 32 GB |
+| ggml-org \`Q6_K\` | 51,0 GB | 29,2 GB | Mac de 48 GB |
+| ggml-org \`Q8_0\` | 59,4 GB | 37,6 GB | Mac de 64 GB |
+
+### ¿Cuál elegir?
+
+Como punto de partida, \`UD-IQ4_XS\`. En la [evaluación de Unsloth](https://unsloth.ai/docs/models/qwen4) obtuvo un 95,2% en una muestra de preguntas de GSM8K, MATH-500, CRUXEval-O y MMLU-Pro, frente al 95,3% del modelo en BF16. Son 300 preguntas y la propia empresa hace las cuantizaciones, así que tómalo como orientación. La versión de 1 bit baja al 89,6% y Unsloth avisa de que las más pequeñas a veces entran en bucle.
+
+Con **16 GB de memoria de vídeo**, Unsloth propone versiones de 2 o 3 bits. Con un portátil de 8 GB, la cifra que cuenta es la suma con la RAM: el modelo puede repartirse entre ambas, a una velocidad menor que habrá que medir.
+
+## 5. Cómo instalarlo en local
+
+El modelo acaba de salir. Actualiza la herramienta que uses a su última versión antes de probar.
+
+### Opción A: Ollama, la más sencilla
+
+Instala o actualiza [Ollama](https://ollama.com/library/qwen4) y ejecuta:
+
+\`\`\`bash
+ollama run qwen4
+\`\`\`
+
+Descarga unos 37 GB. En la biblioteca hay también variantes concretas, como \`qwen4:35b-a3b-q4_K_M\`, una versión MLX de 36 GB para Mac (\`qwen4:35b-a3b-nvfp4\`) y las de 16 bits, de 114 GB. La página no detalla la memoria mínima.
+
+### Opción B: Unsloth Desktop, con interfaz gráfica
+
+En Windows:
+
+\`\`\`powershell
+winget install --id UnslothAI.Unsloth -e
+\`\`\`
+
+Después busca \`unsloth/Qwen4-35B-A3B-GGUF\` en la aplicación, descarga la cuantización que corresponda a tu equipo y ábrela en el chat. Según Unsloth, la aplicación decide sola si la tabla de n-gramas va en RAM, cuando sobra, o en el SSD. Hay instaladores para macOS y Linux en [su guía](https://unsloth.ai/docs/models/qwen4).
+
+### Opción C: llama.cpp, la más ajustable
+
+El soporte de Qwen4 [se incorporó a llama.cpp](https://github.com/ggml-org/llama.cpp/pull/33626) el 3 de diciembre. Descarga una [versión publicada](https://github.com/ggml-org/llama.cpp/releases) b12972 o posterior; en Windows con NVIDIA necesitas el paquete CUDA y su fichero \`cudart\` correspondiente. Descomprímelos en la misma carpeta y ejecuta:
+
+\`\`\`powershell
+.\\llama-server.exe -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU -c 32768 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
+\`\`\`
+
+En macOS o Linux el comando es el mismo con \`./llama-server\`. Qué hace cada parte:
+
+* \`-hf\` descarga el modelo y el componente de visión desde Hugging Face.
+* \`--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU\` deja la tabla de n-gramas en el SSD y la lee cuando hace falta. Es la opción que más memoria ahorra.
+* \`-c 32768\` limita el contexto a 32.768 tokens. El modelo admite mucho más, pero el contexto también ocupa memoria. Empieza así y sube según tu equipo.
+* Los últimos parámetros son los que Qwen recomienda para el modo con razonamiento.
+
+El servidor abre una interfaz web en \`http://127.0.0.1:8080\`.
+
+### Respuestas rápidas sin razonamiento
+
+Para clasificar correos o extraer datos, el razonamiento suele alargar la espera. Arranca el servidor así:
+
+\`\`\`powershell
+.\\llama-server.exe -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU -c 32768 --reasoning off --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0.0 --presence-penalty 1.5
+\`\`\`
+
+Qwen advierte de que en tareas de agente con varios pasos, bajar el razonamiento no siempre acorta el total: los fallos y reintentos pueden costar más.
+
+### Acelerar con MTP
+
+El modelo incluye un módulo de predicción de varios tokens. En las versiones de Unsloth ya viene dentro del GGUF y se activa añadiendo:
+
+\`\`\`bash
+--spec-type draft-mtp --spec-draft-n-max 2
+\`\`\`
+
+Unsloth mide una generación hasta 1,3 veces más rápida. En su tabla, con \`UD-Q4_K_XL\`, una RTX 5090 pasa de 174,9 a 224 tokens por segundo escribiendo código (con profundidad 1), y recomienda la profundidad 2 como valor general. Con los ficheros de ggml-org el módulo se descarga aparte y su ficha usa profundidad 3.
+
+### Conectarlo a tus programas
+
+El servidor de llama.cpp expone una API compatible con la de OpenAI:
+
+\`\`\`python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="local")
+
+reply = client.chat.completions.create(
+    model="qwen4-35b-a3b",
+    messages=[{"role": "user", "content": "Resume en tres puntos este correo: ..."}],
+)
+print(reply.choices[0].message.content)
+\`\`\`
+
+Por defecto el servidor solo escucha en tu propio equipo. Si vas a abrirlo a la red de la oficina, protégelo antes con clave y cortafuegos.
+
+### Opción D: vLLM o SGLang para un servidor compartido
+
+Para dar servicio a varias personas, Qwen recomienda motores de servidor. La [receta de vLLM](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B) usa la imagen \`vllm/vllm-openai:qwen4\` y sitúa los pesos FP8 en unos 39,7 GB de GPU, más 20,5 GB de RAM para la tabla. Su comando es:
+
+\`\`\`bash
+export VLLM_USE_RUST_FRONTEND=1
+vllm serve Qwen/Qwen4-35B-A3B-FP8 --trust-remote-code --enable-prefix-caching --tensor-parallel-size 1 --max-model-len auto --disable-flashinfer-autotune --kv-cache-dtype nvfp4 --attention-config.indexer_kv_dtype fp8 --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4 --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+\`\`\`
+
+Revisa la receta para tu GPU antes de copiarlo. En vLLM, el razonamiento se desactiva con \`none\` en lugar de \`off\`. [SGLang](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B) tiene imagen propia (\`lmsysorg/sglang:qwen4\`) y, según su guía, en una RTX 5090 de 32 GB solo cabe la versión NVFP4, con unos 25 GB de RAM para la tabla.
+
+### ¿Y en Mac con MLX?
+
+Hay conversiones MLX de Unsloth y de la comunidad. A fecha de hoy el artículo de Hugging Face señala que el soporte del modelo de lenguaje todavía está pendiente de entrar en el repositorio oficial de mlx-lm, y la versión MLX de Unsloth es solo de texto y necesita un parche. Para empezar en Mac es más directo usar Ollama, Unsloth Desktop o llama.cpp.
+
+## 6. Qué supone para una pyme
+
+La licencia Apache 2.0 permite el uso comercial, y al ejecutarlo en un equipo propio los documentos no salen hacia un proveedor externo. Eso lo hace candidato para tareas con información sensible:
+
+* Resumir y consultar contratos, expedientes o manuales internos.
+* Extraer datos de facturas y albaranes escaneados, ya que admite imágenes.
+* Clasificar correos y preparar borradores de respuesta.
+* Asistir en programación dentro de la empresa.
+
+Ejecutar en local reduce la exposición de datos, pero no resuelve por sí solo el cumplimiento del RGPD: sigue habiendo que controlar quién accede, qué se guarda y durante cuánto tiempo. Y una GPU de 24 GB es una inversión que conviene comparar con el coste real de una API para tu volumen.
+
+## 7. Cómo evaluarlo antes de adoptarlo
+
+1. Reúne entre 20 y 50 tareas reales con la respuesta correcta anotada.
+2. Pruébalas con \`UD-IQ4_XS\` o la versión que quepa en tu equipo.
+3. Compara con el modelo que usas hoy: aciertos, tiempo hasta la respuesta y memoria usada.
+4. Repite con razonamiento activado y desactivado.
+5. Revisa los errores uno a uno, sobre todo en cifras, fechas y nombres.
+
+---
+
+## Preguntas frecuentes
+
+### ¿Qwen4-35B-A3B es gratis para uso comercial?
+
+Los pesos se publican con licencia Apache 2.0, que permite el uso comercial. El equipo, la electricidad y la integración sí cuestan.
+
+### ¿Puedo ejecutarlo en una GPU de 24 GB?
+
+Unsloth recomienda empezar con su versión \`UD-IQ4_XS\` en una GPU de 24 GB, con la tabla de n-gramas en RAM o SSD.
+
+### ¿Funciona sin tarjeta gráfica?
+
+llama.cpp puede ejecutarlo en CPU si hay memoria suficiente. La velocidad dependerá mucho del equipo y no la hemos medido.
+
+### ¿Es mejor que Qwen3.8-27B?
+
+En los benchmarks publicados por Qwen gana en diez de doce pruebas, empata en una y pierde en otra. Compruébalo con tus tareas.
+
+### ¿Cuánto ocupa la descarga?
+
+Entre unos 21 GB en las cuantizaciones más pequeñas de Unsloth y 36 GB en las de 4 bits más grandes. En 16 bits supera los 110 GB.
+
+### ¿Hace falta Internet para usarlo?
+
+Para descargarlo sí. Después, Ollama, llama.cpp o Unsloth pueden generar respuestas en tu equipo sin enviar los textos fuera.
+
+---
+
+## ¿Quieres saber si encaja en tu empresa?
+
+En IA4PYMES partimos de tus tareas y tu equipo, medimos si un modelo local cubre lo que necesitas y lo integramos con tus programas cuando compensa.
+
+**[Reserva una consultoría de diagnóstico](/#consultoria)** y revisamos contigo qué merece la pena probar primero.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: Qwen4-35B-A3B release (DECEMBER 4 2026)
+    {
+        slug: "qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes",
+        title: "Qwen4-35B-A3B: Benchmarks and How to Run It Locally",
+        description: "Qwen4-35B-A3B is out under Apache 2.0: what is new, benchmarks, memory requirements and a guide with Ollama, llama.cpp, Unsloth and vLLM.",
+        date: "2026-12-04",
+        author: "IA4PYMES",
+        readingTime: "12 min",
+        category: "AI Models",
+        image: "/images/qwen4_35b_a3b_release_2026_en.jpg",
+        lang: "en",
+        translationSlug: "qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes",
+        content: `
+On December 4, 2026, Qwen released the weights of [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B): a mixture-of-experts model with 35 billion main parameters, about 3 billion active per token, text, image and video input, a 1,048,576-token context and an Apache 2.0 license. In its 4-bit quantized form, [Unsloth says](https://unsloth.ai/docs/models/qwen4) it can start on a 24 GB GPU or a Mac with 24 GB of unified memory, reading part of the model from the SSD.
+
+This article covers what is new, what the results say, what hardware you need and how to install it locally with Ollama, llama.cpp, Unsloth or vLLM. The data comes from the official model card and each tool's documentation, consulted on December 4. We have not measured performance on our own machines: speed and quality figures belong to those who publish them.
+
+---
+
+## 1. Qwen4-35B-A3B at a glance
+
+| Item | Value |
+| :--- | :--- |
+| Release | December 4, 2026 |
+| License | Apache 2.0 |
+| Model parameters | 35 billion, about 3 billion active per token |
+| Additional parameters | 20 billion in the n-gram table and 2 billion in the MTP module |
+| Architecture | 40 layers, 256 experts with 8 active plus 1 shared |
+| Native context | 1,048,576 tokens |
+| Input and output | Text, image and video in. Text out |
+| Reasoning effort | \`off\`, \`low\`, \`high\` (default) and \`xhigh\` |
+| Official weights | BF16 and [FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) |
+
+You will see two figures for active parameters: Qwen's card says 3 billion and [Hugging Face's launch article](https://huggingface.co/blog/qwen4) says about 3.8 billion.
+
+Yesterday we published what the [leaked Qwen4-35B-A3B code](/en/blog/qwen4-35b-a3b-leak-code-specs-what-smes-can-expect) showed. The layers, experts, context and weight size turned out to be right, and the n-gram table we proposed as the explanation for its volume exists and adds 20 billion parameters.
+
+## 2. What is new
+
+The official card summarizes three improvements:
+
+* **Hybrid architecture for long texts.** In each block of four layers, three use Gated DeltaNet, a linear attention, and one uses Qwen Sparse Attention (QSA), which attends only to the blocks of text an indexer picks, up to 2,048 tokens. Qwen says this speeds up inference on long sequences and drastically reduces cache memory.
+* **N-gram table.** A large dictionary of 10 million entries for groups of two and three tokens, looked up at layer 2. According to Qwen, it improves quality without adding compute or accelerator memory, because the table can stay off it.
+* **Long agent tasks.** Qwen reports gains in sustained professional work and in coding visual deliverables such as interfaces, 3D modeling and games, with fewer interaction rounds and more concise thinking.
+
+The background of this architecture is in our analysis of [Qwen3.8-Flash-Next](/en/blog/qwen-3-8-flash-next-hybrid-moe-125b-architecture-smes-2026).
+
+## 3. Official benchmarks
+
+These are the figures Qwen publishes. According to the notes on its card, Terminal Bench 4.1, FrontierCode-AA, AA-Briefcase and AutomationBench-AA come from Artificial Analysis, APEX-Agents from the Mercor leaderboard, and Work360 is Qwen's own benchmark.
+
+| Benchmark | What it measures | Qwen4-35B-A3B | Qwen3.8-Flash-Next | Qwen3.8-27B | Inkling 2 Mini |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| DeepSWE v1.1 | Software engineering | **61.8** | 58.7 | 42.2 | 48.2 |
+| Terminal Bench 4.1 | Terminal agent | 21.2 | **24.2** | 5.6 | 5.6 |
+| FrontierCode-AA 2.0 | Coding | 16.1 | **27.1** | 14.9 | 15.1 |
+| NL2Repo | Building repositories | **51.7** | 48.1 | 42.3 | 41.8 |
+| Work360 | Professional work | 42.9 | **43.7** | 37.1 | 30.4 |
+| APEX Agents v1.1 | Professional tasks | 59.0 | **61.0** | 47.5 | 50.9 |
+| AA-Briefcase v1.1 (Elo) | Professional work | 1486 | **1567** | 1391 | 1263 |
+| AutomationBench-AA | Automation | **57.9** | 55.9 | 48.2 | 41.8 |
+| HealthBench Professional | Healthcare reasoning | **47.4** | 34.8 | 29.8 | 45.7 |
+| GPQA | Graduate-level reasoning | 86.9 | **91.7** | 89.2 | 86.9 |
+| Chartography | Chart reading | **27.8** | 24.6 | **27.8** | 22.1 |
+| VideoIndex | Video understanding | **52.9** | 51.4 | 51.9 | 44.0 |
+
+Across these twelve tests:
+
+* Against **Qwen3.8-27B** it wins ten, ties Chartography and loses GPQA.
+* Against **Qwen3.8-Flash-Next**, a 125-billion-parameter model, it wins six and loses six. The largest gap against it is FrontierCode-AA (16.1 vs 27.1).
+* Against [Inkling 2 Mini](/en/blog/inkling-2-mini-thinking-machines-open-model-run-locally-install-guide-smes) it wins eleven and ties GPQA.
+
+These are launch results selected by the vendor. Test it on your own tasks before deciding anything.
+
+## 4. Hardware requirements
+
+The full BF16 model weighs about 114 GB. Locally you use it quantized, and the n-gram table can be read from the SSD. These are the requirements Unsloth publishes for its GGUF versions, counting RAM plus video memory, or unified memory:
+
+| Quantization | 2-bit | 3-bit | 4-bit | 5-bit | 6-bit | 8-bit |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Memory needed | 12-16 GB | 17-19 GB | 21-25 GB | 26-28 GB | 29-31 GB | 41 GB |
+
+Disk space is larger than that memory because it includes the table. Some published files:
+
+| File | Download | Weights in memory with table on disk | For which machine |
+| :--- | :--- | :--- | :--- |
+| Unsloth \`UD-IQ3_XXS\` | 28.7 GB | 17.2 GB | About 18 GB total, short context |
+| Unsloth \`UD-IQ4_XS\` | 32.0 GB | 20.5 GB | 24 GB GPU or 24 GB Mac |
+| Unsloth \`UD-Q4_K_XL\` | 36.2 GB | 24.7 GB | 32 GB of memory |
+| [ggml-org](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) \`Q4_K_M\` | 36.0 GB | 21.9 GB | 32 GB Mac |
+| ggml-org \`Q6_K\` | 51.0 GB | 29.2 GB | 48 GB Mac |
+| ggml-org \`Q8_0\` | 59.4 GB | 37.6 GB | 64 GB Mac |
+
+### Which one to pick?
+
+Start with \`UD-IQ4_XS\`. In [Unsloth's evaluation](https://unsloth.ai/docs/models/qwen4) it scored 95.2% on a sample of GSM8K, MATH-500, CRUXEval-O and MMLU-Pro questions, against 95.3% for the BF16 model. That is 300 questions and the company makes the quantizations itself, so treat it as guidance. The 1-bit version drops to 89.6% and Unsloth warns that the smallest ones sometimes loop.
+
+With **16 GB of video memory**, Unsloth suggests 2-bit or 3-bit versions. On an 8 GB laptop, what counts is the sum with system RAM: the model can be split between both, at a lower speed you will have to measure.
+
+## 5. How to install it locally
+
+The model has just come out. Update whichever tool you use to its latest version before testing.
+
+### Option A: Ollama, the simplest
+
+Install or update [Ollama](https://ollama.com/library/qwen4) and run:
+
+\`\`\`bash
+ollama run qwen4
+\`\`\`
+
+It downloads about 37 GB. The library also lists specific variants such as \`qwen4:35b-a3b-q4_K_M\`, a 36 GB MLX version for Mac (\`qwen4:35b-a3b-nvfp4\`) and 16-bit ones at 114 GB. The page does not state minimum memory.
+
+### Option B: Unsloth Desktop, with a graphical interface
+
+On Windows:
+
+\`\`\`powershell
+winget install --id UnslothAI.Unsloth -e
+\`\`\`
+
+Then search for \`unsloth/Qwen4-35B-A3B-GGUF\` in the app, download the quantization that matches your machine and open it in the chat. According to Unsloth, the app decides on its own whether the n-gram table goes in RAM, when there is room, or on the SSD. Installers for macOS and Linux are in [its guide](https://unsloth.ai/docs/models/qwen4).
+
+### Option C: llama.cpp, the most configurable
+
+Qwen4 support [was merged into llama.cpp](https://github.com/ggml-org/llama.cpp/pull/33626) on December 3. Download a [release](https://github.com/ggml-org/llama.cpp/releases) b12972 or later; on Windows with NVIDIA you need the CUDA package and its matching \`cudart\` file. Unzip both into the same folder and run:
+
+\`\`\`powershell
+.\\llama-server.exe -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU -c 32768 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
+\`\`\`
+
+On macOS or Linux the command is the same with \`./llama-server\`. What each part does:
+
+* \`-hf\` downloads the model and the vision component from Hugging Face.
+* \`--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU\` leaves the n-gram table on the SSD and reads it on demand. It is the option that saves the most memory.
+* \`-c 32768\` limits the context to 32,768 tokens. The model supports far more, but context also takes memory. Start here and raise it to fit your machine.
+* The last parameters are the ones Qwen recommends for thinking mode.
+
+The server opens a web interface at \`http://127.0.0.1:8080\`.
+
+### Fast answers without thinking
+
+For classifying emails or extracting data, thinking usually lengthens the wait. Start the server like this:
+
+\`\`\`powershell
+.\\llama-server.exe -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU -c 32768 --reasoning off --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0.0 --presence-penalty 1.5
+\`\`\`
+
+Qwen warns that in multi-step agent tasks, lowering the reasoning effort does not always shorten the total time: failures and retries can cost more.
+
+### Speed it up with MTP
+
+The model includes a multi-token prediction module. In Unsloth's versions it ships inside the GGUF and you enable it by adding:
+
+\`\`\`bash
+--spec-type draft-mtp --spec-draft-n-max 2
+\`\`\`
+
+Unsloth measures generation up to 1.3 times faster. In its table, with \`UD-Q4_K_XL\`, an RTX 5090 goes from 174.9 to 224 tokens per second writing code (at depth 1), and it recommends depth 2 as the general value. With the ggml-org files the module is downloaded separately and their card uses depth 3.
+
+### Connect it to your software
+
+The llama.cpp server exposes an OpenAI-compatible API:
+
+\`\`\`python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="local")
+
+reply = client.chat.completions.create(
+    model="qwen4-35b-a3b",
+    messages=[{"role": "user", "content": "Summarize this email in three points: ..."}],
+)
+print(reply.choices[0].message.content)
+\`\`\`
+
+By default the server only listens on your own machine. If you are going to open it to the office network, protect it with a key and a firewall first.
+
+### Option D: vLLM or SGLang for a shared server
+
+To serve several people, Qwen recommends server engines. The [vLLM recipe](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B) uses the \`vllm/vllm-openai:qwen4\` image and puts the FP8 weights at about 39.7 GB of GPU memory, plus 20.5 GB of RAM for the table. Its command is:
+
+\`\`\`bash
+export VLLM_USE_RUST_FRONTEND=1
+vllm serve Qwen/Qwen4-35B-A3B-FP8 --trust-remote-code --enable-prefix-caching --tensor-parallel-size 1 --max-model-len auto --disable-flashinfer-autotune --kv-cache-dtype nvfp4 --attention-config.indexer_kv_dtype fp8 --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4 --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+\`\`\`
+
+Check the recipe for your GPU before copying it. In vLLM, thinking is disabled with \`none\` instead of \`off\`. [SGLang](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B) has its own image (\`lmsysorg/sglang:qwen4\`) and, according to its guide, only the NVFP4 version fits on a 32 GB RTX 5090, with about 25 GB of RAM for the table.
+
+### What about MLX on Mac?
+
+There are MLX conversions from Unsloth and the community. As of today, Hugging Face's article notes that support for the language model is still on its way into the official mlx-lm repository, and Unsloth's MLX version is text only and needs a patch. To get started on a Mac, Ollama, Unsloth Desktop or llama.cpp are more direct.
+
+## 6. What it means for an SME
+
+The Apache 2.0 license allows commercial use, and running it on your own machine means documents do not go to an external provider. That makes it a candidate for tasks with sensitive information:
+
+* Summarizing and querying contracts, case files or internal manuals.
+* Extracting data from scanned invoices and delivery notes, since it accepts images.
+* Classifying emails and drafting replies.
+* Assisting in-house programming.
+
+Running locally reduces data exposure, but it does not settle GDPR compliance on its own: you still have to control who has access, what is stored and for how long. And a 24 GB GPU is an investment worth comparing with the real cost of an API at your volume.
+
+## 7. How to evaluate it before adopting it
+
+1. Collect 20 to 50 real tasks with the correct answer written down.
+2. Run them with \`UD-IQ4_XS\` or whichever version fits your machine.
+3. Compare with the model you use today: correct answers, response time and memory used.
+4. Repeat with thinking on and off.
+5. Review the errors one by one, especially figures, dates and names.
+
+---
+
+## Frequently asked questions
+
+### Is Qwen4-35B-A3B free for commercial use?
+
+The weights are released under Apache 2.0, which allows commercial use. Hardware, electricity and integration do cost money.
+
+### Can I run it on a 24 GB GPU?
+
+Unsloth recommends starting with its \`UD-IQ4_XS\` version on a 24 GB GPU, with the n-gram table in RAM or on SSD.
+
+### Does it work without a graphics card?
+
+llama.cpp can run it on CPU if there is enough memory. Speed will depend heavily on the machine and we have not measured it.
+
+### Is it better than Qwen3.8-27B?
+
+In the benchmarks Qwen published it wins ten of twelve tests, ties one and loses one. Check it on your own tasks.
+
+### How big is the download?
+
+From about 21 GB for Unsloth's smallest quantizations to 36 GB for the larger 4-bit ones. In 16-bit it exceeds 110 GB.
+
+### Do I need an Internet connection to use it?
+
+To download it, yes. After that, Ollama, llama.cpp or Unsloth can generate answers on your machine without sending the text anywhere.
+
+---
+
+## Want to know if it fits your company?
+
+At IA4PYMES we start from your tasks and your hardware, measure whether a local model covers what you need and integrate it with your software when it pays off.
+
+**[Book a diagnostic consultation](/en#consultoria)** and we will review with you what is worth testing first.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: Qwen4-35B-A3B filtrado (3 DICIEMBRE 2026)
     {
         slug: "qwen4-35b-a3b-filtracion-codigo-especificaciones-pymes",
         title: "Qwen4-35B-A3B: qué revela el código filtrado",
         description: "Qwen4-35B-A3B aparece en código público: especificaciones, memoria que podría pedir, qué ha confirmado Alibaba y qué puede hacer hoy una pyme.",
         date: "2026-12-03",
+        updatedAt: "2026-12-04",
         author: "IA4PYMES",
         readingTime: "9 min",
         category: "Modelos IA",
@@ -31,6 +534,8 @@ export const blogPosts: BlogPost[] = [
         lang: "es",
         translationSlug: "qwen4-35b-a3b-leak-code-specs-what-smes-can-expect",
         content: `
+**Actualización del 4 de diciembre de 2026:** Qwen ya ha publicado Qwen4-35B-A3B con licencia Apache 2.0. Los pesos confirman la tabla de n-gramas, de 20.000 millones de parámetros. Tienes los datos oficiales y la guía de instalación en [Qwen4-35B-A3B: benchmarks y cómo instalarlo en local](/blog/qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes). Lo que sigue refleja lo que se sabía el 3 de diciembre.
+
 El 30 de noviembre apareció en un repositorio público de GitHub el soporte para un modelo que Alibaba no ha anunciado con ese nombre: **Qwen4-35B-A3B**. El código incluye su configuración, el tamaño de los pesos y la ruta de un fichero llamado \`Qwen4-35B-A3B-1118\`.
 
 La respuesta corta, a 3 de diciembre de 2026: **el código es real, el modelo no se puede descargar**. Alibaba ha prometido versiones pequeñas de Qwen4 con pesos abiertos, sin confirmar tamaños, fecha ni licencia. Hemos revisado el commit, la nota oficial de Alibaba y las fichas de los modelos en Hugging Face para separar lo comprobado de lo que todavía es rumor.
@@ -179,6 +684,7 @@ En IA4PYMES partimos de tus tareas y de tu equipo, probamos modelos que se puede
         title: "Qwen4-35B-A3B Leak: What the Code Reveals",
         description: "Qwen4-35B-A3B shows up in public code: specs, the memory it might need, what Alibaba has confirmed and what an SME can do today.",
         date: "2026-12-03",
+        updatedAt: "2026-12-04",
         author: "IA4PYMES",
         readingTime: "9 min",
         category: "AI Models",
@@ -186,6 +692,8 @@ En IA4PYMES partimos de tus tareas y de tu equipo, probamos modelos que se puede
         lang: "en",
         translationSlug: "qwen4-35b-a3b-filtracion-codigo-especificaciones-pymes",
         content: `
+**Update, December 4, 2026:** Qwen has released Qwen4-35B-A3B under Apache 2.0. The weights confirm the n-gram table, with 20 billion parameters. Official data and the installation guide are in [Qwen4-35B-A3B: Benchmarks and How to Run It Locally](/en/blog/qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes). What follows reflects what was known on December 3.
+
 On November 30, support for a model Alibaba has not announced under that name appeared in a public GitHub repository: **Qwen4-35B-A3B**. The code includes its configuration, the size of its weights and a file path called \`Qwen4-35B-A3B-1118\`.
 
 The short answer, as of December 3, 2026: **the code is real, the model cannot be downloaded**. Alibaba has promised smaller open-weight versions of Qwen4 without confirming sizes, date or license. We reviewed the commit, Alibaba's official announcement and the model cards on Hugging Face to separate what we could check from what is still rumor.
