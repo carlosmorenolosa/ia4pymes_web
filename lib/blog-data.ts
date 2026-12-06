@@ -18,6 +18,364 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: Inkling 2 Mini vs Qwen4-35B-A3B (6 DICIEMBRE 2026)
+    {
+        slug: "inkling-2-mini-vs-qwen4-35b-a3b-comparativa-modelo-abierto-pymes",
+        title: "Inkling 2 Mini vs Qwen4-35B-A3B: cuál elegir",
+        description: "Comparativa de Inkling 2 Mini y Qwen4-35B-A3B con pruebas independientes de Artificial Analysis, memoria, coste y cuál elegir según tu trabajo.",
+        date: "2026-12-06",
+        author: "IA4PYMES",
+        readingTime: "9 min",
+        category: "Modelos IA",
+        image: "/images/inkling_vs_qwen4_comparativa_2026_es.jpg",
+        lang: "es",
+        translationSlug: "inkling-2-mini-vs-qwen4-35b-a3b-comparison-open-model-smes",
+        content: `
+Dos modelos abiertos con licencia Apache 2.0 y un millón de tokens de contexto compiten hoy por el mismo hueco: el que una pyme puede ejecutar en un equipo propio. [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini), de Thinking Machines, salió el 20 de noviembre. [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), de Alibaba, el 4 de diciembre.
+
+Según [Artificial Analysis](https://artificialanalysis.ai/models/qwen4-35b-a3b), un evaluador independiente, Qwen4-35B-A3B puntúa 25 en su índice de inteligencia y Inkling 2 Mini, 20. Pero esa diferencia no es pareja: Qwen4 gana en tareas de agente y automatización, e Inkling gana en tres pruebas de conocimiento y razonamiento científico. Aquí repasamos las dos fichas, las pruebas independientes, lo que cuesta ejecutar cada modelo y cuál encaja mejor según el trabajo.
+
+No hemos ejecutado ninguno de los dos en equipos propios. Todas las cifras son publicadas por los fabricantes o por Artificial Analysis, y están indicadas como tales. Las consultamos el 6 de diciembre de 2026.
+
+---
+
+## 1. Las dos fichas, lado a lado
+
+| | Inkling 2 Mini | Qwen4-35B-A3B |
+| :--- | :--- | :--- |
+| Publicación | 20 de noviembre de 2026 | 4 de diciembre de 2026 |
+| Licencia | Apache 2.0, con una [política de uso aceptable](https://thinkingmachines.ai/model-acceptable-use-policy/) enlazada | Apache 2.0 |
+| Parámetros | 26,4 mil millones, 3,4 activos (5,4 efectivos por las pasadas en bucle) | 35 mil millones, unos 3 activos, más 20 mil millones en una tabla de n-gramas |
+| Arquitectura | 24 capas con mezcla de expertos, las 12 centrales se ejecutan tres veces | 40 capas híbridas con atención lineal y dispersa, 256 expertos |
+| Contexto | Hasta 1 millón de tokens | 1.048.576 tokens |
+| Entrada | Texto e imagen | Texto, imagen y vídeo |
+| Pesos | Unos 20 GB en NVFP4 y MXFP8 | 113,6 GB en BF16 y una versión FP8 |
+| Control del razonamiento | La ficha no detalla niveles | Cuatro niveles: \`off\`, \`low\`, \`high\` y \`xhigh\` |
+
+Cada uno está descrito en nuestros artículos anteriores: la [guía de Inkling 2 Mini](/blog/inkling-2-mini-thinking-machines-modelo-abierto-local-guia-instalar-pymes) y la [guía de Qwen4-35B-A3B](/blog/qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes).
+
+## 2. Qué dicen las pruebas independientes
+
+Artificial Analysis publica un índice que promedia nueve evaluaciones y ejecuta él mismo en hardware dedicado. En la versión 5.0.2, su página sitúa a Qwen4-35B-A3B primero entre los 17 modelos abiertos de entre 4.000 y 40.000 millones de parámetros que compara, e Inkling 2 Mini tercero.
+
+| Resultado en el índice | Inkling 2 Mini | Qwen4-35B-A3B |
+| :--- | :--- | :--- |
+| Índice de inteligencia | 20 | **25** |
+| Coste por tarea del índice | 0,59 $ | **0,55 $** |
+| Tokens de salida generados | **161 millones** | 175 millones |
+| Velocidad de salida | 172 tokens/s | **230 tokens/s** |
+| Tiempo por tarea | 14,8 min | 14,9 min |
+
+Dos advertencias de la propia página de Artificial Analysis. Qwen4 aparece evaluado en esfuerzo \`xhigh\`, no en el \`high\` que usa por defecto. Además, califica a Qwen4 de más lento que la media por tarea y a los dos de muy prolijos: generan 175 y 161 millones de tokens en el índice, frente a una mediana de 95,9 millones entre los modelos comparables.
+
+### Prueba a prueba
+
+Estas son las nueve evaluaciones del índice, con las cifras que figuran en las páginas de cada modelo:
+
+| Evaluación | Qué mide | Inkling 2 Mini | Qwen4-35B-A3B |
+| :--- | :--- | :--- | :--- |
+| AA-Briefcase v1.1 | Trabajo profesional (Elo) | 1263 | **1485** |
+| AutomationBench-AA | Automatización de tareas | 41,8% | **57,9%** |
+| Terminal-Bench 4.1 | Agente en terminal | 5,6% | **21,2%** |
+| FrontierCode-AA 2.0 | Programación | 15,1% | **16,1%** |
+| Terminal-Bench-Science 0.1 | Agente científico | 1,4% | **5,2%** |
+| AA-Omniscience, no inventar | Respuestas sin alucinar | 63,4% | **79,6%** |
+| AA-Omniscience, aciertos | Respuestas correctas | **20,5%** | 18,9% |
+| GDP.pdf | Tareas con documentos | **16,8%** | 15,6% |
+| HLE-Diamond | Preguntas de nivel experto | **15,2%** | 11,1% |
+| CritPt v2 (Hard) | Física de investigación | **17,0%** | 13,5% |
+
+El patrón es claro. Qwen4 gana en cinco pruebas de agente, automatización, programación y trabajo profesional, y en la tasa de respuestas sin inventar. Inkling gana en conocimiento experto, física y documentos, y acierta ligeramente más en AA-Omniscience, aunque inventa más cuando no sabe.
+
+Los dos puntúan bajo en Terminal-Bench 4.1 y FrontierCode, y la ventaja de Qwen4 en programación es de un punto. Conviene no esperar de ninguno que resuelva solo tareas difíciles de terminal.
+
+## 3. Las pruebas que cada fabricante elige
+
+Cada empresa publica pruebas donde su modelo luce más. En la ficha de Inkling aparecen resultados que Qwen no publica para su modelo:
+
+| Prueba (ficha de Inkling) | Resultado de Inkling 2 Mini |
+| :--- | :--- |
+| SWE-bench Verified | 79,2% |
+| BrowseComp | 79,0% |
+| MCP Atlas | 82,7% |
+| DeepSearchQA | 85,3% |
+| GDPVal-AA v2.1 | 1319 |
+
+Qwen4 no tiene cifras publicadas en esas pruebas, así que no se pueden comparar. Del otro lado, la ficha de Qwen añade pruebas donde incluye a Inkling: DeepSWE (61,8 frente a 48,2, cifra que coincide con la de la ficha de Inkling), NL2Repo (51,7 frente a 41,8), APEX Agents (59,0 frente a 50,9), HealthBench Professional (47,4 frente a 45,7), Chartography (27,8 frente a 22,1) y VideoIndex (52,9 frente a 44,0), mientras que en GPQA empatan en 86,9. Esas cifras son de Qwen, y no sabemos si Inkling las ha verificado.
+
+Conclusión prudente: Qwen4 lidera en lo que miden los evaluadores independientes y en las pruebas que elige Qwen; no hay datos para saber qué ocurre en las que elige Inkling.
+
+## 4. Qué cuesta ejecutarlos
+
+### En tu equipo
+
+| | Inkling 2 Mini | Qwen4-35B-A3B |
+| :--- | :--- | :--- |
+| Versión recomendada por Unsloth | \`UD-Q4_K_XL\`, 17,6 GB | \`UD-IQ4_XS\`, 32,0 GB de descarga |
+| Memoria necesaria a 4 bits (RAM + VRAM o unificada) | 17 a 18 GB | 21 a 25 GB |
+| Memoria necesaria a 3 bits | 13 a 15 GB | 17 a 19 GB |
+| Versión de máxima calidad | \`UD-Q8_K_XL\`, 24 GB | \`UD-Q8_K_XL\`, 41 GB |
+| Tabla de n-gramas en disco | No tiene | Sí, de 11,5 a 21,8 GB según la versión |
+| Aceleración | Borrador DSpark | MTP integrado |
+
+Inkling ocupa menos y no necesita gestionar la tabla de n-gramas. Qwen4 pide entre 4 y 7 GB más a 4 bits, y usa el SSD para esa tabla.
+
+Para el mismo equipo, el [fabricante de Inkling](https://huggingface.co/thinkingmachines/Inkling-2-Mini) indica un Mac con 32 GB o más, una DGX Spark u otras GPU con 32 GB de VRAM o más. Unsloth, que cuantiza los dos, publica configuraciones más ajustadas, desde unos 17 GB para Inkling y 21 GB para Qwen4.
+
+### Por API
+
+Según Artificial Analysis, estos son los precios por millón de tokens de las APIs de cada fabricante:
+
+| | Inkling 2 Mini | Qwen4-35B-A3B |
+| :--- | :--- | :--- |
+| Entrada | 0,15 $ | **0,06 $** |
+| Salida | 0,50 $ | **0,36 $** |
+| Descuento por caché | 90% | 95% |
+| Precio mezclado (caché, entrada y salida en proporción 7:2:1) | 0,0905 $ | **0,0501 $** |
+
+Qwen4 es más barato por token, pero genera más tokens: por eso el coste por tarea de índice es casi igual (0,55 $ frente a 0,59 $). Antes de elegir por precio, mide cuántos tokens consume cada uno en tus propias tareas. En proveedores de terceros como OpenRouter, los precios varían por proveedor.
+
+## 5. Cuál elegir según el trabajo
+
+| Si tu caso es... | Empieza por | Por qué |
+| :--- | :--- | :--- |
+| Automatizar tareas con herramientas y pasos encadenados | Qwen4 | Gana en AutomationBench, Terminal-Bench y AA-Briefcase |
+| Respuestas donde inventar un dato sea caro | Qwen4 | 79,6% de respuestas sin inventar frente a 63,4% |
+| Vídeo o imágenes | Qwen4 para vídeo, cualquiera para imágenes | Inkling solo acepta texto e imagen |
+| Un equipo de 16 GB | Inkling | Cabe con holgura a 3 y 4 bits |
+| Preguntas de conocimiento técnico o científico | Inkling | Gana HLE-Diamond, CritPt y AA-Omniscience en aciertos |
+| Equipo de 24 GB o más y tareas de agente | Qwen4 | Más calidad en agente por un modelo algo mayor |
+| Servir a varias personas con API propia | Prueba los dos | Velocidad y coste dependen de tu hardware |
+
+Es una guía de partida, no un veredicto: los índices miden tareas genéricas y las tuyas pueden ser distintas.
+
+## 6. Cómo decidir con tus datos
+
+1. Reúne entre 20 y 50 tareas reales con la respuesta correcta anotada.
+2. Instala los dos con la cuantización que quepa en tu equipo. Los pasos están en las guías enlazadas arriba.
+3. Pasa las mismas tareas a cada uno, con el razonamiento por defecto.
+4. Anota aciertos, respuestas inventadas, tiempo y memoria usada.
+5. Repite la prueba de Qwen4 con el razonamiento reducido (\`low\`) para ver si el ahorro de tiempo compensa la calidad.
+6. Elige con tus números, y vuelve a medir cuando salga una versión nueva de cualquiera de los dos.
+
+---
+
+## Preguntas frecuentes
+
+### ¿Qué modelo es mejor, Inkling 2 Mini o Qwen4-35B-A3B?
+
+Según Artificial Analysis, Qwen4-35B-A3B puntúa 25 y Inkling 2 Mini 20. Qwen4 gana en agente y automatización, e Inkling en conocimiento experto y física. Para tu trabajo, depende de qué tareas hagas.
+
+### ¿Cuál necesita menos memoria?
+
+Inkling 2 Mini: unos 17 a 18 GB a 4 bits frente a 21 a 25 GB de Qwen4, según Unsloth.
+
+### ¿Los dos son gratis para uso comercial?
+
+Los dos usan licencia Apache 2.0. Thinking Machines enlaza además una política de uso aceptable que conviene leer.
+
+### ¿Cuál inventa menos?
+
+En AA-Omniscience, Qwen4 evita inventar en el 79,6% de los casos y Inkling en el 63,4%.
+
+### ¿Cuál es más rápido?
+
+Artificial Analysis mide 230 tokens por segundo para Qwen4 frente a 172 para Inkling por API. En local depende de tu equipo y no lo hemos medido.
+
+### ¿Admiten imágenes y vídeo?
+
+Los dos aceptan imágenes. Qwen4 admite además vídeo.
+
+---
+
+## ¿Quieres saber cuál encaja en tu empresa?
+
+En IA4PYMES partimos de tus tareas y de tu equipo, medimos qué modelo local cubre lo que necesitas y lo integramos con tus programas cuando compensa.
+
+**[Reserva una consultoría de diagnóstico](/#consultoria)** y revisamos contigo qué merece la pena probar primero.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: Inkling 2 Mini vs Qwen4-35B-A3B (DECEMBER 6 2026)
+    {
+        slug: "inkling-2-mini-vs-qwen4-35b-a3b-comparison-open-model-smes",
+        title: "Inkling 2 Mini vs Qwen4-35B-A3B: Which to Pick",
+        description: "Inkling 2 Mini vs Qwen4-35B-A3B with independent Artificial Analysis tests, memory, cost and which to pick for your work.",
+        date: "2026-12-06",
+        author: "IA4PYMES",
+        readingTime: "9 min",
+        category: "AI Models",
+        image: "/images/inkling_vs_qwen4_comparativa_2026_en.jpg",
+        lang: "en",
+        translationSlug: "inkling-2-mini-vs-qwen4-35b-a3b-comparativa-modelo-abierto-pymes",
+        content: `
+Two open-weight models with an Apache 2.0 license and a million-token context are competing today for the same niche: the one an SME can run on its own hardware. [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini), from Thinking Machines, came out on November 20. [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), from Alibaba, on December 4.
+
+According to [Artificial Analysis](https://artificialanalysis.ai/models/qwen4-35b-a3b), an independent evaluator, Qwen4-35B-A3B scores 25 on its intelligence index and Inkling 2 Mini scores 20. But the gap is not even: Qwen4 wins on agent and automation tasks, and Inkling wins three tests of knowledge and scientific reasoning. Here we go through both model cards, the independent tests, what it costs to run each one and which fits better depending on the job.
+
+We have not run either model on our own machines. Every figure was published by the vendors or by Artificial Analysis and is labeled as such. We consulted them on December 6, 2026.
+
+---
+
+## 1. The two model cards, side by side
+
+| | Inkling 2 Mini | Qwen4-35B-A3B |
+| :--- | :--- | :--- |
+| Release | November 20, 2026 | December 4, 2026 |
+| License | Apache 2.0, with a linked [acceptable use policy](https://thinkingmachines.ai/model-acceptable-use-policy/) | Apache 2.0 |
+| Parameters | 26.4 billion, 3.4 active (5.4 effective because of the looped passes) | 35 billion, about 3 active, plus 20 billion in an n-gram table |
+| Architecture | 24 mixture-of-experts layers, the 12 central ones run three times | 40 hybrid layers with linear and sparse attention, 256 experts |
+| Context | Up to 1 million tokens | 1,048,576 tokens |
+| Input | Text and image | Text, image and video |
+| Weights | About 20 GB in NVFP4 and MXFP8 | 113.6 GB in BF16 and an FP8 version |
+| Thinking control | The card does not detail levels | Four levels: \`off\`, \`low\`, \`high\` and \`xhigh\` |
+
+Each one is covered in our earlier articles: the [Inkling 2 Mini guide](/en/blog/inkling-2-mini-thinking-machines-open-model-run-locally-install-guide-smes) and the [Qwen4-35B-A3B guide](/en/blog/qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes).
+
+## 2. What the independent tests say
+
+Artificial Analysis publishes an index that averages nine evaluations and runs them itself on dedicated hardware. In version 5.0.2, its page ranks Qwen4-35B-A3B first among the 17 open-weight models of 4 to 40 billion parameters that it compares, and Inkling 2 Mini third.
+
+| Index results | Inkling 2 Mini | Qwen4-35B-A3B |
+| :--- | :--- | :--- |
+| Intelligence index | 20 | **25** |
+| Cost per index task | $0.59 | **$0.55** |
+| Output tokens generated | **161 million** | 175 million |
+| Output speed | 172 tokens/s | **230 tokens/s** |
+| Time per task | 14.8 min | 14.9 min |
+
+Two caveats from Artificial Analysis's own page. Qwen4 appears evaluated at \`xhigh\` effort, not the \`high\` it uses by default. And it calls Qwen4 slower than average per task and both models very verbose: they generate 175 and 161 million tokens on the index, against a median of 95.9 million among comparable models.
+
+### Test by test
+
+These are the nine evaluations in the index, with the figures on each model's page:
+
+| Evaluation | What it measures | Inkling 2 Mini | Qwen4-35B-A3B |
+| :--- | :--- | :--- | :--- |
+| AA-Briefcase v1.1 | Professional work (Elo) | 1263 | **1485** |
+| AutomationBench-AA | Task automation | 41.8% | **57.9%** |
+| Terminal-Bench 4.1 | Terminal agent | 5.6% | **21.2%** |
+| FrontierCode-AA 2.0 | Programming | 15.1% | **16.1%** |
+| Terminal-Bench-Science 0.1 | Scientific agent | 1.4% | **5.2%** |
+| AA-Omniscience, not hallucinating | Answers without making things up | 63.4% | **79.6%** |
+| AA-Omniscience, accuracy | Correct answers | **20.5%** | 18.9% |
+| GDP.pdf | Document tasks | **16.8%** | 15.6% |
+| HLE-Diamond | Expert-level questions | **15.2%** | 11.1% |
+| CritPt v2 (Hard) | Research-level physics | **17.0%** | 13.5% |
+
+The pattern is clear. Qwen4 wins five tests of agent work, automation, programming and professional work, and the rate of answers without invention. Inkling wins on expert knowledge, physics and documents, and is slightly more accurate on AA-Omniscience, although it makes more things up when it does not know.
+
+Both score low on Terminal-Bench 4.1 and FrontierCode, and Qwen4's edge in programming is one point. Do not expect either to solve hard terminal tasks on its own.
+
+## 3. The tests each vendor chooses
+
+Each company publishes tests where its model looks best. Inkling's card includes results that Qwen does not publish for its model:
+
+| Test (Inkling card) | Inkling 2 Mini result |
+| :--- | :--- |
+| SWE-bench Verified | 79.2% |
+| BrowseComp | 79.0% |
+| MCP Atlas | 82.7% |
+| DeepSearchQA | 85.3% |
+| GDPVal-AA v2.1 | 1319 |
+
+Qwen4 has no published figures on those tests, so they cannot be compared. On the other side, Qwen's card adds tests where it includes Inkling: DeepSWE (61.8 vs 48.2, a figure that matches Inkling's own card), NL2Repo (51.7 vs 41.8), APEX Agents (59.0 vs 50.9), HealthBench Professional (47.4 vs 45.7), Chartography (27.8 vs 22.1) and VideoIndex (52.9 vs 44.0), while on GPQA they tie at 86.9. Those figures are Qwen's, and we do not know whether Inkling's team has verified them.
+
+A prudent conclusion: Qwen4 leads on what independent evaluators measure and on the tests Qwen chooses; there is no data to know what happens on the ones Inkling chooses.
+
+## 4. What it costs to run them
+
+### On your machine
+
+| | Inkling 2 Mini | Qwen4-35B-A3B |
+| :--- | :--- | :--- |
+| Version recommended by Unsloth | \`UD-Q4_K_XL\`, 17.6 GB | \`UD-IQ4_XS\`, 32.0 GB download |
+| Memory needed at 4-bit (RAM + VRAM or unified) | 17 to 18 GB | 21 to 25 GB |
+| Memory needed at 3-bit | 13 to 15 GB | 17 to 19 GB |
+| Highest-quality version | \`UD-Q8_K_XL\`, 24 GB | \`UD-Q8_K_XL\`, 41 GB |
+| N-gram table on disk | None | Yes, 11.5 to 21.8 GB depending on the version |
+| Speed-up | DSpark drafter | Built-in MTP |
+
+Inkling takes less space and does not need the n-gram table handled. Qwen4 asks for 4 to 7 GB more at 4-bit, and uses the SSD for that table.
+
+For the same machine, the [Inkling maker](https://huggingface.co/thinkingmachines/Inkling-2-Mini) lists a Mac with 32 GB or more, a DGX Spark or other GPUs with 32 GB of VRAM or more. Unsloth, which quantizes both, publishes tighter configurations, from about 17 GB for Inkling and 21 GB for Qwen4.
+
+### Through an API
+
+According to Artificial Analysis, these are the prices per million tokens on each vendor's API:
+
+| | Inkling 2 Mini | Qwen4-35B-A3B |
+| :--- | :--- | :--- |
+| Input | $0.15 | **$0.06** |
+| Output | $0.50 | **$0.36** |
+| Cache discount | 90% | 95% |
+| Blended price (cache, input and output at a 7:2:1 ratio) | $0.0905 | **$0.0501** |
+
+Qwen4 is cheaper per token, but it generates more tokens, which is why the cost per index task is almost the same ($0.55 vs $0.59). Before choosing on price, measure how many tokens each one uses on your own tasks. On third-party providers such as OpenRouter, prices vary by provider.
+
+## 5. Which one to pick for which job
+
+| If your case is... | Start with | Why |
+| :--- | :--- | :--- |
+| Automating tasks with tools and chained steps | Qwen4 | Wins AutomationBench, Terminal-Bench and AA-Briefcase |
+| Answers where making up a fact is costly | Qwen4 | 79.6% of answers without invention vs 63.4% |
+| Video or images | Qwen4 for video, either for images | Inkling only accepts text and image |
+| A 16 GB machine | Inkling | Fits comfortably at 3 and 4-bit |
+| Technical or scientific knowledge questions | Inkling | Wins HLE-Diamond, CritPt and AA-Omniscience accuracy |
+| A 24 GB or larger machine and agent tasks | Qwen4 | More agent quality for a somewhat larger model |
+| Serving several people with your own API | Test both | Speed and cost depend on your hardware |
+
+It is a starting guide, not a verdict: indexes measure generic tasks and yours may differ.
+
+## 6. How to decide with your own data
+
+1. Collect 20 to 50 real tasks with the correct answer written down.
+2. Install both with the quantization that fits your machine. The steps are in the guides linked above.
+3. Run the same tasks through each one, with the default thinking.
+4. Note correct answers, made-up answers, time and memory used.
+5. Repeat the Qwen4 test with reduced thinking (\`low\`) to see whether the time saved is worth the quality.
+6. Choose with your numbers, and measure again when a new version of either comes out.
+
+---
+
+## Frequently asked questions
+
+### Which model is better, Inkling 2 Mini or Qwen4-35B-A3B?
+
+According to Artificial Analysis, Qwen4-35B-A3B scores 25 and Inkling 2 Mini 20. Qwen4 wins on agent work and automation, and Inkling on expert knowledge and physics. For your work, it depends on which tasks you do.
+
+### Which one needs less memory?
+
+Inkling 2 Mini: about 17 to 18 GB at 4-bit against 21 to 25 GB for Qwen4, according to Unsloth.
+
+### Are both free for commercial use?
+
+Both use the Apache 2.0 license. Thinking Machines also links an acceptable use policy worth reading.
+
+### Which one makes up fewer answers?
+
+On AA-Omniscience, Qwen4 avoids making things up in 79.6% of cases and Inkling in 63.4%.
+
+### Which one is faster?
+
+Artificial Analysis measures 230 tokens per second for Qwen4 against 172 for Inkling through their APIs. Locally it depends on your machine and we have not measured it.
+
+### Do they accept images and video?
+
+Both accept images. Qwen4 also accepts video.
+
+---
+
+## Want to know which one fits your company?
+
+At IA4PYMES we start from your tasks and your hardware, measure which local model covers what you need and integrate it with your software when it pays off.
+
+**[Book a diagnostic consultation](/en#consultoria)** and we will review with you what is worth testing first.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: Qwen4-35B-A3B publicado (4 DICIEMBRE 2026)
     {
         slug: "qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes",
