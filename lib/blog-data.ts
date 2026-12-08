@@ -18,6 +18,314 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: NaN Builders y Qwen4-35B-A3B sin límite (8 DICIEMBRE 2026)
+    {
+        slug: "nan-builders-qwen4-35b-a3b-tokens-ilimitados-inferencia-privada-pymes",
+        title: "Qwen4-35B-A3B sin límite de tokens con NaN Builders",
+        description: "Qwen4-35B-A3B sin contador de tokens por 70 € al mes en NaN Builders: qué incluye el plan, límites reales, privacidad en la UE, cuándo compensa y cómo conectarlo.",
+        date: "2026-12-08",
+        author: "IA4PYMES",
+        readingTime: "8 min",
+        category: "Infraestructura IA",
+        image: "/images/nan_builders_qwen4_ilimitado_2026_es.jpg",
+        lang: "es",
+        translationSlug: "nan-builders-qwen4-35b-a3b-unlimited-tokens-private-inference-smes",
+        content: `
+Desde diciembre, [NaN Builders](https://cloud.nan.builders/r/KFR0JS04) sirve [Qwen4-35B-A3B](/blog/qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes) sin contador de tokens a quien paga su plan de 70 € al mes. Es el modelo abierto que [comparamos hace dos días con Inkling 2 Mini](/blog/inkling-2-mini-vs-qwen4-35b-a3b-comparativa-modelo-abierto-pymes): puntúa 25 en el índice de Artificial Analysis, frente a 20 de Inkling, y es el que mejor rinde de los dos en tareas de agente.
+
+En IA4PYMES usamos NaN a diario y nos gusta mucho. [Escribimos sobre él en agosto](/blog/nan-builders-tarifa-plana-inferencia-open-source-zero-logs-rgpd-2026), pero desde entonces han cambiado los modelos, la forma de cobrar y los límites. Este artículo recoge cómo funciona hoy, con los datos de su web y su documentación a 8 de diciembre de 2026.
+
+> **Transparencia:** los enlaces a NaN de este artículo son nuestro enlace de invitación. Si te suscribes con él, NaN te descuenta 5 € de la primera mensualidad, y a nosotros 5 € de la siguiente factura.
+
+## Qué es NaN Builders
+
+NaN es una comunidad de inferencia de modelos abiertos que opera Helmcode S.L., una empresa de Santiago del Teide, en Tenerife. Ejecutan los modelos en un clúster compartido y dan a cada miembro una clave de API compatible con OpenAI: cambias la URL base en tu programa y funciona con el mismo código. La comunidad vive en Discord y vota cada trimestre qué modelos entran en el clúster.
+
+Su catálogo tiene hoy 20 modelos: modelos de chat, embeddings, un reranker, voz a texto, texto a voz y generación de imagen.
+
+## Qué incluye el plan de 70 € al mes
+
+El plan se llama nan_member y cuesta 70 € al mes con IVA incluido, mes a mes y sin permanencia. Incluye:
+
+- **Modelos sin contador:** Qwen4-35B-A3B, Gemma 4 y Qwen 3.6 para chat, Qwen3-Embedding para embeddings, Qwen3-Reranker, Whisper large-v3 para transcribir y Kokoro para generar voz. Con suscripción no gastan créditos; solo se aplican los límites por minuto.
+- **14.000 créditos por periodo de facturación** para el resto de modelos de chat, incluidos los grandes: DeepSeek V4-Pro, Qwen4 Max, Kimi K3.1 Pro, GLM 5.3, Hy4 y sus versiones Flash. Todos gastan de la misma bolsa, cada uno a su precio por token.
+- Una clave de API personal, los canales privados de Discord y voto en la elección trimestral de modelos.
+
+Los 14.000 créditos tienen precio propio. NaN vende packs de 1.000 créditos por 26 € y de 25.000 por 579 €, así que comprar esos 14.000 créditos sueltos costaría entre 324 y 364 €. Si ya gastas más de 70 € al mes en modelos grandes, la suscripción sale más barata aunque no uses nunca Qwen4.
+
+## Qué cambia respecto a agosto
+
+En agosto el plan daba una cantidad de tokens distinta para cada modelo. El 10 de noviembre NaN pasó a una sola bolsa de créditos para todos los modelos de pago, y mantuvo sin contador los que ejecuta en su propio clúster.
+
+En noviembre añadieron seis modelos grandes: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max y Hy4 Flash. En diciembre llegó Qwen4-35B-A3B. El catálogo incluye además dos modelos de imagen, FLUX.2 Klein y Qwen-Image 2.1, con 100 peticiones al mes.
+
+## Qué significa "sin contador" en la práctica
+
+Sin contador quiere decir que Qwen4-35B-A3B no descuenta nada de tus 14.000 créditos ni tiene un tope mensual de tokens. Sí tiene límites por minuto, que son los que marcan cuánto trabajo puedes hacer:
+
+| Límite | Valor |
+| :--- | :--- |
+| Peticiones por minuto, por clave | 60 |
+| Peticiones simultáneas en Qwen4-35B-A3B | 5 |
+| Contexto | 262.144 tokens |
+| Respuesta máxima, razonamiento incluido | 65.536 tokens |
+| Tiempo máximo de una petición sin streaming | 120 segundos |
+
+Con 60 peticiones por minuto, una clave puede hacer hasta 86.400 peticiones al día. Para una pyme que clasifica correos, resume documentos o tiene un agente revisando pedidos, el límite que más se nota es el de 5 peticiones simultáneas: si lanzas 20 tareas en paralelo, irán de cinco en cinco.
+
+El contexto también tiene una diferencia con el modelo original. Qwen publicó Qwen4-35B-A3B con 1.048.576 tokens de contexto, y NaN lo sirve con 262.144. Para documentos más largos, NaN ofrece modelos de 1 millón de tokens que sí gastan créditos, como DeepSeek V4.1 Flash o Hy4.
+
+## Cuándo compensa frente a pagar por token
+
+Una cuenta de NaN sin suscripción también puede usar Qwen4-35B-A3B comprando packs de créditos. En ese caso cuesta 3,45 créditos por millón de tokens de entrada, 0,17 por millón de entrada en caché y 20,7 por millón de salida. Con el pack de 1.000 créditos a 26 €, son unos 0,09 € por millón de entrada y 0,54 € por millón de salida.
+
+Para comparar, usamos la mezcla que la guía de modelos de NaN toma como típica en programación con agentes: 40% de entrada nueva, 20% de entrada en caché y 40% de salida. Con esa mezcla, un millón de tokens de Qwen4 cuesta unos 9,7 créditos, es decir, 0,25 €. Los 70 € de la suscripción equivalen a unos 280 millones de tokens al mes con esa mezcla.
+
+Por debajo de esa cifra, y si solo vas a usar Qwen4, pagar por uso sale más barato. Por encima, o si además vas a usar los modelos grandes, el plan de 70 € compensa.
+
+La alternativa es ejecutarlo en tu propio equipo. Unsloth indica que su versión de 4 bits arranca en una GPU de 24 GB, y [en esta guía explicamos cómo instalarlo](/blog/qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes). Tiene sentido cuando los datos no pueden salir de la oficina, pero hay que comprar el equipo y mantenerlo.
+
+## Privacidad y datos
+
+La política de privacidad de NaN, actualizada el 2 de diciembre de 2026, dice que el clúster no guarda registros: no almacenan los prompts ni las respuestas de los modelos, el procesamiento se hace en la Unión Europea y tu código no se usa para entrenar modelos. Solo guardan métricas del servidor, como tokens por segundo y peticiones por minuto, para mantener el clúster.
+
+Esa descripción se refiere al clúster. En su guía de modelos, NaN marca siete modelos de pago como "EXT", de proveedor externo: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max, Hy4 Flash y MiMo V2.6 Flash. Los siete llevan también la etiqueta de retención cero, pero NaN no dice qué proveedor los sirve ni en qué país.
+
+Para datos personales de clientes, trabajadores o pacientes, usa los modelos que NaN ejecuta en su clúster, como Qwen4-35B-A3B. Y si vas a tratar ese tipo de datos, pide a NaN el contrato de encargado del tratamiento que exige el artículo 28 del RGPD: no lo hemos encontrado publicado en su web. Para entender qué más hace falta, tenemos una [guía sobre RGPD y datos de clientes en herramientas de IA](/blog/es-legal-subir-datos-clientes-chatgpt-guia-rgpd-pymes).
+
+## Cómo conectarlo en cinco minutos
+
+1. Suscríbete al plan de 70 € desde [nuestro enlace](https://cloud.nan.builders/r/KFR0JS04). Según NaN, el acceso se activa unos minutos después del pago.
+2. Copia tu clave de API desde el portal y guárdala como variable de entorno \`NAN_API_KEY\`.
+3. Apunta tu programa a la URL base \`https://api.nan.builders/v1\`.
+
+Con el SDK de OpenAI para Python:
+
+\`\`\`python
+# pip install openai
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["NAN_API_KEY"],
+    base_url="https://api.nan.builders/v1",
+)
+
+respuesta = client.chat.completions.create(
+    model="qwen4-35b-a3b",
+    reasoning_effort="none",
+    messages=[{"role": "user", "content": "Resume este correo en dos frases: ..."}],
+)
+print(respuesta.choices[0].message.content)
+\`\`\`
+
+Tres detalles de la documentación de NaN que ahorran pruebas:
+
+- Qwen4-35B-A3B razona por defecto. Para respuestas rápidas, como clasificar o resumir, envía \`reasoning_effort="none"\`. Si lo dejas razonando, el razonamiento llega aparte, en \`reasoning_content\`.
+- Si pides JSON con \`response_format\` de tipo \`json_object\`, incluye la palabra JSON en el prompt. Sin ella, según NaN, la petición no la atiende este modelo sino otro.
+- Para respuestas largas, usa streaming. Sin streaming, una generación de más de unos 35.000 tokens supera el límite de 120 segundos.
+
+Si programas con agentes, NaN publica guías para conectar Claude Code, Codex, Cursor, VS Code, Cline, OpenCode, Zed, Pi y Hermes.
+
+## Por qué lo recomendamos
+
+Lo usamos a diario en IA4PYMES y lo recomendamos. Por 70 € al mes tienes un modelo abierto actual sin contador, servido en Europa y sin registros de lo que envías, y créditos para los modelos grandes cuando una tarea los necesita. Hay un precio fijo y nada que mantener.
+
+Si quieres probarlo, **[suscríbete al plan de 70 € con nuestro enlace](https://cloud.nan.builders/r/KFR0JS04)** y tendrás 5 € de descuento en la primera mensualidad.
+
+---
+
+## Preguntas frecuentes
+
+### ¿Qwen4-35B-A3B es ilimitado de verdad en NaN Builders?
+
+Con el plan de 70 € no tiene contador de tokens ni gasta créditos. Tiene límites por minuto: 60 peticiones por clave y 5 peticiones simultáneas en ese modelo.
+
+### ¿Cuánto cuesta NaN Builders?
+
+El plan con inferencia cuesta 70 € al mes con IVA incluido, sin permanencia. Incluye 14.000 créditos por periodo para los modelos de pago.
+
+### ¿NaN Builders guarda mis datos?
+
+Según su política de privacidad, el clúster no guarda prompts ni respuestas y procesa en la Unión Europea. Siete modelos de pago pasan por un proveedor externo que NaN no identifica.
+
+### ¿Cumple con el RGPD?
+
+NaN declara procesamiento en la UE y cero registros en su clúster. Si vas a tratar datos personales, pide el contrato de encargado del tratamiento, que no está publicado en su web.
+
+### ¿Funciona con mis herramientas actuales?
+
+Sí, si admiten una API compatible con OpenAI. NaN tiene guías para Claude Code, Codex, Cursor, VS Code, Cline, OpenCode, Zed, Pi y Hermes.
+
+### ¿Cómo consigo el descuento de 5 €?
+
+Suscribiéndote desde [nuestro enlace de invitación](https://cloud.nan.builders/r/KFR0JS04). NaN aplica el descuento en la primera mensualidad.
+
+---
+
+## ¿Quieres usar IA con tus propios procesos?
+
+En IA4PYMES elegimos el modelo y el proveedor según tus datos y tus tareas, y lo conectamos con los programas que ya usas.
+
+**[Reserva una consultoría de diagnóstico](/#consultoria)** y vemos contigo por dónde empezar.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: NaN Builders and unmetered Qwen4-35B-A3B (DECEMBER 8 2026)
+    {
+        slug: "nan-builders-qwen4-35b-a3b-unlimited-tokens-private-inference-smes",
+        title: "Qwen4-35B-A3B With Unlimited Tokens on NaN Builders",
+        description: "Unmetered Qwen4-35B-A3B for €70 a month on NaN Builders: what the plan includes, real limits, EU privacy, when it pays off and how to connect it.",
+        date: "2026-12-08",
+        author: "IA4PYMES",
+        readingTime: "8 min",
+        category: "AI Infrastructure",
+        image: "/images/nan_builders_qwen4_ilimitado_2026_en.jpg",
+        lang: "en",
+        translationSlug: "nan-builders-qwen4-35b-a3b-tokens-ilimitados-inferencia-privada-pymes",
+        content: `
+Since December, [NaN Builders](https://cloud.nan.builders/r/KFR0JS04) serves [Qwen4-35B-A3B](/en/blog/qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes) with no token counter to anyone on its €70 a month plan. It is the open model we [compared with Inkling 2 Mini two days ago](/en/blog/inkling-2-mini-vs-qwen4-35b-a3b-comparison-open-model-smes): it scores 25 on the Artificial Analysis index, against Inkling's 20, and it is the stronger of the two on agent tasks.
+
+At IA4PYMES we use NaN every day and we like it a lot. [We wrote about it in August](/en/blog/nan-builders-review-flat-rate-open-source-ai-inference-zero-logs-gdpr-2026), but the models, the billing and the limits have changed since then. This article covers how it works today, using the data on its website and docs as of December 8, 2026.
+
+> **Disclosure:** the NaN links in this article are our referral link. If you subscribe through it, NaN takes €5 off your first month, and €5 off our next bill.
+
+## What NaN Builders is
+
+NaN is an open-model inference community run by Helmcode S.L., a company based in Santiago del Teide, Tenerife, Spain. It runs the models on a shared cluster and gives each member an OpenAI-compatible API key: you change the base URL in your program and the same code works. The community lives on Discord and votes every quarter on which models go into the cluster.
+
+Its catalog has 20 models today: chat models, embeddings, a reranker, speech to text, text to speech and image generation.
+
+## What the €70 a month plan includes
+
+The plan is called nan_member and costs €70 a month with VAT included, month to month with no commitment. It includes:
+
+- **Unmetered models:** Qwen4-35B-A3B, Gemma 4 and Qwen 3.6 for chat, Qwen3-Embedding for embeddings, Qwen3-Reranker, Whisper large-v3 for transcription and Kokoro for speech. With a subscription they draw no credits; only the per-minute limits apply.
+- **14,000 credits per billing period** for the other chat models, the large ones included: DeepSeek V4-Pro, Qwen4 Max, Kimi K3.1 Pro, GLM 5.3, Hy4 and their Flash versions. They all draw from the same pool, each at its own price per token.
+- A personal API key, the private Discord channels and a vote in the quarterly model selection.
+
+The 14,000 credits have a price of their own. NaN sells packs of 1,000 credits for €26 and of 25,000 for €579, so buying those 14,000 credits separately would cost between €324 and €364. If you already spend more than €70 a month on large models, the subscription is cheaper even if you never touch Qwen4.
+
+## What changed since August
+
+In August the plan gave a different token allowance for each model. On November 10, NaN moved to a single pool of credits for every paid model, and kept the models it runs on its own cluster unmetered.
+
+In November it added six large models: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max and Hy4 Flash. In December, Qwen4-35B-A3B arrived. The catalog also includes two image models, FLUX.2 Klein and Qwen-Image 2.1, with 100 requests a month.
+
+## What "unmetered" means in practice
+
+Unmetered means Qwen4-35B-A3B takes nothing from your 14,000 credits and has no monthly token cap. It does have per-minute limits, and those set how much work you can do:
+
+| Limit | Value |
+| :--- | :--- |
+| Requests per minute, per key | 60 |
+| Concurrent requests on Qwen4-35B-A3B | 5 |
+| Context | 262,144 tokens |
+| Maximum answer, reasoning included | 65,536 tokens |
+| Maximum time for a non-streamed request | 120 seconds |
+
+At 60 requests per minute, one key can make up to 86,400 requests a day. For a small business that sorts emails, summarizes documents or runs an agent that checks orders, the limit you will feel most is the 5 concurrent requests: if you launch 20 tasks in parallel, they run five at a time.
+
+The context also differs from the original model. Qwen released Qwen4-35B-A3B with a 1,048,576-token context, and NaN serves it with 262,144. For longer documents, NaN offers 1 million token models that do draw credits, such as DeepSeek V4.1 Flash or Hy4.
+
+## When it beats paying per token
+
+A NaN account without a subscription can also use Qwen4-35B-A3B by buying credit packs. In that case it costs 3.45 credits per million input tokens, 0.17 per million cached input tokens and 20.7 per million output tokens. With the 1,000-credit pack at €26, that is about €0.09 per million input tokens and €0.54 per million output tokens.
+
+To compare, we used the mix that NaN's model guide treats as typical for agentic coding: 40% new input, 20% cached input and 40% output. With that mix, a million Qwen4 tokens cost about 9.7 credits, or €0.25. The €70 subscription equals about 280 million tokens a month at that mix.
+
+Below that figure, and if you only plan to use Qwen4, paying per use is cheaper. Above it, or if you will also use the large models, the €70 plan pays off.
+
+The alternative is running it on your own machine. Unsloth says its 4-bit version starts on a 24 GB GPU, and [this guide explains how to install it](/en/blog/qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes). It makes sense when data cannot leave the office, but you have to buy and maintain the hardware.
+
+## Privacy and data
+
+NaN's privacy policy, updated on December 2, 2026, says the cluster keeps no logs: it does not store prompts or model responses, processing happens in the European Union and your code does not train any models. It only keeps server metrics, such as tokens per second and requests per minute, to maintain the cluster.
+
+That description applies to the cluster. In its model guide, NaN marks seven paid models as "EXT", from an external provider: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max, Hy4 Flash and MiMo V2.6 Flash. All seven also carry the zero data retention label, but NaN does not say which provider serves them or in which country.
+
+For personal data about customers, employees or patients, use the models NaN runs on its cluster, such as Qwen4-35B-A3B. And if you will process that kind of data, ask NaN for the data processing agreement required by Article 28 of the GDPR: we did not find one published on its website. For what else you need, see our [guide on GDPR and customer data in AI tools](/en/blog/is-it-legal-to-upload-client-data-to-chatgpt-gdpr-guide).
+
+## How to connect it in five minutes
+
+1. Subscribe to the €70 plan through [our link](https://cloud.nan.builders/r/KFR0JS04). According to NaN, access switches on a few minutes after payment.
+2. Copy your API key from the portal and store it as the \`NAN_API_KEY\` environment variable.
+3. Point your program at the base URL \`https://api.nan.builders/v1\`.
+
+With the OpenAI SDK for Python:
+
+\`\`\`python
+# pip install openai
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["NAN_API_KEY"],
+    base_url="https://api.nan.builders/v1",
+)
+
+response = client.chat.completions.create(
+    model="qwen4-35b-a3b",
+    reasoning_effort="none",
+    messages=[{"role": "user", "content": "Summarize this email in two sentences: ..."}],
+)
+print(response.choices[0].message.content)
+\`\`\`
+
+Three details from NaN's docs that save some trial and error:
+
+- Qwen4-35B-A3B reasons by default. For quick answers, such as sorting or summarizing, send \`reasoning_effort="none"\`. If you leave reasoning on, it arrives separately, in \`reasoning_content\`.
+- If you ask for JSON with a \`response_format\` of type \`json_object\`, include the word JSON in the prompt. Without it, according to NaN, a different model answers the request.
+- For long answers, use streaming. Without streaming, a generation over about 35,000 tokens runs past the 120-second limit.
+
+If you code with agents, NaN publishes guides for connecting Claude Code, Codex, Cursor, VS Code, Cline, OpenCode, Zed, Pi and Hermes.
+
+## Why we recommend it
+
+We use it every day at IA4PYMES and we recommend it. For €70 a month you get a current open model with no counter, served in Europe with no logs of what you send, plus credits for the large models when a task needs them. The price is fixed and there is nothing to maintain.
+
+If you want to try it, **[subscribe to the €70 plan through our link](https://cloud.nan.builders/r/KFR0JS04)** and get €5 off your first month.
+
+---
+
+## Frequently asked questions
+
+### Is Qwen4-35B-A3B really unlimited on NaN Builders?
+
+On the €70 plan it has no token counter and draws no credits. It has per-minute limits: 60 requests per key and 5 concurrent requests on that model.
+
+### How much does NaN Builders cost?
+
+The plan with inference costs €70 a month with VAT included, with no commitment. It includes 14,000 credits per period for the paid models.
+
+### Does NaN Builders store my data?
+
+According to its privacy policy, the cluster stores no prompts or responses and processes data in the European Union. Seven paid models go through an external provider that NaN does not name.
+
+### Is it GDPR compliant?
+
+NaN states EU processing and zero logs on its cluster. If you will process personal data, ask for the data processing agreement, which is not published on its website.
+
+### Does it work with my current tools?
+
+Yes, if they support an OpenAI-compatible API. NaN has guides for Claude Code, Codex, Cursor, VS Code, Cline, OpenCode, Zed, Pi and Hermes.
+
+### How do I get the €5 discount?
+
+Subscribe through [our referral link](https://cloud.nan.builders/r/KFR0JS04). NaN applies the discount to your first month.
+
+---
+
+## Want to use AI in your own processes?
+
+At IA4PYMES we pick the model and the provider based on your data and your tasks, and connect them to the software you already use.
+
+**[Book a diagnostic consultation](/en#consultoria)** and we will work out with you where to start.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: Inkling 2 Mini vs Qwen4-35B-A3B (6 DICIEMBRE 2026)
     {
         slug: "inkling-2-mini-vs-qwen4-35b-a3b-comparativa-modelo-abierto-pymes",
@@ -10118,6 +10426,7 @@ By deploying deterministic MCP gateways with strict parameter schemas, dropping 
         title: "NaN Builders: La Tarifa Plana de Inferencia Open Source con Zero Logs, RGPD y Modelos SOTA que Revoluciona el Desarrollo de IA (Análisis 2026)",
         description: "Análisis a fondo de NaN Builders: inferencia ilimitada de modelos abiertos (DeepSeek, Qwen, Whisper, Kokoro, Embeddings), cero logs con RGPD en la UE, comunidad privada de Discord y descuento exclusivo.",
         date: "2026-08-18",
+        updatedAt: "2026-12-08",
         author: "IA4PYMES",
         readingTime: "14 min",
         category: "Infraestructura IA",
@@ -10125,6 +10434,8 @@ By deploying deterministic MCP gateways with strict parameter schemas, dropping 
         lang: "es",
         translationSlug: "nan-builders-review-flat-rate-open-source-ai-inference-zero-logs-gdpr-2026",
         content: `
+**Actualización del 8 de diciembre de 2026:** NaN Builders ha cambiado sus planes, sus modelos y sus límites desde que publicamos este análisis. Los datos vigentes, con Qwen4-35B-A3B sin contador, están en [Qwen4-35B-A3B sin límite de tokens con NaN Builders](/blog/nan-builders-qwen4-35b-a3b-tokens-ilimitados-inferencia-privada-pymes). Lo que sigue refleja el servicio en agosto de 2026.
+
 Cualquiera que haya desarrollado agentes autónomos, pipelines RAG o aplicaciones de IA en producción conoce la misma frustración: **el contador de tokens**. Con las recientes [subidas de precios y tarifas dinámicas en horario laboral de proveedores cloud](/blog/deepseek-v4-pro-subida-precios-tarifas-dinamicas-pico-valle-pymes-2026), calcular el coste real de una arquitectura de software se ha vuelto una pesadilla para desarrolladores y PYMEs.
 
 Por otro lado, montar un cluster local propio con GPUs dedicadas de última generación exige una inversión de miles de euros en hardware y mantenimiento.
@@ -10277,6 +10588,7 @@ Porque el cluster garantiza velocidad y latencia real a sus miembros. Solo se ab
         title: "NaN Builders Review 2026: Flat-Rate AI Inference",
         description: "NaN Builders reviewed: unmetered DeepSeek, Qwen and Whisper inference at a flat rate, zero-log EU hosting, GDPR compliance and an exclusive discount.",
         date: "2026-08-18",
+        updatedAt: "2026-12-08",
         author: "IA4PYMES",
         readingTime: "14 min",
         category: "AI Infrastructure",
@@ -10284,6 +10596,8 @@ Porque el cluster garantiza velocidad y latencia real a sus miembros. Solo se ab
         lang: "en",
         translationSlug: "nan-builders-tarifa-plana-inferencia-open-source-zero-logs-rgpd-2026",
         content: `
+**Update, December 8, 2026:** NaN Builders has changed its plans, models and limits since we published this review. Current details, with unmetered Qwen4-35B-A3B, are in [Qwen4-35B-A3B With Unlimited Tokens on NaN Builders](/en/blog/nan-builders-qwen4-35b-a3b-unlimited-tokens-private-inference-smes). What follows reflects the service as of August 2026.
+
 Anyone who has deployed autonomous agents, RAG architectures, or production AI pipelines understands the primary friction point: **token meters**. Following recent [cloud API price hikes and business-hour dynamic surge pricing](/en/blog/deepseek-v4-pro-price-hike-dynamic-peak-pricing-smes-2026), predicting monthly infrastructure bills has become a serious hurdle for engineers and SMEs.
 
 On the other hand, maintaining a dedicated private on-premise GPU cluster demands thousands of dollars in initial hardware capital and DevOps overhead.
