@@ -55,7 +55,7 @@ Los 14.000 créditos tienen precio propio. NaN vende packs de 1.000 créditos po
 
 ## Qué cambia respecto a agosto
 
-En agosto el plan daba una cantidad de tokens distinta para cada modelo. El 10 de noviembre NaN pasó a una sola bolsa de créditos para todos los modelos de pago, y mantuvo sin contador los que ejecuta en su propio clúster.
+En agosto el plan daba una cantidad de tokens distinta para cada modelo. El 10 de noviembre NaN pasó a una sola bolsa de créditos para todos los modelos de pago, y dejó sin contador Gemma 4 y Qwen 3.6, a los que en diciembre se sumó Qwen4-35B-A3B. Ejecutar un modelo en su clúster no lo deja sin contador: DeepSeek V4.1 Flash y GLM 5.3 Flash también corren ahí y gastan créditos.
 
 En noviembre añadieron seis modelos grandes: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max y Hy4 Flash. En diciembre llegó Qwen4-35B-A3B. El catálogo incluye además dos modelos de imagen, FLUX.2 Klein y Qwen-Image 2.1, con 100 peticiones al mes.
 
@@ -209,7 +209,7 @@ The 14,000 credits have a price of their own. NaN sells packs of 1,000 credits f
 
 ## What changed since August
 
-In August the plan gave a different token allowance for each model. On November 10, NaN moved to a single pool of credits for every paid model, and kept the models it runs on its own cluster unmetered.
+In August the plan gave a different token allowance for each model. On November 10, NaN moved to a single pool of credits for every paid model, and left Gemma 4 and Qwen 3.6 unmetered, joined by Qwen4-35B-A3B in December. Running on its cluster does not make a model unmetered: DeepSeek V4.1 Flash and GLM 5.3 Flash also run there and draw credits.
 
 In November it added six large models: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max and Hy4 Flash. In December, Qwen4-35B-A3B arrived. The catalog also includes two image models, FLUX.2 Klein and Qwen-Image 2.1, with 100 requests a month.
 
