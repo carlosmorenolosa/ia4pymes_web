@@ -147,7 +147,7 @@ El plan con inferencia cuesta 70 € al mes con IVA incluido, sin permanencia. I
 
 ### ¿NaN Builders guarda mis datos?
 
-Según su política de privacidad, el clúster no guarda prompts ni respuestas y procesa en la Unión Europea. Siete modelos de pago pasan por un proveedor externo, también con retención cero.
+Según su política de privacidad, el clúster no guarda prompts ni respuestas y procesa en la Unión Europea. Siete modelos de pago son externos y tienen retención cero de datos (ZDR).
 
 ### ¿Cumple con el RGPD?
 
@@ -301,7 +301,7 @@ The plan with inference costs €70 a month with VAT included, with no commitmen
 
 ### Does NaN Builders store my data?
 
-According to its privacy policy, the cluster stores no prompts or responses and processes data in the European Union. Seven paid models go through an external provider, also with zero data retention.
+According to its privacy policy, the cluster stores no prompts or responses and processes data in the European Union. Seven paid models are external and have zero data retention (ZDR).
 
 ### Is it GDPR compliant?
 
