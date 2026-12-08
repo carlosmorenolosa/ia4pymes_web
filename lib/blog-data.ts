@@ -91,7 +91,7 @@ La política de privacidad de NaN, actualizada el 2 de diciembre de 2026, dice q
 
 Esa descripción se refiere al clúster. En su guía de modelos, NaN marca siete modelos de pago como "EXT", de proveedor externo: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max, Hy4 Flash y MiMo V2.6 Flash. Los siete llevan también la etiqueta de retención cero.
 
-Para datos personales de clientes, trabajadores o pacientes, usa los modelos que NaN ejecuta en su clúster, como Qwen4-35B-A3B. Y si vas a tratar ese tipo de datos, pide a NaN el contrato de encargado del tratamiento que exige el artículo 28 del RGPD: no lo hemos encontrado publicado en su web. Para entender qué más hace falta, tenemos una [guía sobre RGPD y datos de clientes en herramientas de IA](/blog/es-legal-subir-datos-clientes-chatgpt-guia-rgpd-pymes).
+Para datos personales de clientes, trabajadores o pacientes, usa los modelos que NaN ejecuta en su clúster, como Qwen4-35B-A3B. Y si vas a tratar ese tipo de datos, pide a NaN el contrato de encargado del tratamiento que exige el artículo 28 del RGPD. Para entender qué más hace falta, tenemos una [guía sobre RGPD y datos de clientes en herramientas de IA](/blog/es-legal-subir-datos-clientes-chatgpt-guia-rgpd-pymes).
 
 ## Cómo conectarlo en cinco minutos
 
@@ -151,7 +151,7 @@ Según su política de privacidad, el clúster no guarda prompts ni respuestas y
 
 ### ¿Cumple con el RGPD?
 
-NaN declara procesamiento en la UE y cero registros en su clúster. Si vas a tratar datos personales, pide el contrato de encargado del tratamiento, que no está publicado en su web.
+NaN declara procesamiento en la UE y cero registros en su clúster. Si vas a tratar datos personales, pide el contrato de encargado del tratamiento.
 
 ### ¿Funciona con mis herramientas actuales?
 
@@ -245,7 +245,7 @@ NaN's privacy policy, updated on December 2, 2026, says the cluster keeps no log
 
 That description applies to the cluster. In its model guide, NaN marks seven paid models as "EXT", from an external provider: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max, Hy4 Flash and MiMo V2.6 Flash. All seven also carry the zero data retention label.
 
-For personal data about customers, employees or patients, use the models NaN runs on its cluster, such as Qwen4-35B-A3B. And if you will process that kind of data, ask NaN for the data processing agreement required by Article 28 of the GDPR: we did not find one published on its website. For what else you need, see our [guide on GDPR and customer data in AI tools](/en/blog/is-it-legal-to-upload-client-data-to-chatgpt-gdpr-guide).
+For personal data about customers, employees or patients, use the models NaN runs on its cluster, such as Qwen4-35B-A3B. And if you will process that kind of data, ask NaN for the data processing agreement required by Article 28 of the GDPR. For what else you need, see our [guide on GDPR and customer data in AI tools](/en/blog/is-it-legal-to-upload-client-data-to-chatgpt-gdpr-guide).
 
 ## How to connect it in five minutes
 
@@ -305,7 +305,7 @@ According to its privacy policy, the cluster stores no prompts or responses and 
 
 ### Is it GDPR compliant?
 
-NaN states EU processing and zero logs on its cluster. If you will process personal data, ask for the data processing agreement, which is not published on its website.
+NaN states EU processing and zero logs on its cluster. If you will process personal data, ask for the data processing agreement.
 
 ### Does it work with my current tools?
 
