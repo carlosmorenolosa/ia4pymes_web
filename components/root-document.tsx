@@ -38,7 +38,14 @@ export function RootDocument({
         />
         {/* DNS prefetch y Preconnect para recursos externos */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
 
+        {/* Google AdSense Script */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8255889676002687"
+          crossOrigin="anonymous"
+        />
 
 
         {/* Agentic Web & WebMCP Declarations */}
