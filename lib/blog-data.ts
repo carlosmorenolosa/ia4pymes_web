@@ -89,7 +89,7 @@ La alternativa es ejecutarlo en tu propio equipo. Unsloth indica que su versión
 
 La política de privacidad de NaN, actualizada el 2 de diciembre de 2026, dice que el clúster no guarda registros: no almacenan los prompts ni las respuestas de los modelos, el procesamiento se hace en la Unión Europea y tu código no se usa para entrenar modelos. Solo guardan métricas del servidor, como tokens por segundo y peticiones por minuto, para mantener el clúster.
 
-Esa descripción se refiere al clúster. En su guía de modelos, NaN marca siete modelos de pago como "EXT", de proveedor externo: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max, Hy4 Flash y MiMo V2.6 Flash. Los siete llevan también la etiqueta de retención cero, pero NaN no dice qué proveedor los sirve ni en qué país.
+Esa descripción se refiere al clúster. En su guía de modelos, NaN marca siete modelos de pago como "EXT", de proveedor externo: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max, Hy4 Flash y MiMo V2.6 Flash. Los siete llevan también la etiqueta de retención cero.
 
 Para datos personales de clientes, trabajadores o pacientes, usa los modelos que NaN ejecuta en su clúster, como Qwen4-35B-A3B. Y si vas a tratar ese tipo de datos, pide a NaN el contrato de encargado del tratamiento que exige el artículo 28 del RGPD: no lo hemos encontrado publicado en su web. Para entender qué más hace falta, tenemos una [guía sobre RGPD y datos de clientes en herramientas de IA](/blog/es-legal-subir-datos-clientes-chatgpt-guia-rgpd-pymes).
 
@@ -147,7 +147,7 @@ El plan con inferencia cuesta 70 € al mes con IVA incluido, sin permanencia. I
 
 ### ¿NaN Builders guarda mis datos?
 
-Según su política de privacidad, el clúster no guarda prompts ni respuestas y procesa en la Unión Europea. Siete modelos de pago pasan por un proveedor externo que NaN no identifica.
+Según su política de privacidad, el clúster no guarda prompts ni respuestas y procesa en la Unión Europea. Siete modelos de pago pasan por un proveedor externo, también con retención cero.
 
 ### ¿Cumple con el RGPD?
 
@@ -243,7 +243,7 @@ The alternative is running it on your own machine. Unsloth says its 4-bit versio
 
 NaN's privacy policy, updated on December 2, 2026, says the cluster keeps no logs: it does not store prompts or model responses, processing happens in the European Union and your code does not train any models. It only keeps server metrics, such as tokens per second and requests per minute, to maintain the cluster.
 
-That description applies to the cluster. In its model guide, NaN marks seven paid models as "EXT", from an external provider: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max, Hy4 Flash and MiMo V2.6 Flash. All seven also carry the zero data retention label, but NaN does not say which provider serves them or in which country.
+That description applies to the cluster. In its model guide, NaN marks seven paid models as "EXT", from an external provider: Kimi K3.1 Pro, Qwen3.8 Max, DeepSeek V4-Pro, Hy4, Qwen4 Max, Hy4 Flash and MiMo V2.6 Flash. All seven also carry the zero data retention label.
 
 For personal data about customers, employees or patients, use the models NaN runs on its cluster, such as Qwen4-35B-A3B. And if you will process that kind of data, ask NaN for the data processing agreement required by Article 28 of the GDPR: we did not find one published on its website. For what else you need, see our [guide on GDPR and customer data in AI tools](/en/blog/is-it-legal-to-upload-client-data-to-chatgpt-gdpr-guide).
 
@@ -301,7 +301,7 @@ The plan with inference costs €70 a month with VAT included, with no commitmen
 
 ### Does NaN Builders store my data?
 
-According to its privacy policy, the cluster stores no prompts or responses and processes data in the European Union. Seven paid models go through an external provider that NaN does not name.
+According to its privacy policy, the cluster stores no prompts or responses and processes data in the European Union. Seven paid models go through an external provider, also with zero data retention.
 
 ### Is it GDPR compliant?
 
