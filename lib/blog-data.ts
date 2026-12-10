@@ -110,7 +110,7 @@ Tres cosas se explican con estos números:
 - **El disco trabaja a 654 MB/s** mientras generamos. Es coherente con que la tabla de n-gramas se lea desde el SSD, como describe ISTA-DASLab. Es una interpretación nuestra, no algo que el monitor etiquete.
 - **La lectura del prompt es mucho más rápida que la generación**, 898 frente a 28,7 tokens por segundo. Con las medias de la captura, una petición de 21.801 tokens de entrada tarda unos 24 segundos en leerse, y los 139 tokens de salida unos 5 en generarse. Que se reutilice el 72% del prompt evita releer parte de ese contexto.
 
-Para comparar, el autor del modelo publica entre 126,8 y 144,9 tokens por segundo en una RTX 4080 SUPER, una GPU de 16 GB, con decodificación especulativa. No sabemos si la nuestra la usaba, y la diferencia de hardware es grande, así que no es una comparación directa.
+Para comparar, el autor del modelo publica entre 126,8 y 144,9 tokens por segundo en una RTX 4080 SUPER, una GPU de 16 GB, con decodificación especulativa. La diferencia de hardware es grande, así que no es una comparación directa.
 
 ## Cómo montarlo
 
@@ -260,7 +260,7 @@ Three things follow from these numbers:
 - **The disk runs at 654 MB/s** while we generate. That is consistent with the n-gram table being read from the SSD, as ISTA-DASLab describes. This is our interpretation, not something the monitor labels.
 - **Prompt reading is much faster than generation**, 898 against 28.7 tokens per second. Using the screenshot's averages, a request of 21,801 input tokens takes about 24 seconds to read, and the 139 output tokens about 5 to generate. Reusing 72% of the prompt avoids rereading part of that context.
 
-For comparison, the model's author publishes between 126.8 and 144.9 tokens per second on an RTX 4080 SUPER, a 16 GB GPU, with speculative decoding. We do not know whether ours used it, and the hardware gap is large, so this is not a direct comparison.
+For comparison, the model's author publishes between 126.8 and 144.9 tokens per second on an RTX 4080 SUPER, a 16 GB GPU, with speculative decoding. The hardware gap is large, so this is not a direct comparison.
 
 ## How to set it up
 
