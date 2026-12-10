@@ -18,6 +18,306 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: Modelos abliterated, prueba real (10 DICIEMBRE 2026)
+    {
+        slug: "modelos-abliterated-que-son-ventajas-qwen4-35b-a3b-portatil-8gb-pymes",
+        title: "Modelos abliterated: qué son y cómo van en un portátil de 8 GB",
+        description: "Qué es un modelo abliterated, qué ventajas y costes tiene y una prueba real de Qwen4-35B-A3B en un portátil con RTX 4060 de 8 GB: 28,7 tokens por segundo.",
+        date: "2026-12-10",
+        author: "IA4PYMES",
+        readingTime: "9 min",
+        category: "Modelos IA",
+        image: "/images/qwen4_abliterated_portatil_2026_es.jpg",
+        lang: "es",
+        translationSlug: "abliterated-models-what-they-are-benefits-qwen4-35b-a3b-8gb-laptop-smes",
+        content: `
+Un modelo abliterated es un modelo de lenguaje al que se le ha quitado el rechazo a responder, sin volver a entrenarlo. Esta semana hemos ejecutado uno en un portátil con un Intel i9, 32 GB de RAM y una RTX 4060 de 8 GB de VRAM: Qwen4-35B-A3B, un modelo de 35.000 millones de parámetros. Genera de media 28,7 tokens por segundo, con un contexto de 64K.
+
+Este artículo explica cómo funciona la técnica, qué ventajas y qué costes tiene, qué versión concreta hemos probado y qué mide exactamente la captura de la prueba.
+
+## Qué es un modelo abliterated
+
+Los modelos de chat se entrenan para negarse a ciertas peticiones. En 2024, Andy Arditi y otros seis autores publicaron que, en 13 modelos abiertos de hasta 72.000 millones de parámetros, ese rechazo [depende de una única dirección](https://arxiv.org/abs/2406.11717) dentro de la red. Si borras esa dirección, el modelo deja de rechazar peticiones dañinas. Si la añades, empieza a rechazar incluso las inofensivas.
+
+El nombre viene de ahí. Maxime Labonne publicó una [guía práctica](https://huggingface.co/blog/mlabonne/abliteration) con estos pasos:
+
+1. Ejecutar el modelo con instrucciones dañinas e inofensivas y guardar sus activaciones internas.
+2. Calcular, capa por capa, la diferencia media entre ambos grupos. Esa diferencia es la dirección de rechazo.
+3. Elegir la mejor dirección candidata revisando a mano las respuestas.
+4. Eliminarla. Se puede hacer al ejecutar el modelo o de forma permanente, modificando los pesos de las matrices que escriben en la red para que ya no puedan escribir en esa dirección.
+
+La segunda opción es la que se distribuye en los repositorios. El resultado es un fichero que se usa igual que el modelo original, sin entrenamiento adicional ni datos nuevos.
+
+## Qué ventajas tiene
+
+La ventaja directa es que el modelo deja de negarse. Con un modelo normal, una petición legítima pero delicada, como analizar un malware para defenderse de él o describir un delito en una novela, puede acabar en un rechazo. Con uno abliterated, ese rechazo desaparece.
+
+Hay tres usos donde tiene sentido:
+
+- **Investigación y pruebas de seguridad.** El autor de la versión que hemos probado la publica solo para investigar interpretabilidad y mecanismos de seguridad, y para red teaming controlado. Puede servir, por ejemplo, para preparar peticiones difíciles con las que probar tu propio asistente.
+- **Trabajo sensible en local.** Al ejecutarlo en tu equipo, lo que escribes no sale de él.
+- **Tareas donde el modelo original se bloquea sin motivo.** Es la ventaja más práctica, pero conviene comprobarla con tus propios casos antes de darla por buena.
+
+## Qué desventajas tiene
+
+**Pierde algo de calidad.** Labonne comprobó que su modelo modificado puntuaba peor que el original en todas las pruebas que midió. Tras un ajuste adicional recuperó la mayor parte, pero no el razonamiento matemático.
+
+En la versión que hemos usado, su autor mide la diferencia respecto a las versiones oficiales: una divergencia KL media de 0,058 y una perplejidad un 0,305% mayor. El token más probable coincide con el de la versión oficial en el 90,8% de los casos. Estas cifras mezclan el efecto de la abliteración con el de la cuantización, y las ha medido el propio autor.
+
+**Ya no hay guardarraíles.** El modelo contestará a cosas que el original no contestaría. El autor avisa de que, antes de exponerlo a usuarios finales, hay que añadir tu propia moderación y control de accesos. Si lo vas a conectar a clientes o a empleados, esa parte te corresponde a ti.
+
+**No hay una medición independiente.** El repositorio no repite el recuento de rechazos para esta versión. En una versión hermana, cuantizada con otro método, su autor mide que, con el razonamiento desactivado, los rechazos bajan del 99% al 10% en 100 peticiones de prueba. Son datos del propio autor.
+
+## La versión que hemos probado
+
+Usamos [Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF), de un usuario llamado SC117, que se presenta como investigación independiente sin relación con Qwen. Tiene licencia Apache 2.0, se creó el 6 de diciembre de 2026 y su última actualización es del 7 de diciembre. Lo han descargado 190.344 veces en el último mes.
+
+Combina tres piezas:
+
+- **El modelo base** es [Qwen4-35B-A3B](/blog/qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes), el de nuestra guía de instalación.
+- **La cuantización** es GSQ-RCO de ISTA-DASLab, que asigna un tipo de cuantización distinto a cada tensor dentro de un presupuesto de tamaño. Usamos la variante IQ3_XXS, de 3,25 bits por peso. Sus autores miden en cinco pruebas de razonamiento y programación una media de 76,08 frente a 75,91 del modelo sin cuantizar. La diferencia queda dentro del ruido, de unos 2 puntos.
+- **La abliteración** la hace SC117. Según su ficha, reescribe 78 de los 911 tensores del modelo y deja los otros 833 idénticos al original.
+
+El modelo se reparte en dos ficheros. El primero, de 15,5 GB, es el que contiene los pesos. El segundo es la tabla de n-gramas, que en nuestro caso es la de Unsloth en formato IQ4_NL, de 11,5 GB. Según ISTA-DASLab, esta tabla se lee desde el SSD y no ocupa memoria de vídeo.
+
+## Nuestra prueba en un portátil con 8 GB
+
+El equipo es un portátil con Intel i9 de 24 núcleos y 32 hilos, 32 GB de RAM y una NVIDIA RTX 4060 Laptop con 8 GB de VRAM. Hemos ejecutado el modelo con [Strata](https://github.com/Niko1221/Strata), una aplicación para ejecutar modelos en local que, según su README, es gratuita y de código abierto (licencia MIT). Su pestaña Monitor enseña esto mientras el modelo trabaja:
+
+![Panel de monitorización de Strata con Qwen4-35B-A3B abliterated en una RTX 4060 de 8 GB](/images/qwen4_abliterated_strata_monitor.jpg)
+
+| Medida | Valor |
+| :--- | :--- |
+| Velocidad de generación media | 28,7 tokens por segundo |
+| Velocidad de lectura del prompt, media | 898 tokens por segundo |
+| Contexto | 64K |
+| Memoria de vídeo usada | 7,0 de 8 GB |
+| Expertos en caché | 2.880 |
+| Carga de la GPU | 93% |
+| Temperatura de la GPU | 60 °C |
+| Consumo de la GPU | 46 W de un límite de 65 W |
+| Lectura del disco | 654 MB/s |
+| Por petición | 21.801 tokens de entrada y 139 de salida |
+| Parte del prompt reutilizada | 72% |
+
+La captura se hizo con 9 peticiones procesadas desde las 19:12 y el modelo escribiendo una llamada a una herramienta, es decir, trabajando como agente.
+
+En las pruebas que hicimos con este modelo no recibimos ningún rechazo. Es una observación nuestra, no una medición independiente.
+
+Tres cosas se explican con estos números:
+
+- **Un modelo de 15,5 GB funciona con 8 GB de VRAM** porque es de tipo mezcla de expertos. Solo unos 3.000 millones de sus 35.000 millones de parámetros se usan en cada token. El monitor de Strata marca 2.880 expertos en caché, y el resto del modelo queda fuera de la GPU.
+- **El disco trabaja a 654 MB/s** mientras generamos. Es coherente con que la tabla de n-gramas se lea desde el SSD, como describe ISTA-DASLab. Es una interpretación nuestra, no algo que el monitor etiquete.
+- **La lectura del prompt es mucho más rápida que la generación**, 898 frente a 28,7 tokens por segundo. Con las medias de la captura, una petición de 21.801 tokens de entrada tarda unos 24 segundos en leerse, y los 139 tokens de salida unos 5 en generarse. Que se reutilice el 72% del prompt evita releer parte de ese contexto.
+
+Para comparar, el autor del modelo publica entre 126,8 y 144,9 tokens por segundo en una RTX 4080 SUPER, una GPU de 16 GB, con decodificación especulativa. No sabemos si la nuestra la usaba, y la diferencia de hardware es grande, así que no es una comparación directa.
+
+## Cómo montarlo
+
+1. Descarga del repositorio de SC117 el primer fichero, \`Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated-00001-of-00002.gguf\`.
+2. Descarga la tabla de n-gramas de [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), la carpeta \`UD-Q4_K_XL\`, y renómbrala como segundo fichero del modelo, \`...-00002-of-00002.gguf\`. Nuestros dos ficheros pasan la comprobación SHA256 contra Hugging Face, pero Strata avisa de que no coinciden con los oficiales, algo esperable, porque no son los ficheros oficiales de ISTA-DASLab.
+3. Si quieres, aplica el parche de la capa MTP del 7 de diciembre con el script \`apply_mtp_patch.py\` del repositorio.
+4. Arranca el modelo con Strata, que lo sirve como API compatible con OpenAI en \`http://127.0.0.1:8080/v1\`.
+
+Si prefieres llama.cpp, necesitas la versión b12971 o una posterior, que son las que incluyen Qwen4. El autor publica su comando completo, pensado para una GPU de 16 GB. Para 8 GB hay que ajustarlo, y nosotros no lo hemos hecho con llama.cpp.
+
+## Cuándo compensa en una pyme
+
+Para el trabajo normal de una empresa, como resumir, clasificar o redactar, recomendamos el [modelo original](/blog/qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes): tiene más calidad y mantiene sus guardarraíles. Si dudas entre modelos, tenemos una [comparativa con Inkling 2 Mini](/blog/inkling-2-mini-vs-qwen4-35b-a3b-comparativa-modelo-abierto-pymes).
+
+Un modelo abliterated tiene sentido en dos casos. Uno es probar la seguridad de tus propios asistentes, y el otro es una tarea concreta en la que el modelo original se bloquea sin motivo. En los dos casos, mantenlo en un equipo controlado y no lo conectes directamente a clientes.
+
+Que funcione con 8 GB de VRAM es la otra novedad. Un portátil con una GPU de gama media ya puede ejecutar un modelo de 35.000 millones de parámetros a unos 29 tokens por segundo, sin enviar nada fuera.
+
+---
+
+## Preguntas frecuentes
+
+### ¿Qué significa que un modelo es abliterated?
+
+Que se le ha eliminado la dirección interna que provoca el rechazo a responder. Se hace modificando los pesos del modelo, sin entrenarlo de nuevo.
+
+### ¿Es lo mismo que un modelo uncensored?
+
+Uncensored es una etiqueta más amplia que usan los autores de los repositorios. Abliterated es una técnica concreta para quitar el rechazo.
+
+### ¿Pierde calidad?
+
+Algo. En la versión que probamos, su autor mide una perplejidad un 0,305% mayor y una divergencia KL de 0,058 respecto a las versiones oficiales. Estas cifras incluyen el efecto de la cuantización.
+
+### ¿Qué hardware hace falta?
+
+Nosotros lo hemos ejecutado con 32 GB de RAM y 8 GB de VRAM. El autor indica la variante IQ3_XXS para 16 GB de VRAM, y la IQ2_S para 12 GB, y no da un mínimo de RAM.
+
+### ¿Se puede usar en una empresa?
+
+La licencia es Apache 2.0, que permite uso comercial. Lo que generes sigue siendo responsabilidad tuya, y si lo expones a clientes o empleados necesitas tu propia moderación.
+
+### ¿Qué velocidad da en un portátil de 8 GB?
+
+En nuestra prueba, 28,7 tokens por segundo de media al generar y 898 al leer el prompt, con 64K de contexto.
+
+---
+
+## ¿Quieres usar modelos en local en tu empresa?
+
+En IA4PYMES elegimos el modelo y el equipo según tus tareas y tus datos, y lo conectamos con los programas que ya usas.
+
+**[Reserva una consultoría de diagnóstico](/#consultoria)** y vemos contigo qué conviene ejecutar en local.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: Abliterated models, real test (DECEMBER 10 2026)
+    {
+        slug: "abliterated-models-what-they-are-benefits-qwen4-35b-a3b-8gb-laptop-smes",
+        title: "Abliterated Models: What They Are and How One Runs on an 8 GB Laptop",
+        description: "What an abliterated model is, its benefits and costs, and a real test of Qwen4-35B-A3B on a laptop with an 8 GB RTX 4060: 28.7 tokens per second.",
+        date: "2026-12-10",
+        author: "IA4PYMES",
+        readingTime: "9 min",
+        category: "AI Models",
+        image: "/images/qwen4_abliterated_portatil_2026_en.jpg",
+        lang: "en",
+        translationSlug: "modelos-abliterated-que-son-ventajas-qwen4-35b-a3b-portatil-8gb-pymes",
+        content: `
+An abliterated model is a language model with its refusal behavior removed, without retraining it. This week we ran one on a laptop with an Intel i9, 32 GB of RAM and an RTX 4060 with 8 GB of VRAM: Qwen4-35B-A3B, a 35-billion-parameter model. It generates 28.7 tokens per second on average, with a 64K context.
+
+This article explains how the technique works, what its benefits and costs are, which exact version we tested and what the test screenshot actually measures.
+
+## What an abliterated model is
+
+Chat models are trained to refuse certain requests. In 2024, Andy Arditi and six co-authors published that, across 13 open models of up to 72 billion parameters, that refusal [depends on a single direction](https://arxiv.org/abs/2406.11717) inside the network. Erase that direction and the model stops refusing harmful requests. Add it and the model starts refusing even harmless ones.
+
+The name comes from there. Maxime Labonne published a [practical guide](https://huggingface.co/blog/mlabonne/abliteration) with these steps:
+
+1. Run the model on harmful and harmless instructions and record its internal activations.
+2. Compute, layer by layer, the mean difference between the two groups. That difference is the refusal direction.
+3. Pick the best candidate direction by checking the answers by hand.
+4. Remove it. You can do this while the model runs or permanently, by modifying the weights of the matrices that write into the network so they can no longer write along that direction.
+
+The second option is the one distributed in repositories. The result is a file you use exactly like the original model, with no extra training and no new data.
+
+## What the benefits are
+
+The direct benefit is that the model stops refusing. With a regular model, a legitimate but sensitive request, such as analyzing malware to defend against it or describing a crime in a novel, can end in a refusal. With an abliterated one, that refusal disappears.
+
+There are three uses where it makes sense:
+
+- **Research and security testing.** The author of the version we tested releases it only for interpretability research, safety-mechanism research and controlled red teaming. It can help, for example, to prepare difficult requests that test your own assistant.
+- **Sensitive work run locally.** When you run it on your own machine, what you type does not leave it.
+- **Tasks where the original model blocks for no good reason.** This is the most practical benefit, but check it against your own cases before taking it for granted.
+
+## What the costs are
+
+**Some quality is lost.** Labonne found that his modified model scored lower than the original on every benchmark he measured. After extra fine-tuning it recovered most of the loss, but not the math reasoning.
+
+For the version we used, its author measures the difference against the official builds: a mean KL divergence of 0.058 and a perplexity 0.305% higher. The most likely token matches the official version's in 90.8% of cases. These figures mix the effect of abliteration with that of quantization, and the author measured them himself.
+
+**The guardrails are gone.** The model will answer things the original would not. The author warns that you need your own moderation and access controls before exposing it to end users. If you plan to connect it to customers or employees, that part is yours.
+
+**There is no independent measurement.** The repository does not repeat the refusal count for this version. On a sibling version, quantized with a different method, its author measures refusals dropping from 99% to 10% over 100 test prompts with reasoning off. Those are the author's own numbers.
+
+## The version we tested
+
+We used [Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF), by a user called SC117, who presents it as independent research unaffiliated with Qwen. It is licensed Apache 2.0, was created on December 6, 2026 and last updated on December 7. It was downloaded 190,344 times in the past month.
+
+It combines three pieces:
+
+- **The base model** is [Qwen4-35B-A3B](/en/blog/qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes), the one in our installation guide.
+- **The quantization** is ISTA-DASLab's GSQ-RCO, which assigns a different quantization type to each tensor within a size budget. We used the IQ3_XXS variant, at 3.25 bits per weight. On five reasoning and coding benchmarks, its authors measure an average of 76.08 against 75.91 for the unquantized model. The gap is within the noise, about 2 points.
+- **The abliteration** is done by SC117. According to the model card, it rewrites 78 of the model's 911 tensors and leaves the other 833 identical to the original.
+
+The model comes in two files. The first, 15.5 GB, holds the weights. The second is the n-gram table, which in our case is Unsloth's in IQ4_NL format, 11.5 GB. According to ISTA-DASLab, this table is read from the SSD and takes no video memory.
+
+## Our test on an 8 GB laptop
+
+The machine is a laptop with an Intel i9 with 24 cores and 32 threads, 32 GB of RAM and an NVIDIA RTX 4060 Laptop with 8 GB of VRAM. We ran the model with [Strata](https://github.com/Niko1221/Strata), an app for running models locally that, according to its README, is free and open source (MIT license). Its Monitor tab shows this while the model works:
+
+![Strata monitoring panel with Qwen4-35B-A3B abliterated on an 8 GB RTX 4060](/images/qwen4_abliterated_strata_monitor.jpg)
+
+| Measure | Value |
+| :--- | :--- |
+| Average generation speed | 28.7 tokens per second |
+| Average prompt reading speed | 898 tokens per second |
+| Context | 64K |
+| Video memory used | 7.0 of 8 GB |
+| Experts cached | 2,880 |
+| GPU load | 93% |
+| GPU temperature | 60 °C |
+| GPU power | 46 W of a 65 W limit |
+| Disk read | 654 MB/s |
+| Per request | 21,801 input tokens and 139 output |
+| Share of the prompt reused | 72% |
+
+The screenshot was taken after 9 requests since 7:12 pm, with the model writing a tool call, that is, working as an agent.
+
+In the tests we ran with this model we did not get a single refusal. That is our own observation, not an independent measurement.
+
+Three things follow from these numbers:
+
+- **A 15.5 GB model runs with 8 GB of VRAM** because it is a mixture-of-experts model. Only about 3 billion of its 35 billion parameters are used per token. Strata's monitor shows 2,880 experts cached, and the rest of the model stays off the GPU.
+- **The disk runs at 654 MB/s** while we generate. That is consistent with the n-gram table being read from the SSD, as ISTA-DASLab describes. This is our interpretation, not something the monitor labels.
+- **Prompt reading is much faster than generation**, 898 against 28.7 tokens per second. Using the screenshot's averages, a request of 21,801 input tokens takes about 24 seconds to read, and the 139 output tokens about 5 to generate. Reusing 72% of the prompt avoids rereading part of that context.
+
+For comparison, the model's author publishes between 126.8 and 144.9 tokens per second on an RTX 4080 SUPER, a 16 GB GPU, with speculative decoding. We do not know whether ours used it, and the hardware gap is large, so this is not a direct comparison.
+
+## How to set it up
+
+1. Download the first file from SC117's repository, \`Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated-00001-of-00002.gguf\`.
+2. Download the n-gram table from [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), the \`UD-Q4_K_XL\` folder, and rename it as the model's second file, \`...-00002-of-00002.gguf\`. Both of our files pass the SHA256 check against Hugging Face, but Strata warns that they do not match the official ones, which is expected because they are not ISTA-DASLab's official files.
+3. If you want, apply the December 7 MTP layer patch with the repository's \`apply_mtp_patch.py\` script.
+4. Start the model with Strata, which serves it as an OpenAI-compatible API at \`http://127.0.0.1:8080/v1\`.
+
+If you prefer llama.cpp, you need version b12971 or later, which include Qwen4. The author publishes his full command, written for a 16 GB GPU. For 8 GB it needs adjusting, and we have not done that with llama.cpp.
+
+## When it pays off for a small business
+
+For a company's normal work, such as summarizing, classifying or drafting, we recommend the [original model](/en/blog/qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes): it has higher quality and keeps its guardrails. If you are torn between models, we have a [comparison with Inkling 2 Mini](/en/blog/inkling-2-mini-vs-qwen4-35b-a3b-comparison-open-model-smes).
+
+An abliterated model makes sense in two cases. One is testing the security of your own assistants, and the other is a specific task where the original model blocks for no good reason. In both cases, keep it on a controlled machine and do not connect it directly to customers.
+
+That it works with 8 GB of VRAM is the other news. A laptop with a mid-range GPU can already run a 35-billion-parameter model at about 29 tokens per second, without sending anything out.
+
+---
+
+## Frequently asked questions
+
+### What does it mean for a model to be abliterated?
+
+That the internal direction that causes refusals has been removed. It is done by modifying the model's weights, without training it again.
+
+### Is it the same as an uncensored model?
+
+Uncensored is a broader label that repository authors use. Abliterated is a specific technique for removing refusals.
+
+### Does it lose quality?
+
+Some. In the version we tested, its author measures a perplexity 0.305% higher and a KL divergence of 0.058 against the official builds. These figures include the effect of quantization.
+
+### What hardware does it need?
+
+We ran it with 32 GB of RAM and 8 GB of VRAM. The author lists the IQ3_XXS variant for 16 GB of VRAM and IQ2_S for 12 GB, and gives no minimum for RAM.
+
+### Can a company use it?
+
+The license is Apache 2.0, which allows commercial use. What you generate remains your responsibility, and if you expose it to customers or employees you need your own moderation.
+
+### How fast is it on an 8 GB laptop?
+
+In our test, 28.7 tokens per second on average when generating and 898 when reading the prompt, with a 64K context.
+
+---
+
+## Want to run models locally in your company?
+
+At IA4PYMES we choose the model and the hardware based on your tasks and your data, and connect it to the software you already use.
+
+**[Book a diagnostic consultation](/en#consultoria)** and we will work out with you what is worth running locally.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: NaN Builders y Qwen4-35B-A3B sin límite (8 DICIEMBRE 2026)
     {
         slug: "nan-builders-qwen4-35b-a3b-tokens-ilimitados-inferencia-privada-pymes",
