@@ -18,6 +18,294 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: IA para pymes en 2027, guía (12 DICIEMBRE 2026)
+    {
+        slug: "ia-para-pymes-2027-guia-para-empezar",
+        title: "IA para pymes en 2027: guía para empezar",
+        description: "IA para pymes en 5 pasos: qué tarea automatizar, cuánto cuestan ChatGPT, Claude y Gemini, modelos abiertos, datos, RGPD y cómo no atarte a un proveedor.",
+        date: "2026-12-12",
+        author: "IA4PYMES",
+        readingTime: "8 min",
+        category: "Estrategia",
+        image: "/images/ia_para_pymes_2027_guia_es.jpg",
+        lang: "es",
+        translationSlug: "ai-for-small-business-2027-getting-started-guide",
+        content: `
+Para empezar con IA en una pyme no hace falta elegir primero un modelo ni una herramienta. Hace falta elegir una tarea que te quite tiempo, tener claro cómo se hace hoy y probar la solución más sencilla que la resuelva. Esta guía sigue ese orden.
+
+Según el [Banco de España](https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/26/Fich/do2624.pdf), en el primer trimestre de 2026 usaba IA entre el 30% y el 35% de las pymes, aproximadamente el doble que en 2024. En las grandes empresas la cifra rondaba el 70%.
+
+El mismo informe relaciona la intensidad de uso con los resultados. Entre las empresas que usan IA generativa de forma intensa, más del 60% declara mejoras de productividad en los últimos tres años. Entre las que la usan de vez en cuando, en torno al 14%. Son respuestas de las propias empresas y no prueban que la IA sea la única causa.
+
+## Paso 1: elige la tarea que te hace perder tiempo
+
+Apunta durante una semana en qué se van las horas. Las buenas candidatas se repiten mucho, siguen unas reglas parecidas cada vez y su resultado se puede comprobar: responder las mismas preguntas de clientes, pasar datos de facturas o albaranes a un programa, preparar presupuestos o resumir correos y reuniones.
+
+Antes de seguir, anota tres números:
+
+- cuántas horas a la semana te lleva la tarea,
+- cuántas veces se repite,
+- cuántos errores o repasos genera.
+
+Sin esos números no sabrás después si la IA ha compensado. Comprueba también que la tarea la necesite. A veces basta con una plantilla o con una función que tu programa de gestión ya tiene.
+
+## Paso 2: ordena los datos y el proceso
+
+La IA trabaja con lo que le das. Antes de automatizar, responde a estas preguntas:
+
+- ¿Dónde están los datos de la tarea y están completos?
+- ¿Cuál es el flujo, de principio a fin, y quién hace cada paso?
+- ¿Qué reglas se aplican y qué casos son excepciones?
+- ¿Está escrito en algún sitio o solo en la cabeza de una persona?
+
+Si falta algo, dedica tiempo a ordenarlo. Ese trabajo te sirve aunque al final no uses IA, y te permite cambiar de herramienta más adelante sin empezar de cero.
+
+## Paso 3: prueba primero un plan de suscripción
+
+Para muchas tareas de oficina, un plan de ChatGPT, Claude o Gemini es suficiente. Estos son los precios al mes que muestran en España a 12 de diciembre de 2026.
+
+| Proveedor | Plan de entrada | Plan habitual | Planes de más uso |
+| :--- | :--- | :--- | :--- |
+| [ChatGPT](https://chatgpt.com/pricing/) | Go, 8 € | Plus, 23 € | Pro, desde 103 € |
+| [Claude](https://claude.com/pricing) | No tiene | Pro, 21,78 € (19 € con pago anual) | Max, 108,90 €, y Ultra, 217,80 € |
+| [Gemini](https://gemini.google/es/subscriptions/?hl=es) | AI Plus, 4,99 € | AI Pro, 21,99 € | AI Ultra, 99,99 € o 219,99 € |
+
+Son planes individuales. Los de empresa se cobran por usuario. Estos son los precios al mes con pago anual y, entre paréntesis, con pago mensual:
+
+| Plan de empresa | Puesto estándar | Puesto premium |
+| :--- | :--- | :--- |
+| ChatGPT Business, de 2 a 200 empleados | 21 € (26 €) | 105 € (130 €) |
+| Claude Team, de 2 a 150 personas | 22 € (25,46 €) | 109 € (127,33 €) |
+| Gemini Team | desde 20 $ (25 $) | desde 100 $ (125 $) |
+
+Google muestra estos precios en dólares, también en su página para España.
+
+Empieza por el plan más barato que cubra la tarea. Lee la documentación, dedica unas horas a aprender la herramienta y sube de plan solo cuando te quedes sin capacidad.
+
+## Paso 4: mira qué pasa con tus datos
+
+Los planes personales y los de empresa no tratan igual lo que escribes.
+
+- En las cuentas personales de ChatGPT, tus conversaciones [pueden usarse para entrenar](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) salvo que desactives la opción. Claude tiene [un ajuste parecido](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) en sus planes personales, y en la aplicación de Gemini [depende de tu configuración de actividad](https://support.google.com/gemini/answer/13594961?hl=en).
+- En ChatGPT Business, en Claude Team y en [Google Workspace](https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub), tus datos no se usan para entrenar por defecto o sin tu permiso.
+
+Si vas a introducir datos de clientes o de empleados, usa un plan de empresa, revisa su contrato de tratamiento de datos y mete solo lo necesario. Lo explicamos en la [guía sobre RGPD y datos de clientes](/blog/es-legal-subir-datos-clientes-chatgpt-guia-rgpd-pymes).
+
+## No descartes los modelos abiertos
+
+Un modelo abierto es el que puedes descargar y ejecutar en tu equipo, o contratar a quien lo ejecute. Cada vez son más capaces, y para clasificar, resumir, extraer datos de un documento o redactar borradores suelen ser suficientes. Compruébalo con tus propios casos.
+
+Si tienes el equipo, puedes ejecutarlo en local y los datos no salen de la oficina. [Qwen4-35B-A3B arranca en una GPU de 24 GB](/blog/qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes), y hemos llegado a ejecutar [una versión de ese modelo en un portátil con 8 GB de vídeo](/blog/modelos-abliterated-que-son-ventajas-qwen4-35b-a3b-portatil-8gb-pymes).
+
+Si no tienes el equipo, hay plataformas que sirven modelos abiertos. Nosotros usamos a diario [NaN Builders](https://cloud.nan.builders/r/KFR0JS04): su plan de 70 € al mes incluye Qwen4-35B-A3B sin contador de tokens, con límites por minuto, y declara procesamiento en la Unión Europea sin guardar lo que envías. Tienes los detalles en [nuestro análisis](/blog/nan-builders-qwen4-35b-a3b-tokens-ilimitados-inferencia-privada-pymes). El enlace es de invitación: te descuentan 5 € de la primera mensualidad y a nosotros 5 € de la siguiente factura.
+
+## No persigas cada modelo nuevo
+
+Casi cada semana aparece un modelo o una herramienta nueva. Si tu tarea ya funciona con la que tienes, no necesitas cambiar. Revisa la decisión cada pocos meses, o cuando falle algo, suban los precios o retiren el modelo que usas.
+
+## No te ates a un proveedor
+
+Se dice mucho que los planes actuales están subvencionados. No hay datos públicos del coste de cada plan, pero sí de las cuentas de las empresas. OpenAI ingresó unos 10.000 millones de dólares en el tercer trimestre de 2026 y tuvo una pérdida operativa ajustada de 10.900 millones, según [cifras para inversores publicadas por la prensa](https://easternherald.com/2026/11/11/openai-quarterly-revenue-operating-losses/). Anthropic está mucho más cerca de equilibrar: [en su folleto de salida a bolsa](/blog/anthropic-sale-a-bolsa-prospecto-ant-que-supone-para-pymes-claude) declara 33.242 millones de ingresos y 1.260 millones de pérdida operativa en nueve meses.
+
+Nadie puede asegurar qué precios habrá dentro de dos años. Pueden subir, y conviene poder moverse:
+
+- Ten tu proceso, tus instrucciones y tus ejemplos escritos en documentos tuyos.
+- Guarda los datos en tus sistemas y no solo dentro del historial de una aplicación.
+- Si encargas un desarrollo, pide que se pueda cambiar de modelo sin rehacerlo.
+- Vuelve a probar de vez en cuando una alternativa con los mismos casos.
+
+## Paso 5: si la tarea es grande, pide ayuda
+
+Hay tareas que una suscripción no resuelve: conectar la IA con tu ERP o tu CRM, procesar cientos de documentos al día, atender clientes de forma automática o trabajar con datos que no pueden salir de la empresa. Si no sabes hacerlo o no te atreves, ahí entra una empresa especializada. Es lo que hacemos en IA4PYMES, y en [este artículo comparamos hacerlo tú o contratarlo](/blog/montar-ia-por-tu-cuenta-o-con-especialista-como-decidir-pymes).
+
+Puedes empezar con una **[consultoría de diagnóstico](/#consultoria)** de 60 minutos, que cuesta 299 € más IVA. Revisamos tu tarea y te decimos si te basta con una suscripción o si merece la pena desarrollar algo.
+
+## Empieza en pequeño
+
+Prueba con una sola tarea durante cuatro semanas:
+
+1. **Semana 1:** mide la tarea y ordena sus datos.
+2. **Semana 2:** prueba la herramienta con casos reales ya resueltos, para comparar.
+3. **Semana 3:** úsala en el día a día, con una persona revisando cada resultado.
+4. **Semana 4:** compara horas y errores con los del principio y decide.
+
+Cuenta desde el primer día con quien hace la tarea. Conoce las excepciones y es quien va a usar la herramienta. El Reglamento europeo de IA pide además a las empresas que usan IA que cuiden la formación de su personal, y si pones un asistente a hablar con clientes, deben saber que hablan con una IA.
+
+---
+
+## Preguntas frecuentes
+
+### ¿Cómo empiezo a usar IA en mi pyme?
+
+Elige una tarea repetitiva que te quite tiempo, mide cuánto te cuesta hoy, ordena sus datos y pruébala con una herramienta de suscripción antes de encargar nada a medida.
+
+### ¿Cuánto cuesta la IA para una pyme?
+
+En España, ChatGPT Plus cuesta 23 euros al mes, Claude Pro 21,78 y Google AI Pro 21,99, y hay planes de entrada desde 4,99. Los planes de empresa van por usuario. Un desarrollo a medida depende de la tarea y de las integraciones.
+
+### ¿Es seguro meter datos de clientes en ChatGPT?
+
+Depende del plan y del contrato. Los planes de empresa no entrenan con tus datos por defecto, pero sigues teniendo que cumplir el RGPD.
+
+### ¿Sirven los modelos open source para una empresa?
+
+Para muchas tareas sí, como clasificar, resumir o extraer datos. Pruébalos con tus casos, en tu equipo o a través de una plataforma.
+
+### ¿Tengo que cambiar de modelo cada vez que sale uno nuevo?
+
+No. Si la tarea funciona, revisa la decisión cada pocos meses o cuando cambien el precio, la calidad o la disponibilidad.
+
+### ¿Cuántas pymes usan IA en España?
+
+Según el Banco de España, entre el 30% y el 35% en el primer trimestre de 2026. Otras estadísticas dan cifras distintas porque preguntan de otra forma o miden otro grupo de empresas.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: AI for small business 2027 guide (DECEMBER 12 2026)
+    {
+        slug: "ai-for-small-business-2027-getting-started-guide",
+        title: "AI for Small Business in 2027: A Getting-Started Guide",
+        description: "AI for small business in 5 steps: which task to automate, what ChatGPT, Claude and Gemini cost, open models, data, GDPR and how to avoid lock-in.",
+        date: "2026-12-12",
+        author: "IA4PYMES",
+        readingTime: "8 min",
+        category: "Strategy",
+        image: "/images/ia_para_pymes_2027_guia_en.jpg",
+        lang: "en",
+        translationSlug: "ia-para-pymes-2027-guia-para-empezar",
+        content: `
+To start using AI in a small business you do not need to pick a model or a tool first. You need to pick a task that eats your time, be clear about how it is done today and try the simplest thing that solves it. This guide follows that order.
+
+According to the [Bank of Spain](https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/26/Fich/do2624.pdf), in the first quarter of 2026 between 30% and 35% of Spanish SMEs used AI, about twice as many as in 2024. Among large companies the figure was around 70%.
+
+The same report links how intensively AI is used with the results. Among companies that use generative AI heavily, over 60% report productivity gains over the past three years. Among occasional users, around 14%. These are the companies' own answers and do not prove that AI is the only cause.
+
+## Step 1: pick the task that wastes your time
+
+Spend a week writing down where the hours go. Good candidates repeat often, follow similar rules each time and produce something you can check: answering the same customer questions, typing invoice or delivery note data into a program, preparing quotes or summarizing emails and meetings.
+
+Before going on, write down three numbers:
+
+- how many hours a week the task takes,
+- how many times it repeats,
+- how many errors or reworks it causes.
+
+Without them you will not know later whether AI paid off. Also check that the task needs it. Sometimes a template, or a feature your business software already has, is enough.
+
+## Step 2: get the data and the process in order
+
+AI works with what you give it. Before automating, answer these questions:
+
+- Where is the task's data, and is it complete?
+- What is the flow from start to finish, and who does each step?
+- Which rules apply, and which cases are exceptions?
+- Is it written down somewhere, or only in one person's head?
+
+If something is missing, spend the time to fix it. That work is useful even if you end up not using AI, and it lets you change tools later without starting over.
+
+## Step 3: try a subscription plan first
+
+For many office tasks, a ChatGPT, Claude or Gemini plan is enough. These are the monthly prices shown in Spain as of December 12, 2026.
+
+| Provider | Entry plan | Usual plan | Heavier use |
+| :--- | :--- | :--- | :--- |
+| [ChatGPT](https://chatgpt.com/pricing/) | Go, €8 | Plus, €23 | Pro, from €103 |
+| [Claude](https://claude.com/pricing) | None | Pro, €21.78 (€19 billed yearly) | Max, €108.90, and Ultra, €217.80 |
+| [Gemini](https://gemini.google/es/subscriptions/?hl=es) | AI Plus, €4.99 | AI Pro, €21.99 | AI Ultra, €99.99 or €219.99 |
+
+These are individual plans. Business plans are priced per user. These are the monthly prices billed yearly and, in brackets, billed monthly:
+
+| Business plan | Standard seat | Premium seat |
+| :--- | :--- | :--- |
+| ChatGPT Business, 2 to 200 employees | €21 (€26) | €105 (€130) |
+| Claude Team, 2 to 150 people | €22 (€25.46) | €109 (€127.33) |
+| Gemini Team | from $20 ($25) | from $100 ($125) |
+
+Google shows these prices in US dollars, on its page for Spain too.
+
+Start with the cheapest plan that covers the task. Read the documentation, spend a few hours learning the tool and move up only when you run out of capacity.
+
+## Step 4: check what happens to your data
+
+Personal and business plans do not treat what you type the same way.
+
+- On personal ChatGPT accounts, your conversations [can be used for training](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) unless you turn the option off. Claude has [a similar setting](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) on its personal plans, and in the Gemini app [it depends on your activity settings](https://support.google.com/gemini/answer/13594961?hl=en).
+- On ChatGPT Business, Claude Team and [Google Workspace](https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub), your data is not used for training by default or without your permission.
+
+If you are going to enter customer or employee data, use a business plan, review its data processing agreement and enter only what is needed. We explain it in the [guide on GDPR and customer data](/en/blog/is-it-legal-to-upload-client-data-to-chatgpt-gdpr-guide).
+
+## Do not rule out open models
+
+An open model is one you can download and run on your own machine, or pay someone to run for you. They keep getting more capable, and for classifying, summarizing, extracting data from a document or drafting text they are usually enough. Check it against your own cases.
+
+If you have the hardware, you can run one locally and the data never leaves the office. [Qwen4-35B-A3B starts on a 24 GB GPU](/en/blog/qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes), and we have run [a version of that model on a laptop with 8 GB of video memory](/en/blog/abliterated-models-what-they-are-benefits-qwen4-35b-a3b-8gb-laptop-smes).
+
+If you do not have the hardware, there are platforms that serve open models. We use [NaN Builders](https://cloud.nan.builders/r/KFR0JS04) every day: its €70 a month plan includes Qwen4-35B-A3B with no token counter, with per-minute limits, and states that it processes in the European Union without storing what you send. The details are in [our review](/en/blog/nan-builders-qwen4-35b-a3b-unlimited-tokens-private-inference-smes). The link is a referral link: you get €5 off your first month and we get €5 off our next bill.
+
+## Do not chase every new model
+
+A new model or tool appears almost every week. If your task already works with what you have, you do not need to switch. Revisit the decision every few months, or when something fails, prices go up or the model you use is retired.
+
+## Do not tie yourself to one provider
+
+It is often said that today's plans are subsidized. There is no public data on what each plan costs to serve, but there is on the companies' accounts. OpenAI brought in about $10 billion in the third quarter of 2026 and posted an adjusted operating loss of $10.9 billion, according to [investor figures reported by the press](https://easternherald.com/2026/11/11/openai-quarterly-revenue-operating-losses/). Anthropic is much closer to breaking even: [its IPO prospectus](/en/blog/anthropic-ipo-prospectus-ant-what-it-means-for-smes-using-claude) reports $33,242 million in revenue and a $1,260 million operating loss over nine months.
+
+Nobody can say what prices will be in two years. They may go up, and it pays to be able to move:
+
+- Keep your process, instructions and examples written down in documents of your own.
+- Store the data in your own systems, not only in an app's chat history.
+- If you commission custom software, ask for the model to be swappable without rebuilding it.
+- Now and then, test an alternative against the same cases.
+
+## Step 5: if the task is big, get help
+
+Some tasks a subscription will not solve: connecting AI to your ERP or CRM, processing hundreds of documents a day, serving customers automatically or working with data that cannot leave the company. If you do not know how, or would rather not try it alone, that is where a specialist company comes in. That is what we do at IA4PYMES, and in [this article we compare doing it yourself with hiring someone](/en/blog/build-ai-yourself-or-hire-a-specialist-how-smes-decide).
+
+You can start with a 60-minute **[diagnostic consultation](/en#consultoria)**, which costs €299 plus VAT. We review your task and tell you whether a subscription is enough or whether it is worth building something.
+
+## Start small
+
+Test a single task for four weeks:
+
+1. **Week 1:** measure the task and sort out its data.
+2. **Week 2:** test the tool on real cases that are already solved, so you can compare.
+3. **Week 3:** use it day to day, with a person checking every result.
+4. **Week 4:** compare hours and errors with where you started, and decide.
+
+Involve the person who does the task from day one. They know the exceptions and they are the one who will use the tool. The EU AI Act also asks companies that use AI to look after their staff's AI literacy, and if you put an assistant in front of customers, they must know they are talking to an AI.
+
+---
+
+## Frequently asked questions
+
+### How do I start using AI in my small business?
+
+Pick a repetitive task that takes your time, measure what it costs you today, sort out its data and try it with a subscription tool before commissioning anything custom.
+
+### How much does AI cost for a small business?
+
+In Spain, ChatGPT Plus costs €23 a month, Claude Pro €21.78 and Google AI Pro €21.99, with entry plans from €4.99. Business plans are priced per user. Custom development depends on the task and the integrations.
+
+### Is it safe to put customer data into ChatGPT?
+
+It depends on the plan and the contract. Business plans do not train on your data by default, but you still have to comply with the GDPR.
+
+### Are open source models good enough for a company?
+
+For many tasks, yes, such as classifying, summarizing or extracting data. Test them on your own cases, on your hardware or through a platform.
+
+### Do I need to switch models every time a new one comes out?
+
+No. If the task works, revisit the decision every few months or when price, quality or availability change.
+
+### How many Spanish SMEs use AI?
+
+According to the Bank of Spain, between 30% and 35% in the first quarter of 2026. Other statistics give different figures because they ask differently or measure a different group of companies.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: Modelos abliterated, prueba real (10 DICIEMBRE 2026)
     {
         slug: "modelos-abliterated-que-son-ventajas-qwen4-35b-a3b-portatil-8gb-pymes",
@@ -4911,6 +5199,8 @@ Anthropic says it is available on all platforms, including AWS, Google Cloud, an
         lang: "es",
         translationSlug: "build-ai-yourself-or-hire-a-specialist-how-smes-decide",
         content: `
+**Guía relacionada:** si estás empezando, lee primero [IA para pymes en 2027: guía para empezar](/blog/ia-para-pymes-2027-guia-para-empezar).
+
 El 33,6% de las empresas españolas de 10 o más empleados usó inteligencia artificial en el primer trimestre de 2026, según el INE. Entre las de menos de 10 empleados fue el 21,4%. La pregunta que sigue en cualquier dirección es si montarlo con el equipo propio o contratar a quien lo hace a diario.
 
 Los datos disponibles indican que la respuesta depende del caso, y por eso conviene decidirla con números. Este artículo reúne lo que dicen el INE, la Comisión Europea, el MIT y Gartner, y termina con un método para decidir. Somos IA4PYMES, una empresa que desarrolla IA para pymes, así que una de las dos respuestas nos conviene. Por eso citamos cada cifra con su fuente y explicamos cuándo no hace falta ayuda externa.
@@ -5064,6 +5354,8 @@ Pregunta quién es dueño del código, dónde se alojan los datos, cómo se mide
         lang: "en",
         translationSlug: "montar-ia-por-tu-cuenta-o-con-especialista-como-decidir-pymes",
         content: `
+**Related guide:** if you are just starting, read [AI for Small Business in 2027: A Getting-Started Guide](/en/blog/ai-for-small-business-2027-getting-started-guide) first.
+
 In the first quarter of 2026, 33.6% of Spanish companies with 10 or more employees used artificial intelligence, according to INE, Spain's national statistics institute. Among companies with fewer than 10 employees, the figure was 21.4%. The next question for any owner is whether to build it with the team they have or hire someone who does it every day.
 
 The available data suggests the answer depends on the case, which is why it is worth deciding with numbers. This article gathers what INE, the European Commission, MIT, and Gartner say, and ends with a method for deciding. We are IA4PYMES, a company that develops AI for SMEs, so one of the two answers benefits us. That is why we cite every figure with its source and explain when you do not need outside help.
@@ -8101,6 +8393,8 @@ Yes. Unlike generic public AI tools, a private enterprise implementation is cali
         lang: "es",
         translationSlug: "practical-ai-smes-cost-savings-roi-real-business-processes",
         content: `
+**Guía relacionada:** si estás empezando, lee primero [IA para pymes en 2027: guía para empezar](/blog/ia-para-pymes-2027-guia-para-empezar).
+
 Para la inmensa mayoría de dueños y gerentes de pequeñas y medianas empresas, la inteligencia artificial se ha convertido en una fuente constante de ruido: noticias sobre modelos gigantescos, promesas futuristas y decenas de suscripciones que prometen multiplicar las ventas pero terminan olvidadas tras dos semanas de uso.
 
 La realidad operativa es mucho más sobria. Según el informe global de adopción de IA publicado por IBM en septiembre de 2026, **el 64% de las empresas reconoce que sus iniciativas de IA no generan un retorno medible porque se aplican de forma desordenada**: empleados usando herramientas públicas sin metodología, datos confidenciales expuestos y horas perdidas redactando textos genéricos.
@@ -8222,6 +8516,8 @@ Absolutamente. Todas las soluciones implementadas por IA4PYMES cumplen de forma 
         lang: "en",
         translationSlug: "inteligencia-artificial-pymes-ahorro-costes-rentabilidad-procesos-reales",
         content: `
+**Related guide:** if you are just starting, read [AI for Small Business in 2027: A Getting-Started Guide](/en/blog/ai-for-small-business-2027-getting-started-guide) first.
+
 For the vast majority of small and medium business owners and executive directors, artificial intelligence has generated immense noise: announcements about massive frontier models, futuristic claims, and software subscriptions that promise instant revenue growth but end up abandoned within weeks.
 
 The operational reality is far more grounded. According to IBM's global enterprise AI adoption report (September 2026), **64% of companies report that their AI experiments fail to produce a measurable financial return because they are deployed haphazardly**: employees pasting unstructured data into public chatbots, confidential customer records exposed, and hours wasted generating generic text.
@@ -31303,6 +31599,8 @@ AI multiplies productivity, but empathy multiplies loyalty and the long-term suc
         lang: "es",
         translationSlug: "how-much-does-it-cost-implement-ai-sme-real-prices",
         content: `
+**Guía relacionada:** si estás empezando, lee primero [IA para pymes en 2027: guía para empezar](/blog/ia-para-pymes-2027-guia-para-empezar).
+
 En IA4PYMES el primer paso es una consultoría inicial de 299 € + IVA (361,79 € en total), que descontamos al 100% si después desarrollamos el proyecto contigo. El desarrollo se presupuesta según su alcance, y al pedirnos presupuesto eliges uno de estos rangos: 2.000 € - 10.000 €, 10.000 € - 30.000 €, 30.000 € - 50.000 € o más de 50.000 €.
 
 No publicamos una tarifa cerrada por tipo de proyecto porque dos encargos con el mismo nombre pueden pedir un trabajo muy distinto. Un chatbot que responde preguntas frecuentes en la web tiene poco que ver con uno que además consulta tu ERP y atiende por WhatsApp.
@@ -31381,6 +31679,8 @@ Si contratas el proyecto, el diagnóstico detallado lleva de 2 a 3 semanas y el 
         lang: "en",
         translationSlug: "cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
         content: `
+**Related guide:** if you are just starting, read [AI for Small Business in 2027: A Getting-Started Guide](/en/blog/ai-for-small-business-2027-getting-started-guide) first.
+
 At IA4PYMES the first step is an initial consultation that costs 299 € + VAT (361.79 € in total), and we deduct all of it if we then build the project with you. Development is quoted according to its scope, and when you ask for a quote you choose one of these budget ranges: 2,000 € - 10,000 €, 10,000 € - 30,000 €, 30,000 € - 50,000 € or more than 50,000 €.
 
 We don't publish a fixed price per type of project because two jobs with the same name can require very different work. A chatbot that answers common questions on your website has little in common with one that also queries your ERP and replies on WhatsApp.
