@@ -18,6 +18,242 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: agentes de IA para pymes 2027 (16 DICIEMBRE 2026)
+    {
+        slug: "agentes-ia-para-pymes-2027-que-hacen-cuanto-cuestan",
+        title: "Agentes de IA para pymes en 2027: qué hacen y cuánto cuestan",
+        description: "Agentes de IA para pymes: qué pueden hacer Gemini, ChatGPT dots y Claude Cowork, precios, riesgos, datos, cómo probarlos y cuándo no los necesitas.",
+        date: "2026-12-16",
+        author: "IA4PYMES",
+        readingTime: "8 min",
+        category: "Estrategia",
+        image: "/images/agentes_ia_pymes_2027_es.jpg",
+        lang: "es",
+        translationSlug: "ai-agents-for-small-business-2027-what-they-do-cost",
+        content: `
+Un agente de IA es un asistente que, además de responder, hace cosas: lee un correo, busca el dato en tu hoja de cálculo, prepara la respuesta y, si le das permiso, la envía. En diciembre de 2026 ya hay agentes incluidos en planes que muchas pymes pueden contratar desde unos 22 euros al mes. Esta guía explica qué hacen, cuánto cuestan, qué riesgos tienen y cuándo te basta con algo más sencillo.
+
+## Qué diferencia a un agente de un chat
+
+En un chat preguntas y recibes un texto que luego usas tú. A un agente le encargas un objetivo y ejecuta los pasos en tus aplicaciones: puede conectarse al correo, el calendario, los documentos o el CRM, trabajar durante un rato y repetir la tarea cada día.
+
+Ejemplos habituales en una pyme:
+
+- revisar el correo de pedidos cada mañana y apuntarlos en una hoja,
+- preparar el borrador de un presupuesto a partir de una solicitud y de tu tarifa,
+- cruzar facturas con albaranes y señalar las que no cuadran,
+- reunir los datos de la semana y redactar el informe del lunes.
+
+## Qué agentes puedes contratar hoy
+
+| Agente | Dónde está disponible | Desde, al mes |
+| :--- | :--- | :--- |
+| [Gemini agent](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent) | Google Workspace Business y planes Team de Gemini, con despliegue gradual | Team Standard, 20 $ por puesto con pago anual |
+| [Dots de ChatGPT](https://9to5google.com/2026/12/02/openai-expands-chatgpt-dots-to-europe-as-new-capabilities-arrive/) | Plus, Pro y Business, en España desde el 2 de diciembre | Plus, 23 € |
+| [Claude Cowork](https://claude.com/product/cowork) | Planes de pago de Claude | Pro, 21,78 € |
+
+Los precios son los que se mostraban en España entre el 12 y el 16 de diciembre de 2026. Cada plan tiene límites de uso, y las tareas largas los consumen antes que una conversación.
+
+### Gemini agent
+
+Google lo [abrió a empresas de todo el mundo el 9 de diciembre](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/). Trabaja dentro de Gmail, Drive y el resto de Workspace y se conecta con herramientas como Microsoft 365, Slack o Salesforce. Deja los correos como borrador para que los apruebes. El administrador puede añadir modelos de Claude, y los de OpenAI están en versión preliminar.
+
+Las cuentas personales de Google quedan fuera de este lanzamiento, y a los clientes actuales de Workspace les llega por fases. Si todavía no lo ves, puede ser por eso.
+
+### Dots de ChatGPT
+
+Son asistentes que actúan con las aplicaciones que conectes y pueden investigar en segundo plano mientras haces otra cosa. Según [las preguntas frecuentes de OpenAI](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs), lo más delicado, como mover dinero o cambiar una contraseña, lo tienes que hacer tú. Borrar datos de forma permanente o instalar programas requiere tu aprobación cada vez, y algunas acciones, como mensajes recurrentes, se pueden autorizar por adelantado.
+
+### Claude Cowork
+
+Trabaja con las carpetas y herramientas que le indiques, por ejemplo para conciliar hojas de cálculo o hacer una primera revisión de un contrato. Permite programar tareas que se ejecutan en la nube aunque tengas el ordenador apagado. Puedes elegir que te pida permiso en cada paso, que un control automático revise las acciones o que no pregunte. [Anthropic recomienda la aprobación manual](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) para trabajo sensible y herramientas nuevas.
+
+## Los riesgos, antes de conectar nada
+
+Un agente lee correos, páginas web y documentos que escribe gente de fuera. Alguien puede esconder ahí instrucciones para que haga algo que tú no le has pedido. Se llama inyección de instrucciones, y tanto [OpenAI](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs) como [Anthropic](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) advierten de que sus protecciones reducen el riesgo sin eliminarlo. También puede equivocarse, y algunas acciones no se pueden deshacer.
+
+Para probarlo con cuidado:
+
+- Conecta solo lo que la tarea necesite. Si es para pedidos, no le des acceso a las nóminas.
+- Deja los pagos, los borrados y los envíos a clientes con aprobación manual.
+- Dale una carpeta de trabajo con copias, no con los originales.
+- Revisa cada semana lo que hacen las tareas programadas y apaga las que no uses.
+
+## Qué pasa con tus datos
+
+Usa un plan de empresa si el agente va a ver datos de clientes o empleados. Google [indica que no entrena sus modelos base](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace) con tu contenido sin permiso expreso, y OpenAI no entrena por defecto con los datos de Business. En los planes personales de ChatGPT depende de tus ajustes. El contrato, el RGPD y decidir qué datos ve el agente siguen siendo cosa tuya. Lo tratamos en la [guía sobre datos de clientes y RGPD](/blog/es-legal-subir-datos-clientes-chatgpt-guia-rgpd-pymes).
+
+Si el agente habla con tus clientes, el Reglamento europeo de IA exige que sepan que están hablando con una IA.
+
+## Cuándo no necesitas un agente
+
+- Si el paso es siempre igual y los datos llegan ordenados, una automatización con reglas es más barata y predecible.
+- Si tu programa de facturación o tu CRM ya hace la tarea, actívala ahí.
+- Si solo redactas o resumes de vez en cuando, un chat es suficiente.
+- Si nadie sabe explicar cómo se hace la tarea, ordénala primero. Lo contamos en la [guía para empezar con IA en una pyme](/blog/ia-para-pymes-2027-guia-para-empezar).
+
+Un agente compensa cuando la tarea tiene varios pasos, cambia algo de un caso a otro y se puede comprobar el resultado.
+
+## Cómo probarlo en dos semanas
+
+1. Elige una tarea con poco riesgo, por ejemplo preparar borradores que alguien revisará.
+2. Escribe las instrucciones como se las darías a una persona nueva: qué hacer, con qué datos, qué no tocar y cuándo preguntar.
+3. Pruébalo con veinte casos antiguos cuyo resultado ya conoces.
+4. Úsalo con aprobación manual y apunta los errores y el tiempo que ahorra.
+
+Si acierta los casos antiguos y revisar lleva menos que hacer la tarea, amplía. Si no, ajusta las instrucciones o descártalo.
+
+## Cuándo merece la pena un agente a medida
+
+Los agentes de suscripción cubren el trabajo de oficina general. Hace falta desarrollar cuando hay que conectar con un ERP propio o antiguo, atender clientes en tu web o por teléfono, procesar mucho volumen, controlar exactamente qué puede hacer el agente o mantener los datos en tus servidores, incluso con modelos abiertos.
+
+En IA4PYMES diseñamos [agentes de IA para empresas](/agentes-ia-empresas). Si no tienes claro qué caso es el tuyo, puedes reservar una **[consultoría de diagnóstico](/#consultoria)** de 60 minutos, por 299 € más IVA: revisamos la tarea y te decimos si te basta con una suscripción.
+
+---
+
+## Preguntas frecuentes
+
+### ¿Qué es un agente de IA para una empresa?
+
+Un programa que usa un modelo de IA para completar una tarea de varios pasos en tus aplicaciones, con los permisos que tú le des.
+
+### ¿Cuánto cuesta un agente de IA para una pyme?
+
+Los incluidos en suscripciones empiezan en unos 22 o 23 euros al mes por persona en Claude Pro y ChatGPT Plus, y en 20 dólares por puesto en Gemini Team Standard con pago anual. Un agente a medida depende de las integraciones y del volumen.
+
+### ¿Puede un agente enviar correos o hacer pagos sin permiso?
+
+Depende de la herramienta y de cómo la configures. Deja en aprobación manual todo lo que salga de la empresa o mueva dinero.
+
+### ¿Son seguros los agentes de IA?
+
+Tienen protecciones, pero sus propios fabricantes reconocen que una instrucción escondida en un correo o una web puede engañarlos. Limita sus accesos y revisa lo que hacen.
+
+### ¿Sustituye un agente a una persona?
+
+Asume pasos de una tarea. Alguien sigue teniendo que dar las instrucciones, revisar los resultados y decidir en los casos raros.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: AI agents for small business 2027 (DECEMBER 16 2026)
+    {
+        slug: "ai-agents-for-small-business-2027-what-they-do-cost",
+        title: "AI Agents for Small Business in 2027: What They Do and Cost",
+        description: "AI agents for small business: what Gemini, ChatGPT dots and Claude Cowork can do, prices, risks, data, how to test them and when you do not need one.",
+        date: "2026-12-16",
+        author: "IA4PYMES",
+        readingTime: "8 min",
+        category: "Strategy",
+        image: "/images/agentes_ia_pymes_2027_en.jpg",
+        lang: "en",
+        translationSlug: "agentes-ia-para-pymes-2027-que-hacen-cuanto-cuestan",
+        content: `
+An AI agent is an assistant that does things as well as answering: it reads an email, looks up the figure in your spreadsheet, drafts the reply and, if you allow it, sends it. In December 2026 there are agents included in plans a small business can buy from around €22 a month. This guide covers what they do, what they cost, their risks and when something simpler is enough.
+
+## How an agent differs from a chat
+
+In a chat you ask and get text that you then use yourself. You give an agent a goal and it carries out the steps in your apps: it can connect to your email, calendar, documents or CRM, work for a while and repeat the task every day.
+
+Common examples in a small business:
+
+- check the orders inbox each morning and log the orders in a sheet,
+- draft a quote from a customer request and your price list,
+- match invoices against delivery notes and flag the ones that do not agree,
+- collect the week's figures and write Monday's report.
+
+## Which agents you can buy today
+
+| Agent | Where it is available | From, per month |
+| :--- | :--- | :--- |
+| [Gemini agent](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent) | Google Workspace Business and Gemini Team plans, rolling out gradually | Team Standard, $20 per seat billed yearly |
+| [ChatGPT dots](https://9to5google.com/2026/12/02/openai-expands-chatgpt-dots-to-europe-as-new-capabilities-arrive/) | Plus, Pro and Business, in the EEA since December 2 | Plus, €23 |
+| [Claude Cowork](https://claude.com/product/cowork) | Paid Claude plans | Pro, €21.78 |
+
+These are the prices shown in Spain between December 12 and 16, 2026. Every plan has usage limits, and long tasks use them up faster than a conversation.
+
+### Gemini agent
+
+Google [opened it to businesses worldwide on December 9](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/). It works inside Gmail, Drive and the rest of Workspace and connects to tools such as Microsoft 365, Slack or Salesforce. It leaves emails as drafts for you to approve. Admins can add Claude models, and OpenAI models are in preview.
+
+Personal Google accounts are left out of this launch, and existing Workspace customers get it in phases. If you do not see it yet, that may be why.
+
+### ChatGPT dots
+
+These are assistants that act through the apps you connect and can research in the background while you do something else. According to [OpenAI's FAQ](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs), you have to take over for the most sensitive things, such as moving money or changing a password. Permanently deleting data or installing software needs your approval each time, and some actions, such as recurring messages, can be approved in advance.
+
+### Claude Cowork
+
+It works with the folders and tools you point it to, for example to reconcile spreadsheets or do a first pass on a contract. You can schedule tasks that run in the cloud even with your computer off. You choose whether it asks before each step, whether an automatic check reviews actions or whether it does not ask. [Anthropic recommends manual approval](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) for sensitive work and new tools.
+
+## The risks, before you connect anything
+
+An agent reads emails, web pages and documents written by outsiders. Someone can hide instructions there to make it do something you never asked for. This is called prompt injection, and both [OpenAI](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs) and [Anthropic](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) warn that their protections reduce the risk without removing it. It can also make mistakes, and some actions cannot be undone.
+
+To try it carefully:
+
+- Connect only what the task needs. If it handles orders, do not give it the payroll.
+- Keep payments, deletions and messages to customers on manual approval.
+- Give it a working folder with copies, not originals.
+- Check every week what scheduled tasks are doing and switch off the ones you do not use.
+
+## What happens to your data
+
+Use a business plan if the agent will see customer or employee data. Google [says it does not train its foundation models](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace) on your content without explicit permission, and OpenAI does not train on Business data by default. On personal ChatGPT plans it depends on your settings. The contract, GDPR and deciding what the agent sees remain your job. We cover it in the [guide to customer data and GDPR](/en/blog/is-it-legal-to-upload-client-data-to-chatgpt-gdpr-guide).
+
+If the agent talks to your customers, the EU AI Act requires that they know they are talking to an AI.
+
+## When you do not need an agent
+
+- If the step is always the same and the data arrives in order, rule-based automation is cheaper and more predictable.
+- If your invoicing software or CRM already does the task, turn it on there.
+- If you only write or summarize now and then, a chat is enough.
+- If nobody can explain how the task is done, sort that out first. We explain how in the [getting-started guide to AI for small business](/en/blog/ai-for-small-business-2027-getting-started-guide).
+
+An agent pays off when the task has several steps, varies from one case to the next and has a result you can check.
+
+## How to test one in two weeks
+
+1. Pick a low-risk task, such as preparing drafts that someone will review.
+2. Write the instructions as you would for a new hire: what to do, with which data, what not to touch and when to ask.
+3. Try it on twenty old cases whose outcome you already know.
+4. Use it with manual approval and note the errors and the time saved.
+
+If it gets the old cases right and reviewing takes less time than doing the task, expand. If not, adjust the instructions or drop it.
+
+## When a custom agent is worth it
+
+Subscription agents cover general office work. You need development when you have to connect to your own or an old ERP, serve customers on your website or by phone, process large volumes, control exactly what the agent can do or keep the data on your own servers, including with open models.
+
+At IA4PYMES we build [AI agents for businesses](/en/ai-agents-for-business). If you are not sure which case is yours, you can book a 60-minute **[diagnostic consultation](/en#consultoria)** for €299 plus VAT: we review the task and tell you whether a subscription is enough.
+
+---
+
+## Frequently asked questions
+
+### What is an AI agent for a business?
+
+A program that uses an AI model to complete a multi-step task in your apps, with the permissions you give it.
+
+### How much does an AI agent cost for a small business?
+
+The ones included in subscriptions start at around €22 to €23 a month per person on Claude Pro and ChatGPT Plus, and at $20 per seat on Gemini Team Standard billed yearly. A custom agent depends on integrations and volume.
+
+### Can an agent send emails or make payments without permission?
+
+It depends on the tool and how you set it up. Keep anything that leaves the company or moves money on manual approval.
+
+### Are AI agents safe?
+
+They have protections, but their makers acknowledge that an instruction hidden in an email or web page can trick them. Limit what they can access and review what they do.
+
+### Does an agent replace a person?
+
+It takes over steps of a task. Someone still has to give the instructions, check the results and decide the unusual cases.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: IA para pymes en 2027, guía (12 DICIEMBRE 2026)
     {
         slug: "ia-para-pymes-2027-guia-para-empezar",
@@ -31,6 +267,8 @@ export const blogPosts: BlogPost[] = [
         lang: "es",
         translationSlug: "ai-for-small-business-2027-getting-started-guide",
         content: `
+**Siguiente lectura:** [Agentes de IA para pymes en 2027: qué hacen y cuánto cuestan](/blog/agentes-ia-para-pymes-2027-que-hacen-cuanto-cuestan).
+
 Para empezar con IA en una pyme no hace falta elegir primero un modelo ni una herramienta. Hace falta elegir una tarea que te quite tiempo, tener claro cómo se hace hoy y probar la solución más sencilla que la resuelva. Esta guía sigue ese orden.
 
 Según el [Banco de España](https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/26/Fich/do2624.pdf), en el primer trimestre de 2026 usaba IA entre el 30% y el 35% de las pymes, aproximadamente el doble que en 2024. En las grandes empresas la cifra rondaba el 70%.
@@ -175,6 +413,8 @@ Según el Banco de España, entre el 30% y el 35% en el primer trimestre de 2026
         lang: "en",
         translationSlug: "ia-para-pymes-2027-guia-para-empezar",
         content: `
+**Read next:** [AI Agents for Small Business in 2027](/en/blog/ai-agents-for-small-business-2027-what-they-do-cost).
+
 To start using AI in a small business you do not need to pick a model or a tool first. You need to pick a task that eats your time, be clear about how it is done today and try the simplest thing that solves it. This guide follows that order.
 
 According to the [Bank of Spain](https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/26/Fich/do2624.pdf), in the first quarter of 2026 between 30% and 35% of Spanish SMEs used AI, about twice as many as in 2024. Among large companies the figure was around 70%.
