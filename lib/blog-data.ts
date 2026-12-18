@@ -18,6 +18,232 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: Mistral 5 Nano y Flash (18 DICIEMBRE 2026)
+    {
+        slug: "mistral-5-nano-flash-modelos-abiertos-pymes-que-dicen-fichas-oficiales",
+        title: "Mistral 5 Nano y Flash: modelos abiertos para pymes, lo que dicen las fichas oficiales",
+        description: "Mistral 5 Nano y Flash: parámetros, licencia, precios de la API, benchmarks y qué comprobar antes de usarlos en una pyme, según las fichas oficiales.",
+        date: "2026-12-18",
+        author: "IA4PYMES",
+        readingTime: "7 min",
+        category: "Modelos IA",
+        image: "/images/mistral_5_nano_flash_pymes_es.jpg",
+        lang: "es",
+        translationSlug: "mistral-5-nano-flash-open-weight-models-smes-what-official-cards-say",
+        content: `
+Mistral publicó el 17 de diciembre de 2026 dos modelos de pesos abiertos, Mistral 5 Flash y Mistral 5 Nano, en versión preliminar. Se pueden descargar de Hugging Face, usar por API y probar en OpenRouter. Este artículo recoge lo que dicen sus fichas oficiales, qué permite la licencia y qué conviene comprobar antes de plantearlos en una pyme.
+
+## Qué son Mistral 5 Flash y Mistral 5 Nano
+
+| | Mistral 5 Flash | Mistral 5 Nano |
+| :--- | :--- | :--- |
+| Parámetros totales | 422.100 millones | 95.200 millones |
+| Parámetros activos | 24.100 millones | 6.700 millones |
+| Contexto | 1 millón de tokens | 1 millón de tokens |
+| Entrada y salida | Texto e imagen, salida en texto | Texto e imagen, salida en texto |
+| Hardware indicado | 8 H100, 4 H200, 2 B200 o 2 B300 | 1 H100 o 1 H200 |
+| Precio de la API, por millón de tokens (entrada / salida) | 0,21 $ / 0,60 $ | 0,105 $ / 0,30 $ |
+
+Los dos son modelos de mezcla de expertos. Aunque sumen cientos de miles de millones de parámetros, en cada palabra solo trabaja una parte, y por eso cuestan menos de ejecutar que un modelo denso del mismo tamaño. Admiten tres niveles de razonamiento (bajo, alto y máximo). Mistral los llama "preview" y anuncia mejoras próximas. Según [Trending Topics](https://www.trendingtopics.eu/mistral-5-nvidia-china-open-weight-models/), los entrenó junto con Nvidia.
+
+Los pesos están en las fichas de [Flash](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) y [Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) en Hugging Face, donde el nombre del repositorio incluye "NemoChonk", el nombre interno de la familia.
+
+## Qué dicen los benchmarks
+
+Las fichas de Mistral citan el Artificial Analysis Intelligence Index, y atribuyen las mediciones a Artificial Analysis:
+
+- Flash obtiene 40,4 puntos. DeepSeek V4.1 Flash 1214 obtiene 40,6 y GLM-5.3, 31,3.
+- Nano obtiene 35,7. Inkling 2 Small obtiene 30,7 y Qwen4 35B A3B, 24,7.
+
+En el índice de agentes de programación, Flash saca 43,1 y DeepSeek V4.1 Flash, 49,0. Flash queda al nivel de DeepSeek en el índice general y por debajo en programación.
+
+Son cifras que publica el propio fabricante, y la prueba que cuenta es la tuya con tus documentos. Nano tiene casi el triple de parámetros totales que Qwen4 35B A3B, así que esa comparación no es entre modelos del mismo tamaño.
+
+## La licencia
+
+Se llama Mistral 5 Ecosystem Open-Weight License y es una variante de la licencia MIT. Permite el uso comercial. Hay dos casos en los que necesitas un acuerdo aparte con Mistral:
+
+- Ofreces a terceros acceso al modelo para que controlen las entradas, los parámetros o el entrenamiento, es decir, vendes modelo como servicio.
+- Tu empresa y sus filiales facturan más de 1.000 millones de dólares en cualquier periodo de 12 meses.
+
+Un producto para tus clientes que lleve la capacidad integrada queda fuera de la definición de modelo como servicio. Una pyme que use el modelo en sus procesos o lo incorpore a su software no entra en ninguno de los dos casos. Si dudas, lee el [texto de la licencia](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md), que es corto, antes de basar un producto en él.
+
+## Un dato que falta: el español
+
+Las fichas dicen que los modelos admiten 49 idiomas, pero no los enumeran, y el español no aparece nombrado en ninguna página oficial que hemos revisado. La ficha de Flash avisa de que puede rendir peor en idiomas fuera de su lista. Antes de ponerlos a hablar con clientes, pruébalos con correos, albaranes y consultas reales de tu negocio.
+
+## Cuánto costaría usarlos
+
+Con las tarifas de lista de la API de Mistral, procesar 1.000 documentos con 2.000 tokens de entrada y 500 de salida cada uno (2 millones de tokens de entrada y 0,5 millones de salida en total) cuesta unos 0,72 $ con Flash y unos 0,36 $ con Nano. Es un cálculo nuestro, sin descuentos ni impuestos.
+
+Alojarlos tú es otra cuenta. Nano pide una GPU de centro de datos (una H100 o una H200) y Flash entre dos y ocho. No caben en un portátil ni en un PC de oficina. Para ejecutar un modelo en un portátil la opción realista son modelos mucho más pequeños, como los de nuestra [guía de instalación en local](/blog/qwen4-35b-a3b-modelo-abierto-benchmarks-instalar-local-guia-pymes).
+
+## Qué pasa con los datos
+
+Si usas la API, Mistral es un proveedor más y te toca revisar su contrato, dónde se procesan los datos y qué hace con ellos. Con los pesos descargados en tus propios servidores, o en los de un proveedor que elijas, los datos no salen de ahí. Para los datos personales de clientes y empleados, tienes la [guía sobre RGPD y herramientas de IA](/blog/es-legal-subir-datos-clientes-chatgpt-guia-rgpd-pymes).
+
+## Límites que reconocen sus fichas
+
+- Es una versión preliminar y Mistral anuncia mejoras.
+- Pueden inventar datos, y no están pensados para diagnóstico médico ni asesoramiento legal.
+- Son sensibles a cómo se redacta la petición.
+- Las pruebas de seguridad externas siguen en curso.
+
+## Cómo probarlos sin complicarte
+
+1. Elige una tarea con resultado verificable, por ejemplo clasificar correos o extraer datos de facturas.
+2. Reúne veinte casos antiguos cuya respuesta correcta ya conoces.
+3. Lanza los mismos casos contra Nano, contra Flash y contra el modelo que usas hoy.
+4. Compara aciertos, tiempo y coste, y mira en especial los fallos en español.
+
+Si Nano acierta lo suficiente, te quedas con el más barato. Si dudas entre usar un modelo grande o uno pequeño para cada tarea, el artículo sobre [repartir tareas entre modelos](/blog/repartir-tareas-entre-modelos-ia-enrutado-reducir-factura-pymes) explica cómo decidirlo.
+
+## Cuándo te interesan y cuándo no
+
+Te interesan si procesas mucho volumen y el precio por token pesa, si quieres que los datos se queden en tus servidores o si necesitas poder cambiar de proveedor sin rehacer el sistema. Con un uso ligero de IA, una suscripción de las que repasamos en la [guía para empezar con IA en una pyme](/blog/ia-para-pymes-2027-guia-para-empezar) te sale mejor.
+
+En IA4PYMES montamos sistemas con modelos abiertos y con modelos de pago. Si quieres saber cuál encaja con tu caso, puedes reservar una **[consultoría de diagnóstico](/#consultoria)** de 60 minutos, por 299 € más IVA.
+
+---
+
+## Preguntas frecuentes
+
+### ¿Qué son Mistral 5 Nano y Mistral 5 Flash?
+
+Dos modelos de IA de pesos abiertos que Mistral publicó en versión preliminar el 17 de diciembre de 2026. Nano tiene 95.200 millones de parámetros y Flash, 422.100 millones. Ambos admiten texto e imagen y un contexto de un millón de tokens.
+
+### ¿Se pueden usar gratis en una empresa?
+
+Descargar los pesos no tiene coste y la licencia permite el uso comercial. Necesitas un acuerdo con Mistral si ofreces el modelo como servicio a terceros o si tu grupo factura más de 1.000 millones de dólares al año. Ejecutarlos requiere hardware o pagar a un proveedor.
+
+### ¿Funcionan bien en español?
+
+Las fichas oficiales mencionan 49 idiomas pero no los listan, y no confirman el español. Pruébalos con tus propios textos antes de usarlos con clientes.
+
+### ¿Puedo ejecutarlos en un portátil?
+
+No. Nano necesita una GPU de centro de datos como una H100 y Flash necesita entre dos y ocho.
+
+### ¿Cuánto cuesta la API?
+
+Flash cuesta 0,21 $ por millón de tokens de entrada y 0,60 $ por millón de salida. Nano cuesta la mitad: 0,105 $ y 0,30 $.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: Mistral 5 Nano and Flash (DECEMBER 18 2026)
+    {
+        slug: "mistral-5-nano-flash-open-weight-models-smes-what-official-cards-say",
+        title: "Mistral 5 Nano and Flash: Open-Weight Models for SMEs, What the Official Cards Say",
+        description: "Mistral 5 Nano and Flash: parameters, license, API prices, benchmarks and what to check before using them in a small business, based on the official cards.",
+        date: "2026-12-18",
+        author: "IA4PYMES",
+        readingTime: "7 min",
+        category: "AI Models",
+        image: "/images/mistral_5_nano_flash_pymes_en.jpg",
+        lang: "en",
+        translationSlug: "mistral-5-nano-flash-modelos-abiertos-pymes-que-dicen-fichas-oficiales",
+        content: `
+Mistral released two open-weight models on 17 December 2026, Mistral 5 Flash and Mistral 5 Nano, as previews. You can download them from Hugging Face, use them through the API and try them on OpenRouter. This article covers what their official model cards say, what the license allows and what to check before considering them for a small business.
+
+## What Mistral 5 Flash and Mistral 5 Nano are
+
+| | Mistral 5 Flash | Mistral 5 Nano |
+| :--- | :--- | :--- |
+| Total parameters | 422.1 billion | 95.2 billion |
+| Active parameters | 24.1 billion | 6.7 billion |
+| Context | 1 million tokens | 1 million tokens |
+| Input and output | Text and image in, text out | Text and image in, text out |
+| Recommended hardware | 8 H100, 4 H200, 2 B200 or 2 B300 | 1 H100 or 1 H200 |
+| API price per million tokens (input / output) | $0.21 / $0.60 | $0.105 / $0.30 |
+
+Both are mixture-of-experts models. Even with hundreds of billions of parameters in total, only a part of them works on each token, which makes them cheaper to run than a dense model of the same size. They offer three reasoning levels (low, high and max). Mistral calls them "preview" and says improvements are coming. According to [Trending Topics](https://www.trendingtopics.eu/mistral-5-nvidia-china-open-weight-models/), they were trained together with Nvidia.
+
+The weights are on the Hugging Face pages for [Flash](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) and [Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview), where the repository name includes "NemoChonk", the family's internal name.
+
+## What the benchmarks say
+
+Mistral's model cards cite the Artificial Analysis Intelligence Index and credit the measurements to Artificial Analysis:
+
+- Flash scores 40.4. DeepSeek V4.1 Flash 1214 scores 40.6 and GLM-5.3 scores 31.3.
+- Nano scores 35.7. Inkling 2 Small scores 30.7 and Qwen4 35B A3B scores 24.7.
+
+On the coding agent index, Flash scores 43.1 and DeepSeek V4.1 Flash scores 49.0. Flash matches DeepSeek on the general index and trails it on coding.
+
+These are figures from the vendor itself, and the test that counts is yours, with your own documents. Nano has almost three times the total parameters of Qwen4 35B A3B, so that comparison is not between models of the same size. If you are interested in running Qwen4 locally, see our [installation guide](/en/blog/qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes).
+
+## The license
+
+It is called the Mistral 5 Ecosystem Open-Weight License and is a variant of the MIT license. It allows commercial use. In two cases you need a separate agreement with Mistral:
+
+- You give third parties access to the model so that they control the inputs, the parameters or the training, in other words you sell the model as a service.
+- Your company and its affiliates earn more than USD 1 billion in any 12-month period.
+
+A product for your customers with the capability built in falls outside the definition of model as a service. A small business that uses the model in its processes or builds it into its software meets neither condition. If you are unsure, read the [license text](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md), which is short, before building a product on it.
+
+## A missing detail: Spanish
+
+The cards say the models support 49 languages but do not list them, and Spanish is not named on any official page we reviewed. The Flash card warns that it may perform worse on languages outside its list. Before putting them in front of customers who write in Spanish or any other language, test them with real emails, delivery notes and queries from your business.
+
+## What using them would cost
+
+At Mistral's list API prices, processing 1,000 documents with 2,000 input tokens and 500 output tokens each (2 million input tokens and 0.5 million output tokens in total) costs about $0.72 with Flash and about $0.36 with Nano. This is our own calculation, without discounts or taxes.
+
+Hosting them yourself is a different calculation. Nano needs a data center GPU (an H100 or an H200) and Flash needs between two and eight. They do not fit on a laptop or an office PC. To run a model on a laptop, the realistic option is much smaller models, like those in our [local installation guide](/en/blog/qwen4-35b-a3b-open-weights-benchmarks-run-locally-guide-smes).
+
+## What happens to your data
+
+If you use the API, Mistral is one more provider and you need to review its contract, where the data is processed and what it does with it. With the weights downloaded to your own servers, or to those of a provider you choose, the data stays there. For personal data of customers and employees, see our [guide to GDPR and AI tools](/en/blog/is-it-legal-to-upload-client-data-to-chatgpt-gdpr-guide).
+
+## Limits the cards acknowledge
+
+- It is a preview release and Mistral announces improvements.
+- They can make up facts, and they are not designed for medical diagnosis or legal advice.
+- They are sensitive to how the request is worded.
+- External safety testing is still ongoing.
+
+## How to test them without overcomplicating it
+
+1. Pick a task with a verifiable result, such as sorting emails or extracting data from invoices.
+2. Gather twenty past cases whose correct answer you already know.
+3. Run the same cases through Nano, Flash and the model you use today.
+4. Compare accuracy, time and cost, and look closely at the errors in Spanish or in any other language your customers use.
+
+If Nano gets enough right, keep the cheaper one. If you are unsure whether to use a large or a small model for each task, the article on [routing tasks between models](/en/blog/route-tasks-between-ai-models-cut-bill-smes) explains how to decide.
+
+## When they are worth a look and when not
+
+They are worth a look if you process a high volume and the price per token matters, if you want the data to stay on your servers or if you need to switch provider without rebuilding the system. With light use of AI, one of the subscriptions we compare in the [guide to getting started with AI in a small business](/en/blog/ai-for-small-business-2027-getting-started-guide) works out better.
+
+At IA4PYMES we build systems with open models and with paid models. If you want to know which fits your case, you can book a 60-minute **[diagnostic consultation](/en#consultoria)** for €299 plus VAT.
+
+---
+
+## Frequently asked questions
+
+### What are Mistral 5 Nano and Mistral 5 Flash?
+
+Two open-weight AI models that Mistral released as previews on 17 December 2026. Nano has 95.2 billion parameters and Flash has 422.1 billion. Both accept text and images and have a context of one million tokens.
+
+### Can a company use them for free?
+
+Downloading the weights costs nothing and the license allows commercial use. You need an agreement with Mistral if you offer the model as a service to third parties or if your group earns more than USD 1 billion a year. Running them requires hardware or paying a provider.
+
+### Do they work well in Spanish?
+
+The official cards mention 49 languages but do not list them, and they do not confirm Spanish. Test them with your own texts before using them with customers.
+
+### Can I run them on a laptop?
+
+No. Nano needs a data center GPU such as an H100 and Flash needs between two and eight.
+
+### How much does the API cost?
+
+Flash costs $0.21 per million input tokens and $0.60 per million output tokens. Nano costs half: $0.105 and $0.30.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: agentes de IA para pymes 2027 (16 DICIEMBRE 2026)
     {
         slug: "agentes-ia-para-pymes-2027-que-hacen-cuanto-cuestan",
