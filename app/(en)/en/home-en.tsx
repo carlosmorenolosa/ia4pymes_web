@@ -44,7 +44,7 @@ const FaqSection = dynamic(() => import("@/components/faq-section").then((mod) =
 const ReviewsSection = dynamic(() => import("@/components/reviews-section").then((mod) => mod.ReviewsSection), {
   })
 
-import { ConsultingSection } from "@/components/consulting-section"
+import { BudgetProductSection } from "@/components/budget-product-section"
 import { CompactSteps } from "@/components/compact-steps"
 import { FadeIn } from "@/components/fade-in"
 import { HOME_FAQS } from "@/lib/home-faqs"
@@ -64,14 +64,6 @@ export function HomeEN({ latestArticles }: { latestArticles: React.ReactNode }) 
     if (e) e.preventDefault()
     target.scrollIntoView({ behavior: "smooth", block: "start" })
     window.history.pushState(null, "", `/en#${id}`)
-  }
-  const scrollToConsulting = (e?: React.MouseEvent) => {
-    const target = document.getElementById("consultoria") || document.getElementById("consulting")
-    if (target) {
-      if (e) e.preventDefault()
-      target.scrollIntoView({ behavior: "smooth" })
-      window.history.pushState(null, "", "/en#consultoria")
-    }
   }
 
 
@@ -200,8 +192,8 @@ export function HomeEN({ latestArticles }: { latestArticles: React.ReactNode }) 
           </FadeIn>
         </section>
 
-        {/* Consulting Section */}
-        <ConsultingSection lang="en" />
+        {/* Budget product section */}
+        <BudgetProductSection lang="en" />
 
 
         {/* Process Section */}
@@ -254,12 +246,12 @@ export function HomeEN({ latestArticles }: { latestArticles: React.ReactNode }) 
 
               <div className="mt-12 sm:mt-16 text-center">
                 <Link
-                  href="/en#consultoria"
-                  onClick={scrollToConsulting}
+                  href="/en#contact"
+                  onClick={goToSection("contact")}
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap tracking-tight rounded-lg font-bold transition-all duration-300 text-white bg-blue-600 border-blue-600 hover:bg-blue-700 px-6 sm:px-8 py-3 sm:py-4 text-base group"
-                  aria-label="Book Consultation"
+                  aria-label="Request a quote"
                 >
-                  <span>Book Consultation</span>
+                  <span>Request a quote</span>
                   <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
               </div>
@@ -372,7 +364,6 @@ export function HomeEN({ latestArticles }: { latestArticles: React.ReactNode }) 
                   <li><Link href="/en/ai-agents-for-business" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">AI Agents for Business</Link></li>
                   <li><Link href="/en/custom-software-development-smes" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Custom Software</Link></li>
                   <li><Link href="/en/ai-process-automation" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Process Automation</Link></li>
-                  <li><Link href="/en/ai-consulting-smes" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">AI Consulting</Link></li>
                   <li><Link href="/en/blog" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">News Blog</Link></li>
                 </ul>
               </div>
@@ -385,7 +376,7 @@ export function HomeEN({ latestArticles }: { latestArticles: React.ReactNode }) 
                 <ul className="space-y-4">
                   <li><Link href="/en#what-we-do" onClick={goToSection("what-we-do")} className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">About Us</Link></li>
                   <li><Link href="/en#faq" onClick={goToSection("faq")} className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">FAQ</Link></li>
-                  <li><Link href="/en#consultoria" onClick={scrollToConsulting} className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium cursor-pointer">Book Consultation</Link></li>
+                  <li><Link href="/en#estimates" onClick={goToSection("estimates")} className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium cursor-pointer">AI Estimates</Link></li>
                   <li><Link href="https://newsletter.ia4pymes.tech" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Weekly Newsletter</Link></li>
                 </ul>
               </div>
@@ -458,7 +449,7 @@ export function HomeEN({ latestArticles }: { latestArticles: React.ReactNode }) 
               </p>
               <div className="flex items-center gap-4 md:gap-6 flex-wrap justify-center">
                 <Link href="#contact" className="text-slate-600 hover:text-blue-600 text-xs font-semibold transition-colors">Contact</Link>
-                <Link href="/en#consultoria" onClick={scrollToConsulting} className="text-blue-600 hover:text-blue-700 text-xs font-bold transition-colors cursor-pointer">Book Consultation</Link>
+                <Link href="/en#estimates" onClick={goToSection("estimates")} className="text-blue-600 hover:text-blue-700 text-xs font-bold transition-colors cursor-pointer">AI Estimates</Link>
               </div>
             </div>
           </div>

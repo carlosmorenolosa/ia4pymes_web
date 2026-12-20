@@ -238,8 +238,8 @@ to{top:100%}
 .home-v2 :is(#que-hacemos,#what-we-do)::before{background:radial-gradient(600px 320px at 85% 15%,var(--glow2),transparent 70%),radial-gradient(520px 300px at 10% 80%,var(--glow),transparent 70%)}
 .home-v2 :is(#calculadora,#calculator){background:linear-gradient(160deg,#EEF3FF 0%,#F8F9FF 45%,#FFF4F3 100%)}
 .home-v2 :is(#calculadora,#calculator)::before{background:radial-gradient(520px 360px at 90% 60%,rgba(239,68,68,.12),transparent 70%),radial-gradient(500px 300px at 5% 10%,var(--glow),transparent 70%)}
-.home-v2 #consultoria{background:#fff}
-.home-v2 #consultoria::before{background:radial-gradient(700px 420px at 80% 30%,var(--glow),transparent 70%),radial-gradient(500px 300px at 0% 100%,var(--glow2),transparent 70%)}
+.home-v2 :is(#presupuestos,#estimates){background:#fff}
+.home-v2 :is(#presupuestos,#estimates)::before{background:radial-gradient(700px 420px at 80% 30%,var(--glow),transparent 70%),radial-gradient(500px 300px at 0% 100%,var(--glow2),transparent 70%)}
 .home-v2 :is(#proceso,#process){background:#fff}
 .home-v2 :is(#proceso,#process)::before{background:radial-gradient(600px 400px at 0% 30%,var(--glow2),transparent 70%),radial-gradient(600px 400px at 100% 80%,var(--glow),transparent 70%)}
 .home-v2 :is(#casos-exito,#cases){background:linear-gradient(180deg,#F4F7FF,#EEF2FF)}

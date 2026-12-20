@@ -12,8 +12,8 @@ const i18n = {
     headingHighlight: "IA en PYMES",
     subtitle: "Resolvemos las preguntas más comunes sobre la implementación de Inteligencia Artificial en tu negocio.",
     ctaQuestion: "¿Tienes alguna otra duda?",
-    ctaButton: "Reservar Consultoría",
-    ctaHref: "/#consultoria",
+    ctaButton: "Solicitar presupuesto",
+    ctaHref: "/#contacto",
     faqs: HOME_FAQS.es,
   },
   en: {
@@ -21,8 +21,8 @@ const i18n = {
     headingHighlight: "AI for SMEs",
     subtitle: "We answer the most common questions about implementing Artificial Intelligence in your business.",
     ctaQuestion: "Have any other questions?",
-    ctaButton: "Book Consultation",
-    ctaHref: "/en#consultoria",
+    ctaButton: "Request a quote",
+    ctaHref: "/en#contact",
     faqs: HOME_FAQS.en,
   },
 }
@@ -88,7 +88,7 @@ export function FaqSection({ lang = "es" }: { lang?: "es" | "en" }) {
                     <Link
                         href={t.ctaHref}
                         onClick={(e) => {
-                            const target = document.getElementById("consultoria") || document.getElementById("consulting")
+                            const target = document.getElementById("contacto") || document.getElementById("contact")
                             if (target) {
                                 e.preventDefault()
                                 target.scrollIntoView({ behavior: "smooth" })

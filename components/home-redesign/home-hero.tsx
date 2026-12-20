@@ -15,7 +15,7 @@ const COPY = {
     entity: "es una empresa de desarrollo de software especializada en inteligencia artificial: diseñamos y desarrollamos",
     offer: "software a medida, agentes de IA privados y automatizaciones de procesos",
     audience: "para pequeñas y medianas empresas en España. Calculamos el ROI de tu proyecto antes de escribir la primera línea de código.",
-    primary: { href: "/#consultoria", label: "Reservar consultoría" },
+    primary: { href: "/#contacto", label: "Solicitar presupuesto" },
     secondary: { href: "/#ejemplos", label: "Explorar ejemplos" },
   },
   en: {
@@ -27,7 +27,7 @@ const COPY = {
     entity: "is a software development company specialized in artificial intelligence: we design and build",
     offer: "custom software, private AI agents, and process automation",
     audience: "for small and medium-sized businesses in Spain. We calculate your project's ROI before writing a single line of code.",
-    primary: { href: "/en#consultoria", label: "Book a consultation" },
+    primary: { href: "/en#contact", label: "Request a quote" },
     secondary: { href: "/en#ejemplos", label: "Explore examples" },
   },
 }

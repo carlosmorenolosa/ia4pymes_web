@@ -30,8 +30,8 @@ import {
   SuccessCasesCarousel,
   ContactForm,
   CostCalculator,
-  ConsultingSection,
 } from "@/components/home-dynamic-imports"
+import { BudgetProductSection } from "@/components/budget-product-section"
 
 // SSR habilitado, contenido indexable por Google
 
@@ -168,8 +168,8 @@ export default function Home() {
           </FadeIn>
         </section>
 
-        {/* Consulting Section */}
-        <ConsultingSection />
+        {/* Budget product section */}
+        <BudgetProductSection />
 
 
 
@@ -224,11 +224,11 @@ export default function Home() {
               {/* CTA Button for Success Cases */}
               <div className="mt-12 sm:mt-16 text-center">
                 <AnchorLink
-                  href="/#consultoria"
+                  href="/#contacto"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap tracking-tight rounded-lg font-bold transition-all duration-300 text-white bg-blue-600 border-blue-600 hover:bg-blue-700 px-6 sm:px-8 py-3 sm:py-4 text-base group"
-                  aria-label="Reservar Consultoría"
+                  aria-label="Solicitar presupuesto"
                 >
-                  <span>Reservar Consultoría</span>
+                  <span>Solicitar presupuesto</span>
                   <ArrowRight
                     className="w-4 sm:w-5 h-4 sm:h-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-1"
                     aria-hidden="true"
@@ -355,9 +355,6 @@ export default function Home() {
                     <Link href="/automatizacion-procesos-ia" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Automatización de procesos</Link>
                   </li>
                   <li>
-                    <Link href="/consultoria-ia-pymes" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Consultoría de IA</Link>
-                  </li>
-                  <li>
                     <Link href="/blog" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Blog de Noticias</Link>
                   </li>
                 </ul>
@@ -376,7 +373,7 @@ export default function Home() {
                     <AnchorLink href="#faq" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Preguntas Frecuentes</AnchorLink>
                   </li>
                   <li>
-                    <AnchorLink href="/#consultoria" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Reservar Consultoría</AnchorLink>
+                    <AnchorLink href="/#presupuestos" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Presupuestos con IA</AnchorLink>
                   </li>
                   <li>
                     <AnchorLink href="https://newsletter.ia4pymes.tech" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">Newsletter Semanal</AnchorLink>
@@ -453,7 +450,7 @@ export default function Home() {
               </p>
               <div className="flex items-center gap-4 md:gap-6 flex-wrap justify-center">
                 <Link href="#contacto" className="text-slate-600 hover:text-blue-600 text-xs font-semibold transition-colors">Contacto</Link>
-                <AnchorLink href="/#consultoria" className="text-blue-600 hover:text-blue-700 text-xs font-bold transition-colors">Reservar Consultoría</AnchorLink>
+                <AnchorLink href="/#presupuestos" className="text-blue-600 hover:text-blue-700 text-xs font-bold transition-colors">Presupuestos con IA</AnchorLink>
               </div>
             </div>
           </div>

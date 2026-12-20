@@ -33,7 +33,7 @@ const COPY: Record<
         explore: [
             { href: "/", label: "Sobre nosotros", scrollTop: true },
             { href: "/#faq", label: "Preguntas Frecuentes" },
-            { href: "/#consultoria", label: "Reservar Consultoría" },
+            { href: "/#presupuestos", label: "Presupuestos con IA" },
             { href: "https://newsletter.ia4pymes.tech", label: "Newsletter Semanal" },
         ],
         connectTitle: "Conecta",
@@ -60,7 +60,7 @@ const COPY: Record<
         explore: [
             { href: "/en", label: "About Us", scrollTop: true },
             { href: "/en#faq", label: "FAQ" },
-            { href: "/en#consultoria", label: "Book Consulting" },
+            { href: "/en#estimates", label: "AI Estimates" },
             { href: "https://newsletter.ia4pymes.tech", label: "Weekly Newsletter" },
         ],
         connectTitle: "Connect",

@@ -19,7 +19,7 @@ const i18n = {
     monthly: "Mensual",
     yearlyLabel: "Pérdida Anual Total",
     ctaButton: "Frenar Pérdidas",
-    ctaHref: "/#consultoria",
+    ctaHref: "/#contacto",
     locale: "es-ES",
   },
   en: {
@@ -35,7 +35,7 @@ const i18n = {
     monthly: "Monthly",
     yearlyLabel: "Total Annual Loss",
     ctaButton: "Stop the Losses",
-    ctaHref: "/en#consultoria",
+    ctaHref: "/en#contact",
     locale: "en-US",
   },
 }

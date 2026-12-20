@@ -22,8 +22,4 @@ export const CostCalculator = dynamic(
   () => import("@/components/cost-calculator").then((mod) => mod.CostCalculator)
 )
 
-export const ConsultingSection = dynamic(
-  () => import("@/components/consulting-section").then((mod) => mod.ConsultingSection),
-  { loading: () => <div className="h-[600px] bg-slate-50/50 rounded-3xl animate-pulse" /> }
-)
 

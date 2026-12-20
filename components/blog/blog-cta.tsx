@@ -4,18 +4,18 @@ import { CONSTRUCTION_LANDING } from "@/lib/construction"
 
 const COPY = {
   es: {
-    lead: "Pasa de la teoría a la",
-    highlight: "ejecución",
-    text: "En una sesión de 60 minutos sabrás si tu proyecto es viable, cómo se haría y una estimación de fases y costes. Si en los primeros 15 minutos vemos que la IA no encaja en tu negocio, te devolvemos el 100%. Si desarrollamos el proyecto, te descontamos la sesión.",
-    href: "/#consultoria",
-    label: "Reservar Consultoría",
+    lead: "Presupuestos de obra con",
+    highlight: "tus propios precios",
+    text: "Estamos desarrollando una herramienta para constructoras y empresas de reformas. Subes tus presupuestos anteriores y el desglose de la obra nueva, y te devuelve un borrador con los precios que ya cobraste. Todavía no está abierta: puedes apuntarte a la lista de espera.",
+    href: "https://presupuestos.ia4pymes.tech/#empezar",
+    label: "Apúntate a la lista de espera",
   },
   en: {
-    lead: "From theory to",
-    highlight: "execution",
-    text: "In a 60-minute session you find out whether your project is viable, how it would be done and an estimate of phases and costs. If in the first 15 minutes we see that AI does not fit your business, we refund 100%. If we build the project, we deduct the session.",
-    href: "/en#consultoria",
-    label: "Book Consultation",
+    lead: "Construction estimates with",
+    highlight: "your own prices",
+    text: "We are building a tool for construction and renovation companies. You upload your past estimates and the bill of quantities for a new job, and it returns a draft priced with what you already charged. It is not open yet: you can join the waitlist.",
+    href: "https://presupuestos.ia4pymes.tech/en#empezar",
+    label: "Join the waitlist",
   },
 } as const
 

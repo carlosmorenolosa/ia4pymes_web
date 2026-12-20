@@ -56,10 +56,10 @@ export function HeroES({ splashFinished }: HeroESProps) {
                 className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-start relative z-30"
               >
                 <AnchorLink
-                  href="/#consultoria"
+                  href="/#contacto"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap tracking-tight rounded-lg text-base font-bold transition-all text-white border-blue-600 bg-blue-600 hover:bg-blue-700 px-8 py-4 active:scale-95"
                 >
-                  Diseñar Hoja de Ruta
+                  Solicitar presupuesto
                 </AnchorLink>
                 <AnchorLink
                   href="/#casos-exito"
