@@ -1,7 +1,6 @@
 import Link from "next/link"
-import { ArrowRight, CheckCircle, Check, ShieldCheck, Wallet } from "lucide-react"
+import { ArrowRight, CheckCircle, Check, Wallet } from "lucide-react"
 import { HomeHeader } from "@/components/home-header"
-import { Founders } from "@/components/founders"
 import { CompactSteps } from "@/components/compact-steps"
 import { FadeIn } from "@/components/fade-in"
 import { AnchorLink } from "@/components/anchor-link"
@@ -109,9 +108,6 @@ export function ServicePage({ service }: { service: ServiceContent }) {
             <FadeIn>
               <SectionHeader id="service-what-heading" lead={what.headingLead} highlight={what.headingHighlight} intro={what.intro} />
               <CardGrid cards={what.cards} />
-              {service.id === "ai-consulting" ? (
-                <Founders lang={service.lang} className="max-w-3xl mx-auto mt-12 sm:mt-16 px-4" />
-              ) : null}
             </FadeIn>
           </div>
         </section>
@@ -169,7 +165,7 @@ export function ServicePage({ service }: { service: ServiceContent }) {
           </section>
         ) : null}
 
-        {/* Pricing and timelines: home stat cards + consulting-section guarantee and list styles */}
+        {/* Pricing and timelines: home stat cards and list styles */}
         <section className="py-16 sm:py-24 bg-white relative" aria-labelledby="service-pricing-heading">
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <FadeIn>
@@ -180,7 +176,7 @@ export function ServicePage({ service }: { service: ServiceContent }) {
                 intro={pricing.intro}
               />
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 mb-12 sm:mb-16 max-w-5xl mx-auto px-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 mb-12 sm:mb-16 max-w-3xl mx-auto px-4">
                 {ui.pricing.stats.map((stat) => (
                   <div key={stat.value} className="relative group bg-slate-50 p-8 sm:p-10 rounded-[2.5rem] text-center transition-all duration-500">
                     <div className="text-5xl sm:text-6xl font-black tracking-tighter mb-3 text-slate-900 group-hover:text-blue-600 transition-colors duration-300">
@@ -191,15 +187,7 @@ export function ServicePage({ service }: { service: ServiceContent }) {
                 ))}
               </div>
 
-              <div className="grid lg:grid-cols-2 gap-6 sm:gap-10 max-w-5xl mx-auto px-4 text-center lg:text-left">
-                <div className="flex gap-4 items-start text-center lg:text-left bg-blue-50/50 border-blue-100/60 rounded-2xl p-5">
-                  <ShieldCheck className="w-8 h-8 text-blue-600 shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <h3 className="font-bold text-slate-900 text-base">{ui.pricing.guaranteeTitle}</h3>
-                    <p className="text-slate-600 text-base mt-1 max-w-[70ch]">{ui.pricing.guaranteeText}</p>
-                  </div>
-                </div>
-
+              <div className="max-w-3xl mx-auto px-4 text-center lg:text-left">
                 <div className="bg-slate-50 rounded-[2rem] p-6 sm:p-8 space-y-6">
                   <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2 justify-center lg:justify-start">
                     <Wallet className="w-5 h-5 text-blue-600" aria-hidden="true" />

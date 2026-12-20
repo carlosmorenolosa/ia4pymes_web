@@ -11,12 +11,12 @@ export const HOME_FAQS: Record<"es" | "en", { question: string; answer: string }
     {
       question: "¿Qué servicios de IA para pymes ofrecéis?",
       answer:
-        "Cuatro: desarrollo de software a medida, automatización de procesos con IA, agentes de IA para web, WhatsApp, correo y teléfono, y consultoría de IA. Diseñamos, programamos e integramos cada proyecto.",
+        "Tres: desarrollo de software a medida, automatización de procesos con IA y agentes de IA para web, WhatsApp, correo y teléfono. Diseñamos, programamos e integramos cada proyecto.",
     },
     {
       question: "¿Cuánto cuesta implementar IA en una pyme?",
       answer:
-        "La consultoría inicial cuesta 299 € + IVA y la descontamos al 100% si desarrollamos el proyecto. El desarrollo depende del alcance; al pedir presupuesto eliges entre 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
+        "El desarrollo depende del alcance; al pedir presupuesto eliges entre 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
     },
     {
       question: "¿Con qué programas os integráis?",
@@ -54,12 +54,12 @@ export const HOME_FAQS: Record<"es" | "en", { question: string; answer: string }
     {
       question: "Which AI services for SMEs do you offer?",
       answer:
-        "Four: custom software development, AI process automation, AI agents for web, WhatsApp, email and phone, and AI consulting. We design, code and integrate each project.",
+        "Three: custom software development, AI process automation, and AI agents for web, WhatsApp, email and phone. We design, code and integrate each project.",
     },
     {
       question: "How much does it cost to implement AI in an SME?",
       answer:
-        "The initial consultation costs 299 € + VAT and we deduct all of it if we build the project. Development depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
+        "Development depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
     },
     {
       question: "Which software do you integrate with?",

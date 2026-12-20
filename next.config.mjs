@@ -84,6 +84,23 @@ const nextConfig = {
         permanent: true,
       },
       {
+        // The paid consultation was retired: its pages land on the home and the
+        // article that only sold it lands on the general cost guide.
+        source: '/consultoria-ia-pymes',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/en/ai-consulting-smes',
+        destination: '/en',
+        permanent: true,
+      },
+      {
+        source: '/blog/auditoria-tecnica-ia-empresas-como-implantar-ia',
+        destination: '/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios',
+        permanent: true,
+      },
+      {
         source: '/contacto',
         destination: '/#contacto',
         permanent: true,

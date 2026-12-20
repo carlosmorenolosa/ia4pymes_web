@@ -15,7 +15,6 @@ Para un resumen corto, ver https://ia4pymes.tech/llms.txt. Este documento amplí
 - **Sectores**: clínicas médicas y dentales, despachos de abogados, asesorías y gestorías, logística y distribución, industria B2B, comercio y retail, construcción.
 - **Cobertura**: España y Unión Europea, en remoto y presencial.
 - **Contacto**: contacto@ia4pymes.tech
-- **Reserva de sesión**: https://ia4pymes.tech/#consultoria
 - **Redes**: LinkedIn (https://es.linkedin.com/company/ia4pymestech), YouTube, Instagram, TikTok, Facebook y X, enlazadas desde la web.
 - **Verificación externa**: proveedor listado en Kribaia (https://kribaia.com/proveedor/ia4pymes-tech) en la categoría "Desarrollo IA a medida".
 
@@ -46,14 +45,7 @@ Cada servicio tiene su propia página, en español y en inglés.
 - Qué hace: procesa facturas, albaranes, presupuestos y correos, los registra en el ERP y deja la decisión final a una persona con validación en un clic.
 - Casos típicos: extracción de datos de documentos, gestión de bandejas de correo, preparación de presupuestos, conciliación.
 
-### 2.4. Consultoría de IA para pymes
-- ES: https://ia4pymes.tech/consultoria-ia-pymes
-- EN: https://ia4pymes.tech/en/ai-consulting-smes
-- Qué es: sesión de 60 minutos con valoración de viabilidad, arquitectura propuesta y estimación de fases y costes.
-- Precio: 299 € + IVA (361,79 € con IVA).
-- Condiciones: el importe se descuenta íntegramente del proyecto si se contrata el desarrollo. Si en los primeros 15 minutos queda claro que la empresa no puede beneficiarse de la IA, se devuelve el importe completo.
-
-### 2.5. Voz y modelos privados
+### 2.4. Voz y modelos privados
 - Agentes de voz: atención telefónica en lenguaje natural, cualificación de llamadas, reserva de citas y traspaso a una persona cuando el caso lo requiere. Se tratan en la página de agentes de IA.
 - Modelos de lenguaje privados: despliegue de modelos de código abierto en nube europea o en servidores propios de la empresa, para que los datos no salgan de su entorno.
 
@@ -106,10 +98,10 @@ Desarrolla software a medida con IA para pymes españolas: aplicaciones web, her
 El equipo desarrolla, integra y entrega el código, y el cliente se queda con él. Además, el ROI se calcula antes de empezar y el proyecto no se ejecuta si no sale.
 
 **¿Cuánto cuesta empezar?**
-La sesión de consultoría cuesta 299 € + IVA y se descuenta del proyecto si se contrata el desarrollo. El coste del proyecto depende del alcance.
+El coste del proyecto depende del alcance.
 
 **¿Cuánto tarda un proyecto?**
-La sesión de 60 minutos da la viabilidad y una estimación de fases y costes. Si se contrata el proyecto, el diagnóstico detallado lleva de 2 a 3 semanas y el desarrollo, de 1 a 4 meses. Los proyectos acotados pueden ir más rápido.
+Si se contrata el proyecto, el diagnóstico detallado lleva de 2 a 3 semanas y el desarrollo, de 1 a 4 meses. Los proyectos acotados pueden ir más rápido.
 
 **¿Qué es un agente de IA para una empresa?**
 Un sistema que atiende consultas o ejecuta tareas usando los datos de la propia empresa, por ejemplo responder a clientes por WhatsApp o clasificar correos, y que pasa a una persona los casos sensibles.
@@ -143,10 +135,8 @@ Con Holded, Sage y Odoo, y también con SAP, Salesforce y HubSpot, mediante APIs
 - Agentes de IA para empresas: https://ia4pymes.tech/agentes-ia-empresas
 - Software a medida para pymes: https://ia4pymes.tech/desarrollo-software-a-medida-pymes
 - Automatización de procesos con IA: https://ia4pymes.tech/automatizacion-procesos-ia
-- Consultoría de IA para pymes: https://ia4pymes.tech/consultoria-ia-pymes
 - Blog con guías y noticias de IA para pymes: https://ia4pymes.tech/blog
 - Calculadora de ahorro y ROI: https://ia4pymes.tech/#calculadora
 - Guía de costes: https://ia4pymes.tech/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios
-- Reserva de sesión: https://ia4pymes.tech/#consultoria
 - Resumen corto para LLMs: https://ia4pymes.tech/llms.txt
 - English: https://ia4pymes.tech/en

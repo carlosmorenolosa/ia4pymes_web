@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     "desarrollo de software a medida con inteligencia artificial",
     "desarrollo software ia para pymes",
     "agentes de IA para PYMES",
-    "consultoría inteligencia artificial PYME Madrid Barcelona Valencia",
     "integración agentes IA ERP CRM",
     "automatizar procesos empresa con IA",
     // Long-tail por sector y caso de uso B2B

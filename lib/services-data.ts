@@ -29,12 +29,12 @@ import {
  * component renders any of them with the home page's markup and classes.
  * Adding a service means adding a `ServiceContent` entry here and a thin route.
  *
- * Copy rule: only claims already published on the site (home, FAQ, consulting
- * section, contact form, llms.txt). No new figures.
+ * Copy rule: only claims already published on the site (home, FAQ,
+ * contact form, llms.txt). No new figures.
  */
 
 export type ServiceLang = "es" | "en"
-export type ServiceId = "ai-agents" | "custom-software" | "process-automation" | "ai-consulting"
+export type ServiceId = "ai-agents" | "custom-software" | "process-automation"
 
 export const SITE_URL = "https://ia4pymes.tech"
 
@@ -138,18 +138,13 @@ export const SERVICE_UI = {
     otherServices: "Otros servicios de IA para pymes",
     backHome: "Volver al Inicio",
     backHomeAria: "Volver a la página de inicio",
-    cta: { label: "Reservar Consultoría", href: "/#consultoria" },
+    cta: { label: "Solicitar presupuesto", href: "/#contacto" },
     readArticle: "Leer artículo",
-    offerName: "Consultoría inicial y hoja de ruta de IA",
     pricing: {
       stats: [
-        { value: "299 €", label: "Consultoría inicial + IVA, descontada al 100% si desarrollas con nosotros" },
         { value: "2-3 sem.", label: "Diagnóstico detallado, si contratas el proyecto" },
         { value: "1-4 meses", label: "Desarrollo y puesta en marcha; los proyectos acotados pueden ir más rápido" },
       ],
-      guaranteeTitle: "Garantía de Viabilidad de 15 Minutos",
-      guaranteeText:
-        "Si en los primeros 15 minutos de la videollamada vemos que tu negocio no se puede beneficiar directamente de la IA, cancelamos la sesión y te reembolsamos el 100% del importe.",
       budgetTitle: "Rangos de inversión del proyecto",
       budgetIntro: "Al pedirnos presupuesto eliges uno de estos rangos:",
       budgetRanges: ["2.000 € - 10.000 €", "10.000 € - 30.000 €", "30.000 € - 50.000 €", "Más de 50.000 €"],
@@ -161,18 +156,13 @@ export const SERVICE_UI = {
     otherServices: "Other AI services for SMEs",
     backHome: "Back to Home",
     backHomeAria: "Back to the home page",
-    cta: { label: "Book a Consultation", href: "/en#consultoria" },
+    cta: { label: "Request a quote", href: "/en#contact" },
     readArticle: "Read article",
-    offerName: "Initial AI consultation and roadmap",
     pricing: {
       stats: [
-        { value: "299 €", label: "Initial consultation + VAT, 100% deducted if we build your project" },
         { value: "2-3 wk", label: "Detailed diagnosis, if you hire us for the project" },
         { value: "1-4 mo", label: "Development and deployment; limited scopes can go faster" },
       ],
-      guaranteeTitle: "15-Minute Viability Guarantee",
-      guaranteeText:
-        "If in the first 15 minutes of the video call we see that your business cannot benefit from AI, we cancel the session and refund 100% of the cost.",
       budgetTitle: "Project investment ranges",
       budgetIntro: "When you request a quote, you pick one of these ranges:",
       budgetRanges: ["2,000 € - 10,000 €", "10,000 € - 30,000 €", "30,000 € - 50,000 €", "More than 50,000 €"],
@@ -315,7 +305,7 @@ const aiAgentsEs: ServiceContent = {
     headingLead: "Precio y plazos de un",
     headingHighlight: "agente de IA",
     intro:
-      "El coste depende de los canales, las integraciones y el volumen de consultas. Por eso empezamos con una consultoría que fija el alcance y el retorno esperado antes de presupuestar el desarrollo.",
+      "El coste depende de los canales, las integraciones y el volumen de consultas. Por eso fijamos el alcance y el retorno esperado antes de presupuestar el desarrollo.",
     guide: {
       title: "Guía: cuánto cuesta implementar IA en una pyme",
       href: "/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
@@ -367,7 +357,7 @@ const aiAgentsEs: ServiceContent = {
       {
         question: "¿Cuánto cuesta un agente de IA para una pyme?",
         answer:
-          "Empezamos con una consultoría inicial de 299 € + IVA que te descontamos al 100% si desarrollamos el proyecto. El presupuesto del agente depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
+          "El presupuesto del agente depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
       },
       {
         question: "¿Cuáles son los plazos de entrega?",
@@ -382,10 +372,10 @@ const aiAgentsEs: ServiceContent = {
     ],
   },
   finalCta: {
-    headingLead: "Reserva tu consultoría y",
+    headingLead: "Solicita presupuesto y",
     headingHighlight: "calcula el ROI de tu agente",
     text:
-      "En una sesión de 60 minutos analizamos la viabilidad técnica de tu caso y te entregamos un plan de desarrollo con una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
+      "Cuéntanos tu caso y calculamos el retorno esperado antes de presupuestar el desarrollo.",
   },
 }
 
@@ -517,7 +507,7 @@ const aiAgentsEn: ServiceContent = {
     headingLead: "AI agent",
     headingHighlight: "pricing and timelines",
     intro:
-      "Cost depends on the channels, the integrations and the volume of inquiries. That is why we start with a consultation that sets the scope and the expected return before we quote the build.",
+      "Cost depends on the channels, the integrations and the volume of inquiries. That is why we set the scope and the expected return before we quote the build.",
     guide: {
       title: "Guide: how much it costs to implement AI in an SME",
       href: "/en/blog/how-much-does-it-cost-implement-ai-sme-real-prices",
@@ -569,7 +559,7 @@ const aiAgentsEn: ServiceContent = {
       {
         question: "How much does an AI agent cost for an SME?",
         answer:
-          "We start with a 299 € + VAT initial consultation, which we deduct in full if we build the project. The agent's budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
+          "The agent's budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
       },
       {
         question: "What are the delivery timelines?",
@@ -584,10 +574,10 @@ const aiAgentsEn: ServiceContent = {
     ],
   },
   finalCta: {
-    headingLead: "Book your consultation and",
+    headingLead: "Request a quote and",
     headingHighlight: "calculate your agent's ROI",
     text:
-      "In a 60-minute session we assess the technical feasibility of your case and hand you a development plan with an estimate of phases and costs. You decide whether to build it yourself or have us build it.",
+      "Tell us about your case and we calculate the expected return before quoting the build.",
   },
 }
 
@@ -717,7 +707,7 @@ const customSoftwareEs: ServiceContent = {
     headingLead: "Precio y plazos del",
     headingHighlight: "software a medida",
     intro:
-      "El precio depende de las funcionalidades y de los sistemas que haya que integrar. Empezamos con una consultoría que fija el alcance y el retorno esperado antes de presupuestar el desarrollo.",
+      "El precio depende de las funcionalidades y de los sistemas que haya que integrar. Fijamos el alcance y el retorno esperado antes de presupuestar el desarrollo.",
     guide: {
       title: "Guía: cuánto cuesta implementar IA en una pyme",
       href: "/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
@@ -769,7 +759,7 @@ const customSoftwareEs: ServiceContent = {
       {
         question: "¿Cuánto cuesta un software a medida para una pyme?",
         answer:
-          "Empezamos con una consultoría inicial de 299 € + IVA que te descontamos al 100% si desarrollamos el proyecto. El presupuesto depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
+          "El presupuesto depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
       },
       {
         question: "¿Cuánto se tarda en desarrollarlo?",
@@ -784,10 +774,10 @@ const customSoftwareEs: ServiceContent = {
     ],
   },
   finalCta: {
-    headingLead: "Reserva tu consultoría y",
+    headingLead: "Solicita presupuesto y",
     headingHighlight: "define tu software a medida",
     text:
-      "En una sesión de 60 minutos analizamos la viabilidad técnica del proyecto y te entregamos un plan de desarrollo con una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
+      "Cuéntanos tu caso y calculamos el retorno esperado antes de presupuestar el desarrollo.",
   },
 }
 
@@ -915,7 +905,7 @@ const customSoftwareEn: ServiceContent = {
     headingLead: "Custom software",
     headingHighlight: "pricing and timelines",
     intro:
-      "Price depends on the features and on the systems to integrate. We start with a consultation that sets the scope and the expected return before we quote the build.",
+      "Price depends on the features and on the systems to integrate. We set the scope and the expected return before we quote the build.",
     guide: {
       title: "Guide: how much it costs to implement AI in an SME",
       href: "/en/blog/how-much-does-it-cost-implement-ai-sme-real-prices",
@@ -967,7 +957,7 @@ const customSoftwareEn: ServiceContent = {
       {
         question: "How much does custom software cost for an SME?",
         answer:
-          "We start with a 299 € + VAT initial consultation, which we deduct in full if we build the project. The budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
+          "The budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
       },
       {
         question: "How long does it take to build?",
@@ -982,10 +972,10 @@ const customSoftwareEn: ServiceContent = {
     ],
   },
   finalCta: {
-    headingLead: "Book your consultation and",
+    headingLead: "Request a quote and",
     headingHighlight: "scope your custom software",
     text:
-      "In a 60-minute session we assess the technical feasibility of the project and hand you a development plan with an estimate of phases and costs. You decide whether to build it yourself or have us build it.",
+      "Tell us about your case and we calculate the expected return before quoting the build.",
   },
 }
 
@@ -1119,7 +1109,7 @@ const processAutomationEs: ServiceContent = {
     headingLead: "Precio y plazos de una",
     headingHighlight: "automatización con IA",
     intro:
-      "El coste depende del número de procesos, del volumen de documentos y de los sistemas que haya que conectar. Empezamos con una consultoría que estima el ahorro y fija el alcance antes de presupuestar.",
+      "El coste depende del número de procesos, del volumen de documentos y de los sistemas que haya que conectar. Estimamos el ahorro y fijamos el alcance antes de presupuestar.",
     guide: {
       title: "Guía: cuánto cuesta implementar IA en una pyme",
       href: "/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
@@ -1171,7 +1161,7 @@ const processAutomationEs: ServiceContent = {
       {
         question: "¿Cuánto cuesta automatizar un proceso?",
         answer:
-          "Empezamos con una consultoría inicial de 299 € + IVA que te descontamos al 100% si desarrollamos el proyecto. El presupuesto depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
+          "El presupuesto depende del alcance; al solicitarlo eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
       },
       {
         question: "¿Cuáles son los plazos de entrega?",
@@ -1186,10 +1176,10 @@ const processAutomationEs: ServiceContent = {
     ],
   },
   finalCta: {
-    headingLead: "Reserva tu consultoría y",
+    headingLead: "Solicita presupuesto y",
     headingHighlight: "calcula cuánto ahorras",
     text:
-      "En una sesión de 60 minutos revisamos tus procesos, analizamos la viabilidad técnica y te entregamos un plan con una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
+      "Cuéntanos tu caso y calculamos el retorno esperado antes de presupuestar el desarrollo.",
   },
 }
 
@@ -1321,7 +1311,7 @@ const processAutomationEn: ServiceContent = {
     headingLead: "AI automation",
     headingHighlight: "pricing and timelines",
     intro:
-      "Cost depends on the number of processes, the volume of documents and the systems to connect. We start with a consultation that estimates the savings and sets the scope before we quote.",
+      "Cost depends on the number of processes, the volume of documents and the systems to connect. We estimate the savings and set the scope before we quote.",
     guide: {
       title: "Guide: how much it costs to implement AI in an SME",
       href: "/en/blog/how-much-does-it-cost-implement-ai-sme-real-prices",
@@ -1373,7 +1363,7 @@ const processAutomationEn: ServiceContent = {
       {
         question: "How much does it cost to automate a process?",
         answer:
-          "We start with a 299 € + VAT initial consultation, which we deduct in full if we build the project. The budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
+          "The budget depends on scope; when you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
       },
       {
         question: "What are the delivery timelines?",
@@ -1388,329 +1378,10 @@ const processAutomationEn: ServiceContent = {
     ],
   },
   finalCta: {
-    headingLead: "Book your consultation and",
+    headingLead: "Request a quote and",
     headingHighlight: "calculate your savings",
     text:
-      "In a 60-minute session we review your processes, assess technical feasibility and hand you a plan with an estimate of phases and costs. You decide whether to build it yourself or have us build it.",
-  },
-}
-
-const aiConsultingEs: ServiceContent = {
-  id: "ai-consulting",
-  lang: "es",
-  path: "/consultoria-ia-pymes",
-  alternatePath: "/en/ai-consulting-smes",
-  meta: {
-    title: "Consultoría de IA para PYMES: Sesión de 60 Minutos | IA4PYMES",
-    description:
-      "Consultoría de IA para pymes en 60 minutos: viabilidad, arquitectura y estimación de fases y costes. 299 € + IVA, descontados si desarrollamos el proyecto.",
-    ogTitle: "Consultoría de IA para pymes | IA4PYMES",
-  },
-  name: "Consultoría de IA para pymes",
-  serviceType: "Consultoría de inteligencia artificial",
-  hero: {
-    h1Lead: "Consultoría de inteligencia artificial para pymes,",
-    h1Highlight: "una hoja de ruta en 60 minutos",
-    intro:
-      "Una videollamada de 60 minutos por 299 € + IVA. Analizamos la viabilidad técnica de tu caso, diseñamos la arquitectura y te entregamos un plan de desarrollo con una estimación de fases y costes. Si después desarrollamos el proyecto contigo, te descontamos el 100% de la sesión.",
-    secondaryCta: { label: "¿Es para mi empresa?", href: "#para-quien" },
-  },
-  what: {
-    headingLead: "Qué pasa en la",
-    headingHighlight: "sesión de consultoría",
-    intro:
-      "La sesión tiene tres partes y termina con un plan que puedes ejecutar por tu cuenta o con nosotros.",
-    cards: [
-      {
-        icon: Compass,
-        title: "Arquitectura y viabilidad",
-        description:
-          "Analizamos si tu caso es viable y diseñamos la arquitectura técnica que necesita: servidores, modelos de lenguaje e integraciones de datos.",
-        benefit: "Viabilidad técnica",
-      },
-      {
-        icon: Layers,
-        title: "Componentes y tecnologías",
-        description:
-          "Concretamos qué componentes, APIs y modelos de IA, locales o en la nube, son los más rentables y eficientes para tu caso.",
-        benefit: "Modelos locales o en la nube",
-      },
-      {
-        icon: Route,
-        title: "Estimación y hoja de ruta",
-        description:
-          "Te entregamos un plan de desarrollo con una estimación de fases y costes. Tú decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
-        benefit: "Fases y costes estimados",
-      },
-    ],
-  },
-  useCases: {
-    id: "para-quien",
-    headingLead: "Para quién es",
-    headingHighlight: "esta consultoría",
-    intro:
-      "La sesión está pensada para pymes de España con un problema operativo concreto que quieren saber si la IA lo resuelve y cuánto costaría.",
-    cards: [
-      {
-        icon: Settings,
-        title: "Tienes tareas manuales que se repiten",
-        description:
-          "Facturas, correos, presupuestos o llamadas que ocupan horas de tu equipo. Revisamos si se pueden automatizar y qué retorno tendría hacerlo.",
-      },
-      {
-        icon: Briefcase,
-        title: "Dudas entre hacerlo tú o contratarlo",
-        description:
-          "Puedes ejecutar la hoja de ruta con tu propio equipo o encargarnos el desarrollo. El plan te sirve en los dos casos.",
-      },
-      {
-        icon: Database,
-        title: "Ya usas un ERP o un CRM",
-        description:
-          "Vemos qué datos de Holded, Sage, Odoo o tu CRM se pueden conectar y qué partes del proceso cubriría la IA.",
-      },
-    ],
-    example: {
-      text: "Si el plan sigue adelante, el proyecto puede ser un software a medida, una automatización de procesos o un agente de IA.",
-      link: {
-        title: "Ver desarrollo de software a medida",
-        href: "/desarrollo-software-a-medida-pymes",
-      },
-    },
-  },
-  pricing: {
-    headingLead: "Precio de la",
-    headingHighlight: "consultoría de IA",
-    intro:
-      "La sesión cuesta 299 € + IVA (361,79 € en total) y te descontamos el importe completo si después desarrollamos el proyecto contigo. Si sigues adelante, estos son los plazos del proyecto y los rangos de presupuesto entre los que eliges.",
-    guide: {
-      title: "Guía: cuánto cuesta implementar IA en una pyme",
-      href: "/blog/cuanto-cuesta-implementar-inteligencia-artificial-pyme-precios",
-    },
-  },
-  articles: {
-    headingLead: "Artículos para preparar",
-    headingHighlight: "tu consultoría",
-    items: [
-      {
-        title: "¿Montar la IA tú mismo o con un especialista? Cómo decidirlo",
-        href: "/blog/montar-ia-por-tu-cuenta-o-con-especialista-como-decidir-pymes",
-      },
-      {
-        title: "Prueba antes de gastar: Qué son los \"Gemelos Digitales de procesos\" y cómo ayudan a tu PYME a simular el impacto de la IA",
-        href: "/blog/gemelos-digitales-procesos-ia-pymes",
-      },
-      {
-        title: "Inteligencia Artificial para PYMEs: Dónde se Ahorra Dinero de Verdad y Dónde se Pierde el Tiempo",
-        href: "/blog/inteligencia-artificial-pymes-ahorro-costes-rentabilidad-procesos-reales",
-      },
-    ],
-  },
-  faq: {
-    headingLead: "Dudas frecuentes sobre la",
-    headingHighlight: "consultoría de IA",
-    subtitle: "Lo que suelen preguntarnos las pymes antes de reservar la sesión.",
-    items: [
-      {
-        question: "¿Qué incluye la consultoría de IA?",
-        answer:
-          "Una videollamada de 60 minutos con los dos fundadores. Analizamos la viabilidad técnica de tu caso, definimos la arquitectura y los componentes, y te entregamos un plan de desarrollo con una estimación de fases y costes.",
-      },
-      {
-        question: "¿Cuánto cuesta la consultoría?",
-        answer:
-          "299 € + IVA, 361,79 € en total. Si contratas el desarrollo con nosotros, te descontamos el 100% de ese importe del presupuesto final.",
-      },
-      {
-        question: "¿Y si la IA no encaja en mi negocio?",
-        answer:
-          "Si en los primeros 15 minutos de la videollamada vemos que tu negocio no se puede beneficiar directamente de la IA, cancelamos la sesión y te reembolsamos el 100% del importe.",
-      },
-      {
-        question: "¿Estoy obligado a desarrollar el proyecto con vosotros?",
-        answer: "No. Te quedas el plan y decides si lo implementas por tu cuenta o si lo desarrollamos nosotros.",
-      },
-      {
-        question: "¿Qué plazos tiene el proyecto si sigo adelante?",
-        answer:
-          TIMELINE.es,
-      },
-      {
-        question: "¿Cuánto cuesta el proyecto completo?",
-        answer:
-          "Depende del alcance que fijemos en la hoja de ruta. Al solicitar presupuesto eliges entre los rangos de 2.000-10.000 €, 10.000-30.000 €, 30.000-50.000 € o más de 50.000 €.",
-      },
-      {
-        question: "¿Están a salvo los datos de mi empresa?",
-        answer:
-          "Sí. Cumplimos con el RGPD, firmamos un acuerdo de confidencialidad y tu información nunca se usa para entrenar modelos de IA públicos.",
-      },
-    ],
-  },
-  finalCta: {
-    headingLead: "Reserva tu",
-    headingHighlight: "consultoría de IA",
-    text:
-      "Elige día y hora en el calendario de la sesión. En 60 minutos sabrás si tu caso es viable, qué arquitectura necesita y cuánto costaría desarrollarlo.",
-  },
-}
-
-const aiConsultingEn: ServiceContent = {
-  id: "ai-consulting",
-  lang: "en",
-  path: "/en/ai-consulting-smes",
-  alternatePath: "/consultoria-ia-pymes",
-  meta: {
-    title: "AI Consulting for SMEs: 60-Minute Session | IA4PYMES",
-    description:
-      "AI consulting for SMEs in 60 minutes: feasibility, architecture and an estimate of phases and costs. 299 € + VAT, deducted if we build your project.",
-    ogTitle: "AI consulting for SMEs | IA4PYMES",
-  },
-  name: "AI consulting for SMEs",
-  serviceType: "Artificial intelligence consulting",
-  hero: {
-    h1Lead: "AI consulting for SMEs,",
-    h1Highlight: "a roadmap in 60 minutes",
-    intro:
-      "A 60-minute video call for 299 € + VAT. We assess the technical feasibility of your case, design the architecture and hand you a development plan with an estimate of phases and costs. If we then build the project with you, we deduct 100% of the session.",
-    secondaryCta: { label: "Is it right for my company?", href: "#who-its-for" },
-  },
-  what: {
-    headingLead: "What happens in the",
-    headingHighlight: "consulting session",
-    intro: "The session has three parts and ends with a plan you can carry out yourself or with us.",
-    cards: [
-      {
-        icon: Compass,
-        title: "Architecture and feasibility",
-        description:
-          "We check whether your case is feasible and design the technical architecture it needs: servers, language models and data integrations.",
-        benefit: "Technical feasibility",
-      },
-      {
-        icon: Layers,
-        title: "Components and technologies",
-        description:
-          "We pin down which components, APIs and AI models, local or cloud-based, are the most cost-effective and efficient for your case.",
-        benefit: "Local or cloud models",
-      },
-      {
-        icon: Route,
-        title: "Estimate and roadmap",
-        description:
-          "We deliver a development plan with an estimate of phases and costs. You decide whether to build it yourself or have us build it.",
-        benefit: "Estimated phases and costs",
-      },
-    ],
-  },
-  useCases: {
-    id: "who-its-for",
-    headingLead: "Who this",
-    headingHighlight: "consultation is for",
-    intro:
-      "The session is meant for SMEs with a concrete operational problem that want to know whether AI solves it and what it would cost.",
-    cards: [
-      {
-        icon: Settings,
-        title: "You have repetitive manual tasks",
-        description:
-          "Invoices, emails, quotes or calls that take up your team's hours. We check whether they can be automated and what return that would bring.",
-      },
-      {
-        icon: Briefcase,
-        title: "You're unsure whether to build or hire",
-        description:
-          "You can carry out the roadmap with your own team or have us build it. The plan works for either choice.",
-      },
-      {
-        icon: Database,
-        title: "You already use an ERP or CRM",
-        description:
-          "We look at which data in Holded, Sage, Odoo or your CRM can be connected and which parts of the process AI would cover.",
-      },
-    ],
-    example: {
-      text: "If the plan goes ahead, the project can be custom software, a process automation or an AI agent.",
-      link: {
-        title: "See custom software development",
-        href: "/en/custom-software-development-smes",
-      },
-    },
-  },
-  pricing: {
-    headingLead: "AI consulting",
-    headingHighlight: "pricing",
-    intro:
-      "The session costs 299 € + VAT (361.79 € in total), and we deduct the full amount if we then build the project with you. If you go ahead, these are the project timelines and the budget ranges you choose from.",
-    guide: {
-      title: "Guide: how much it costs to implement AI in an SME",
-      href: "/en/blog/how-much-does-it-cost-implement-ai-sme-real-prices",
-    },
-  },
-  articles: {
-    headingLead: "Articles to prepare",
-    headingHighlight: "your consultation",
-    items: [
-      {
-        title: "Build AI Yourself or Hire a Specialist? How SMEs Decide",
-        href: "/en/blog/build-ai-yourself-or-hire-a-specialist-how-smes-decide",
-      },
-      {
-        title: "Test Before You Spend: What Are \"Process Digital Twins\" and How They Help Your SME Simulate the Impact of AI",
-        href: "/en/blog/process-digital-twins-ai-smes",
-      },
-      {
-        title: "Practical AI for SMEs: Where You Truly Save Money and Where You Are Wasting Time",
-        href: "/en/blog/practical-ai-smes-cost-savings-roi-real-business-processes",
-      },
-    ],
-  },
-  faq: {
-    headingLead: "Frequently asked questions about",
-    headingHighlight: "AI consulting",
-    subtitle: "What SMEs usually ask us before booking the session.",
-    items: [
-      {
-        question: "What does the AI consultation include?",
-        answer:
-          "A 60-minute video call with both founders. We assess the technical feasibility of your case, define the architecture and components, and hand you a development plan with an estimate of phases and costs.",
-      },
-      {
-        question: "How much does the consultation cost?",
-        answer:
-          "299 € + VAT, 361.79 € in total. If you hire us for the build, we deduct 100% of that amount from the final budget.",
-      },
-      {
-        question: "What if AI isn't a fit for my business?",
-        answer:
-          "If in the first 15 minutes of the video call we see that your business cannot benefit from AI, we cancel the session and refund 100% of the cost.",
-      },
-      {
-        question: "Do I have to build the project with you?",
-        answer: "No. You keep the plan and decide whether to build it yourself or have us build it.",
-      },
-      {
-        question: "What are the project timelines if I go ahead?",
-        answer:
-          TIMELINE.en,
-      },
-      {
-        question: "How much does the full project cost?",
-        answer:
-          "It depends on the scope we set in the roadmap. When you request a quote you choose between 2,000-10,000 €, 10,000-30,000 €, 30,000-50,000 € or more than 50,000 €.",
-      },
-      {
-        question: "Is my company's data safe?",
-        answer:
-          "Yes. We comply with GDPR, sign a confidentiality agreement, and your information is never used to train public AI models.",
-      },
-    ],
-  },
-  finalCta: {
-    headingLead: "Book your",
-    headingHighlight: "AI consultation",
-    text:
-      "Pick a day and time in the session calendar. In 60 minutes you'll know whether your case is feasible, what architecture it needs and what it would cost to build.",
+      "Tell us about your case and we calculate the expected return before quoting the build.",
   },
 }
 
@@ -1718,7 +1389,6 @@ export const SERVICES: Record<ServiceId, Record<ServiceLang, ServiceContent>> = 
   "ai-agents": { es: aiAgentsEs, en: aiAgentsEn },
   "custom-software": { es: customSoftwareEs, en: customSoftwareEn },
   "process-automation": { es: processAutomationEs, en: processAutomationEn },
-  "ai-consulting": { es: aiConsultingEs, en: aiConsultingEn },
 }
 
 export function getService(id: ServiceId, lang: ServiceLang): ServiceContent {
@@ -1778,19 +1448,6 @@ export function buildServiceJsonLd(service: ServiceContent) {
     inLanguage: service.lang === "es" ? "es-ES" : "en",
     provider: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "IA4PYMES", url: SITE_URL },
     areaServed: { "@type": "Country", name: "Spain" },
-    offers: {
-      "@type": "Offer",
-      name: ui.offerName,
-      price: "299",
-      priceCurrency: "EUR",
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        price: "299",
-        priceCurrency: "EUR",
-        valueAddedTaxIncluded: false,
-      },
-      url: `${SITE_URL}${ui.cta.href}`,
-    },
   }
 
   const breadcrumbSchema = {

@@ -33,11 +33,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/agentes-ia-empresas',
         '/desarrollo-software-a-medida-pymes',
         '/automatizacion-procesos-ia',
-        '/consultoria-ia-pymes',
         '/en/ai-agents-for-business',
         '/en/custom-software-development-smes',
         '/en/ai-process-automation',
-        '/en/ai-consulting-smes',
     ]
     const serviceUrls = servicePaths.map((path) => ({
         url: `${baseUrl}${path}`,

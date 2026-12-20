@@ -32,15 +32,10 @@ const KEYWORDS: Record<ServiceId, string[]> = {
         "desarrollo de software", "software development", "vibe coding", "herramientas internas",
         "internal tools", "aplicacion(?:es)? web", "aplicaciones", "web app", "desarrollo a medida", "custom development", "desarrollador", "developer", "ingenieria de software", "software engineering", "app development", "programador", "low-?code", "no-?code", "programacion", "coding",
     ],
-    "ai-consulting": [
-        "consultoria", "consulting", "roi", "estrategia", "strategy", "subvencion", "grant", "kit digital",
-        "plan", "cuanto cuesta", "how much", "cost", "coste", "decidir", "adopcion", "adoption",
-        "rentabilidad", "viabilidad", "feasibility", "hoja de ruta", "roadmap", "pyme", "sme",
-    ],
 }
 
-/** Priority used to break ties: the more specific service wins over consulting. */
-const PRIORITY: ServiceId[] = ["ai-agents", "process-automation", "custom-software", "ai-consulting"]
+/** Priority used to break ties between services. */
+const PRIORITY: ServiceId[] = ["ai-agents", "process-automation", "custom-software"]
 
 const PATTERNS = Object.fromEntries(
     PRIORITY.map((id) => [id, KEYWORDS[id].map((k) => new RegExp(`(?:^|[^a-z0-9])${k}`))]),
@@ -77,9 +72,8 @@ export function mapPostToServices(post: PostLike): BlogServiceMatch {
         .filter((r) => r.value > 0)
         .sort((a, b) => b.value - a.value || a.order - b.order)
 
-    if (ranked.length === 0) return { primary: "ai-consulting", isDefault: true }
+    if (ranked.length === 0) return { primary: "process-automation", isDefault: true }
 
-    // A lone "ai-consulting" hit coming only from broad words (pyme, plan...) is weak: still valid, not default.
     const primary = ranked[0].id
     const secondary = ranked.find((r) => r.id !== primary)?.id
     return { primary, secondary, isDefault: false }
