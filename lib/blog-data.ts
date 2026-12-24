@@ -18,6 +18,268 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: base de precios de obra (24 DICIEMBRE 2026)
+    {
+        slug: "como-crear-base-de-precios-de-obra-con-presupuestos-antiguos",
+        title: "Cómo crear tu base de precios de obra con presupuestos antiguos",
+        description: "Guía para constructoras y reformas: convierte presupuestos en Excel y PDF en una base de precios propia, con columnas, actualización, BC3 e IA.",
+        date: "2026-12-24",
+        author: "IA4PYMES",
+        readingTime: "7 min",
+        category: "Construcción y Obra Civil",
+        image: "/images/base_precios_obra_es.jpg",
+        lang: "es",
+        translationSlug: "how-to-build-construction-price-database-from-old-estimates",
+        content: `
+Para crear una base de precios de obra a partir de tus presupuestos antiguos hay que reunir los archivos, pasar cada partida a una tabla con las mismas columnas, unificar nombres y unidades y marcar cuáles de esos precios siguen valiendo. El resultado es una lista de precios que salen de tus obras, con tu forma de trabajar y tu margen. Esta guía explica cómo hacerlo en una constructora o empresa de reformas pequeña.
+
+## Por qué tus precios valen más que una tabla genérica
+
+Un precio que ya cobraste incluye tus cuadrillas, tus proveedores, tu zona y el margen que el cliente aceptó. Las bases públicas y comerciales sirven para contrastar y para las partidas que nunca has hecho, pero no saben cuánto tardas tú en alicatar un baño.
+
+El problema suele ser que esos precios están repartidos en carpetas de Excel y PDF con nombres como "presupuesto_v3_definitivo". Ordenarlos cuesta unas horas la primera vez y ahorra la búsqueda en cada presupuesto siguiente.
+
+## Paso 1: reúne los presupuestos que sirven
+
+Empieza por las obras aceptadas y terminadas de los últimos dos o tres años. Deja fuera, al menos al principio:
+
+- presupuestos que el cliente rechazó por precio,
+- obras con un precio especial para un familiar o un cliente muy grande,
+- trabajos en los que perdiste dinero, salvo que anotes el motivo.
+
+Guarda siempre la versión final. Si hubo ampliaciones o modificados, añádelos como partidas aparte con su fecha.
+
+## Paso 2: usa siempre las mismas columnas
+
+Cada partida es una fila. Con estas columnas tienes suficiente para empezar:
+
+| Columna | Qué poner |
+| :--- | :--- |
+| Capítulo | Demoliciones, albañilería, fontanería, electricidad, etc. |
+| Descripción | Qué se hizo, con material y formato |
+| Unidad | m², ml, m³, ud, h o partida alzada |
+| Cantidad | La medición de esa obra |
+| Precio unitario | Lo que cobraste por unidad, sin IVA |
+| Qué incluye | Material, mano de obra, medios auxiliares, retirada de escombros |
+| Obra | Nombre o referencia interna |
+| Fecha | Mes y año del presupuesto |
+| Observaciones | Acceso difícil, urgencia, poca cantidad |
+
+La columna "Qué incluye" evita el error más caro, que es comparar un alicatado con material con otro en el que el cliente compraba el azulejo.
+
+Así quedan tres filas (obras y precios inventados):
+
+| Descripción | Unidad | Precio | Incluye | Obra y fecha |
+| :--- | :--- | :--- | :--- | :--- |
+| Alicatado de baño, azulejo 30x60 | m² | 38,00 € | Material y colocación | Piso A, 03/2025 |
+| Alicatado de baño, solo colocación | m² | 24,00 € | Mano de obra y cemento cola | Piso B, 06/2025 |
+| Solera de hormigón de 10 cm | m² | 28,00 € | Material y mano de obra | Nave C, 09/2024 |
+
+## Paso 3: unifica nombres y unidades
+
+"Alicatar baño", "Chapado paramentos" y "Colocación de azulejo" pueden ser la misma partida. Elige un nombre para cada una y úsalo siempre. Haz lo mismo con las unidades, porque un precio por partida alzada no se puede comparar con uno por metro cuadrado sin saber la medición.
+
+No calcules todavía una media. Si la misma partida costó 32 € en una obra y 44 € en otra, la diferencia suele tener un motivo (cantidad, acceso, formato del material) que conviene apuntar.
+
+## Paso 4: separa los precios vigentes de los antiguos
+
+Un precio de hace dos años es una referencia, no una oferta. Para cada partida que vayas a reutilizar:
+
+1. Pide precio actual de los materiales principales a tu proveedor.
+2. Revisa cuánto te cuesta hoy la hora de cada oficio.
+3. Vuelve a calcular la partida y anota la fecha de revisión.
+
+Puedes añadir una columna "Estado" con dos valores, vigente o por revisar, y decidir un plazo a partir del cual todo precio pasa a "por revisar". Los índices generales de precios sirven para hacerte una idea, pero no sustituyen al precio de tu proveedor.
+
+## Paso 5: contrasta con bases externas cuando te falte una partida
+
+Para las partidas que nunca has ejecutado hay referencias externas:
+
+- La [Base de Datos de Construcción del IVE](https://productos.five.es/producto/base-de-datos-de-construccion), del Instituto Valenciano de la Edificación, tiene edición 2026. Es de pago, con una suscripción en línea y una versión descargable en formato BC3.
+- El [Generador de precios de CYPE](https://www.generadordeprecios.info/) es un banco de precios en línea.
+
+Si trabajas con arquitectos o con programas de presupuestos, te encontrarás con archivos **BC3**. Es el [formato abierto de intercambio FIEBDC-3](https://www.fiebdc.es/formato-fiebdc/) para mediciones, presupuestos y bases de precios. La versión vigente más reciente es la FIEBDC-3/2024.
+
+## Cómo puede ayudarte la IA (y dónde se equivoca)
+
+La parte pesada es copiar partidas de los PDF a la tabla. Un asistente de IA puede hacer el primer volcado. Borra antes los datos personales del cliente y prueba con un presupuesto cuyo contenido conozcas.
+
+Instrucción para copiar:
+
+> Extrae todas las partidas de este presupuesto en una tabla con las columnas capítulo, descripción, unidad, cantidad, precio unitario, importe y qué incluye. Copia los números tal como aparecen. No calcules, completes ni inventes datos. Si un valor no está, escribe FALTA. Al final, suma los importes y compáralos con el total del documento.
+
+Comprueba siempre que la suma cuadra con el total y revisa a mano las partidas con decimales, porque son donde más fácil es que se cuele un error. Un PDF escaneado o una foto torcida dan peores resultados que un Excel.
+
+## Mantener la base viva
+
+Una base de precios que no se actualiza envejece en pocos meses. Dos hábitos bastan: añadir las partidas cada vez que cierres una obra y revisar cada trimestre los materiales que más pesan en tus presupuestos.
+
+Al presupuestar, anota de qué obra sale cada precio. Si un cliente pregunta o un compañero revisa, sabrás justificarlo. Para seguir el coste real durante la obra, y no solo el presupuestado, tienes la guía sobre [control de costes y presupuestos en constructoras](/blog/inteligencia-artificial-constructoras-control-costes-obra-presupuestos).
+
+## La herramienta que estamos construyendo
+
+En IA4PYMES estamos desarrollando un [automatizador de presupuestos de obra](https://presupuestos.ia4pymes.tech/) que hace este trabajo con tus archivos. Subes tus obras anteriores en Excel o PDF, tal como están, y el desglose de la obra nueva que te manda el estudio de arquitectura. La herramienta busca para cada partida la más parecida que ya has cobrado y te devuelve un borrador con tu precio y la obra de la que sale. Las partidas sin coincidencia cercana quedan marcadas para que las valores tú.
+
+Todavía no está abierta. El precio previsto es de 29 € al mes más IVA, con 14 días de prueba al lanzamiento. Puedes [probar el ejemplo interactivo](https://presupuestos.ia4pymes.tech/#pruebalo) y [apuntarte a la lista de espera](https://presupuestos.ia4pymes.tech/#empezar).
+
+---
+
+## Preguntas frecuentes
+
+### ¿Qué es una base de precios de obra?
+
+Una lista ordenada de partidas con su unidad, su precio y lo que incluye cada una. Puede ser pública, comercial o propia, construida con tus presupuestos.
+
+### ¿Se puede hacer en Excel?
+
+Sí. Una hoja con una fila por partida y columnas fijas es suficiente para una empresa pequeña.
+
+### ¿Cuántos presupuestos necesito para empezar?
+
+No hay un mínimo oficial. Con las obras de uno o dos años ya aparecen las partidas que repites, que son las que más tiempo te ahorran.
+
+### ¿Cada cuánto hay que actualizar los precios?
+
+Cuando cambie el precio de tus materiales o de tu mano de obra. Una revisión trimestral de las partidas principales es un buen punto de partida.
+
+### ¿Qué es un archivo BC3?
+
+Un archivo en formato FIEBDC-3, abierto y gratuito, que sirve para intercambiar mediciones, presupuestos y bases de precios entre programas de construcción.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: construction price database (DECEMBER 24 2026)
+    {
+        slug: "how-to-build-construction-price-database-from-old-estimates",
+        title: "How to Build a Construction Price Database from Old Estimates",
+        description: "A guide for builders and renovators: turn estimates in Excel and PDF into your own price database, with columns, price updates, BC3 and AI.",
+        date: "2026-12-24",
+        author: "IA4PYMES",
+        readingTime: "7 min",
+        category: "Construction & Real Estate",
+        image: "/images/base_precios_obra_en.jpg",
+        lang: "en",
+        translationSlug: "como-crear-base-de-precios-de-obra-con-presupuestos-antiguos",
+        content: `
+To build a construction price database from your old estimates you gather the files, move every line item into a table with the same columns, unify names and units, and mark which of those prices are still valid. The result is a price list that comes from your own jobs, with your way of working and your margin. This guide explains how to do it in a small construction or renovation company.
+
+## Why your prices are worth more than a generic table
+
+A price you already charged includes your crews, your suppliers, your area and the margin the client accepted. Public and commercial databases are useful for comparison and for items you have never done, but they do not know how long it takes you to tile a bathroom.
+
+The usual problem is that those prices are scattered across folders of Excel and PDF files with names like "estimate_v3_final". Sorting them takes a few hours the first time and saves the search on every estimate after that.
+
+## Step 1: gather the estimates that count
+
+Start with accepted and completed jobs from the last two or three years. Leave out, at least at first:
+
+- estimates the client rejected on price,
+- jobs with a special price for a relative or a very large client,
+- work where you lost money, unless you note why.
+
+Always keep the final version. If there were extensions or changes, add them as separate items with their date.
+
+## Step 2: always use the same columns
+
+Each line item is one row. These columns are enough to start:
+
+| Column | What to enter |
+| :--- | :--- |
+| Chapter | Demolition, masonry, plumbing, electrical and so on |
+| Description | What was done, with material and size |
+| Unit | m², linear metre, m³, unit, hour or lump sum |
+| Quantity | The measurement on that job |
+| Unit price | What you charged per unit, excluding VAT |
+| What it includes | Material, labour, auxiliary means, debris removal |
+| Job | Name or internal reference |
+| Date | Month and year of the estimate |
+| Notes | Difficult access, urgency, small quantity |
+
+The "What it includes" column prevents the most expensive mistake, which is comparing tiling with material against tiling where the client bought the tiles.
+
+Three rows look like this (invented jobs and prices):
+
+| Description | Unit | Price | Includes | Job and date |
+| :--- | :--- | :--- | :--- | :--- |
+| Bathroom tiling, 30x60 tile | m² | €38.00 | Material and laying | Flat A, 03/2025 |
+| Bathroom tiling, laying only | m² | €24.00 | Labour and tile adhesive | Flat B, 06/2025 |
+| 10 cm concrete slab | m² | €28.00 | Material and labour | Unit C, 09/2024 |
+
+## Step 3: unify names and units
+
+"Tile bathroom", "Wall cladding" and "Tile laying" may be the same item. Pick one name for each and always use it. Do the same with units, because a lump-sum price cannot be compared with a price per square metre without knowing the measurement.
+
+Do not calculate an average yet. If the same item cost €32 on one job and €44 on another, the difference usually has a reason (quantity, access, material size) worth writing down.
+
+## Step 4: separate current prices from old ones
+
+A price from two years ago is a reference, not an offer. For each item you are going to reuse:
+
+1. Ask your supplier for the current price of the main materials.
+2. Check what an hour of each trade costs you today.
+3. Recalculate the item and note the review date.
+
+You can add a "Status" column with two values, current or to review, and set an age after which every price moves to "to review". General price indices give you a rough idea, but they do not replace your supplier's price.
+
+## Step 5: check external databases when an item is missing
+
+For items you have never carried out there are external references. These two are Spanish:
+
+- The [IVE Construction Database](https://productos.five.es/producto/base-de-datos-de-construccion), from the Valencian Building Institute, has a 2026 edition. It is paid, with an online subscription and a downloadable version in BC3 format.
+- The [CYPE price generator](https://www.generadordeprecios.info/) is an online price bank.
+
+If you work with architects or estimating software in Spain, you will come across **BC3** files. This is the [open FIEBDC-3 exchange format](https://www.fiebdc.es/formato-fiebdc/) for bills of quantities, estimates and price databases. The most recent version in force is FIEBDC-3/2024.
+
+## How AI can help (and where it gets things wrong)
+
+The heavy part is copying items from PDFs into the table. An AI assistant can do the first pass. Delete the client's personal data first and test it with an estimate whose content you know.
+
+Instruction to copy:
+
+> Extract every line item in this estimate into a table with the columns chapter, description, unit, quantity, unit price, amount and what it includes. Copy the numbers exactly as they appear. Do not calculate, complete or invent data. If a value is missing, write MISSING. At the end, add up the amounts and compare them with the document total.
+
+Always check that the sum matches the total and review items with decimals by hand, since that is where errors slip in most easily. A scanned PDF or a crooked photo gives worse results than an Excel file.
+
+## Keeping the database alive
+
+A price database that is not updated goes stale within months. Two habits are enough: add the items every time you close a job, and review each quarter the materials that weigh most in your estimates.
+
+When you price a job, note which past job each price comes from. If a client asks or a colleague reviews it, you can justify it. To track real cost during the works, and not only the estimated one, see our guide to [cost control and estimating for construction companies](/en/blog/ai-for-construction-companies-cost-control-project-estimating-margins).
+
+## The tool we are building
+
+At IA4PYMES we are developing a [construction estimating tool](https://presupuestos.ia4pymes.tech/en) that does this work with your files. You upload your past jobs in Excel or PDF, as they are, and the bill of quantities for the new job that the architecture studio sends you. For each item the tool looks for the closest one you have already charged and returns a draft with your price and the job it comes from. Items with no close match are flagged so you can price them yourself.
+
+It is not open yet. The planned price is €29 per month plus VAT, with a 14-day trial at launch. You can [try the interactive example](https://presupuestos.ia4pymes.tech/en#pruebalo) and [join the waitlist](https://presupuestos.ia4pymes.tech/en#empezar).
+
+---
+
+## Frequently asked questions
+
+### What is a construction price database?
+
+An organised list of line items with their unit, price and what each one includes. It can be public, commercial or your own, built from your estimates.
+
+### Can it be done in Excel?
+
+Yes. A sheet with one row per item and fixed columns is enough for a small company.
+
+### How many estimates do I need to start?
+
+There is no official minimum. One or two years of jobs already show the items you repeat, which are the ones that save you the most time.
+
+### How often should prices be updated?
+
+Whenever the price of your materials or labour changes. A quarterly review of the main items is a good starting point.
+
+### What is a BC3 file?
+
+A file in the open, free FIEBDC-3 format, used to exchange bills of quantities, estimates and price databases between construction programs.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: organizar el correo con IA (22 DICIEMBRE 2026)
     {
         slug: "como-organizar-correo-empresa-con-ia-gmail-outlook",
