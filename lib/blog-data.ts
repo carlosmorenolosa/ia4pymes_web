@@ -18,6 +18,210 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     // ─────────────────────────────────────────────────────────
+    // ARTÍCULO ES: extras de obra (26 DICIEMBRE 2026)
+    {
+        slug: "extras-de-obra-como-presupuestarlos-y-que-el-cliente-los-apruebe",
+        title: "Extras de obra: cómo presupuestarlos y que el cliente los apruebe",
+        description: "Cómo cobrar los extras de una obra: qué dicen el Código Civil y la ley de consumo, qué debe llevar, proceso en cuatro pasos y mensaje para copiar.",
+        date: "2026-12-26",
+        author: "IA4PYMES",
+        readingTime: "7 min",
+        category: "Construcción y Obra Civil",
+        image: "/images/extras_obra_es.jpg",
+        lang: "es",
+        translationSlug: "construction-extra-work-how-to-price-and-get-client-approval",
+        content: `
+Para cobrar un extra de obra sin discusiones hay que presupuestarlo antes de ejecutarlo, por separado del presupuesto aceptado, y conseguir que el cliente diga que sí de una forma que puedas demostrar. Esta guía explica cómo hacerlo en una reforma o en una obra pequeña, qué dice la ley en España y qué texto puedes copiar.
+
+## El problema del "ya que estás"
+
+Con la obra en marcha el cliente pide dos enchufes más, cambia el azulejo o decide mover un tabique. El encargado dice que sí, se hace y nadie apunta el precio. Semanas después llega la factura y el cliente responde que pensaba que iba incluido.
+
+El trabajo ya está ejecutado y el coste ya lo has pagado. Solo queda negociar, casi siempre a la baja.
+
+## Qué dice la ley
+
+**En obras a precio cerrado**, el [artículo 1593 del Código Civil](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1593) dice que el contratista que trabaja por un ajuste alzado, sobre un plano convenido, no puede pedir más aunque suban jornales o materiales. Sí puede hacerlo cuando un cambio en el plano aumente la obra, siempre que el propietario lo haya autorizado. El artículo no exige que la autorización sea por escrito, pero en una discusión tendrás que probar que existió.
+
+**Si tu cliente es un particular**, se aplica además la normativa de consumo. El [artículo 60 bis de la Ley General para la Defensa de los Consumidores](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555#a60bis) obliga a obtener su consentimiento expreso para todo pago adicional a la remuneración acordada, y añade que corresponde a la empresa probar que lo ha cumplido.
+
+En la práctica, pide cada extra por escrito aunque la confianza con el cliente sea buena. Para un caso concreto, con un contrato o una reclamación en marcha, consulta a un abogado.
+
+## Qué debe llevar un extra
+
+| Dato | Ejemplo |
+| :--- | :--- |
+| Obra y presupuesto original | Reforma de cocina, presupuesto 2026-041 |
+| Quién lo pide y cuándo | La propietaria, en la visita del 22/12 |
+| Qué se hace | Dos enchufes en la cocina y mover el interruptor del pasillo |
+| Precio desglosado e IVA | 2 x 45 € + 60 € = 150 € + 31,50 € de IVA |
+| Total del extra | 181,50 € |
+| Efecto en el plazo | Un día más |
+| Total de la obra con el extra | 12.100 € + 181,50 € = 12.281,50 € |
+| Validez y forma de pago | 7 días, con la siguiente certificación o factura |
+
+Los nombres y las cifras del ejemplo son inventados. El tipo de IVA depende de la obra, así que confírmalo con tu asesoría.
+
+La fila del total importa más de lo que parece. El cliente suele recordar el precio del principio, y ver la suma actualizada evita la sorpresa al final.
+
+## El proceso en cuatro pasos
+
+1. **Para antes de hacerlo.** Acuerda con tu equipo que nadie ejecuta un cambio sin presupuesto aceptado. Las urgencias, como una tubería rota, se fotografían y se comunican al momento.
+2. **Presupuéstalo aparte.** No edites el presupuesto aceptado. Así se ve qué se contrató al principio y qué se añadió después.
+3. **Mándalo y espera el sí.** Por correo o por un enlace donde quede la respuesta. Un audio o un "vale" suelto por mensaje es mejor que nada, pero no dice con claridad qué precio se aceptó.
+4. **Guárdalo con la obra.** Al facturar, cada extra aparece con su fecha de aceptación.
+
+## Texto para copiar
+
+> Hola, [nombre]. Sobre lo que hablamos hoy en la obra: [descripción del cambio]. Precio: [importe] más IVA, total [importe con IVA]. Con este extra la obra queda en [total] y el plazo [no cambia / aumenta en X días]. Si estás de acuerdo, respóndeme a este mensaje con "Acepto" y tu nombre. Empezamos cuando lo tengamos.
+
+Si usas un asistente de IA para redactarlo, dale tú los precios y revisa las cifras antes de enviar.
+
+## Los errores que más se repiten
+
+- **Apuntarlo al final de la obra.** La memoria de cada parte ya ha cambiado.
+- **Meterlo en el presupuesto original.** Se pierde el rastro de lo que se aceptó primero.
+- **Poner una cifra redonda sin desglose.** Es la que más se discute.
+- **No decir cómo afecta al plazo.** El cliente descubre el retraso después.
+
+## Cómo lo resolvemos en nuestra herramienta
+
+En IA4PYMES estamos desarrollando un [automatizador de presupuestos de obra](https://presupuestos.ia4pymes.tech/) que usa como referencia los precios de tus trabajos anteriores. Con un presupuesto ya aceptado, el apartado de extras funciona así:
+
+- Escribes o dictas lo que te han pedido y la herramienta prepara las partidas. Los precios salen de tus obras o los dices tú.
+- El extra se crea como un presupuesto propio unido al aceptado, que no cambia. Hereda el cliente, las condiciones y los porcentajes, pero empieza sin el descuento.
+- Mandas un enlace. El cliente lo abre sin crear cuenta y acepta con su nombre, pide cambios o lo rechaza.
+- Ves en cuánto queda la obra con los extras aceptados.
+
+La respuesta del enlace deja constancia de la aceptación, pero no es una firma electrónica cualificada. La herramienta todavía no está abierta. El precio previsto es de 29 € al mes más IVA, con 14 días de prueba al lanzamiento. Puedes [apuntarte a la lista de espera](https://presupuestos.ia4pymes.tech/#empezar).
+
+Si quieres ordenar primero tus precios, empieza por la guía para [crear tu base de precios de obra](/blog/como-crear-base-de-precios-de-obra-con-presupuestos-antiguos).
+
+---
+
+## Preguntas frecuentes
+
+### ¿Puedo cobrar un extra que el cliente aprobó de palabra?
+
+En obras a precio cerrado el Código Civil pide la autorización del propietario y no exige una forma concreta, pero tendrás que demostrarla. Con un particular, la ley de consumo exige consentimiento expreso y que la empresa pueda probarlo.
+
+### ¿Sirve un WhatsApp para aceptar un extra?
+
+Puede servir como prueba si se ve qué trabajo y qué precio se aceptan. Un mensaje con la descripción, el importe y la respuesta del cliente es mucho más útil que un "vale" aislado.
+
+### ¿Si suben los materiales puedo cobrar más?
+
+En una obra a precio cerrado sobre un plano convenido, el artículo 1593 lo impide aunque suban materiales o jornales. Si tu contrato prevé otra cosa, por ejemplo una cláusula de revisión, revísalo con un abogado.
+
+### ¿Hay que hacer un contrato nuevo para cada extra?
+
+No es necesario rehacer el contrato. Un presupuesto adicional, referido al original y aceptado por el cliente, deja claro qué se añade y por cuánto.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
+    // ARTICLE EN: extra work on site (DECEMBER 26 2026)
+    {
+        slug: "construction-extra-work-how-to-price-and-get-client-approval",
+        title: "Extra Work on Site: How to Price It and Get Client Approval",
+        description: "How to get paid for extra work: what Spanish law says, what an extra should include, a four-step process and a message to copy.",
+        date: "2026-12-26",
+        author: "IA4PYMES",
+        readingTime: "7 min",
+        category: "Construction & Real Estate",
+        image: "/images/extras_obra_en.jpg",
+        lang: "en",
+        translationSlug: "extras-de-obra-como-presupuestarlos-y-que-el-cliente-los-apruebe",
+        content: `
+To get paid for extra work without arguments you have to price it before doing it, separately from the accepted estimate, and get the client to agree in a way you can prove. This guide explains how to do it on a renovation or small building job, what Spanish law says and which message you can copy.
+
+## The "while you're at it" problem
+
+With work under way the client asks for two more sockets, changes the tile or decides to move a partition. The foreman says yes, it gets done and nobody writes down the price. Weeks later the invoice arrives and the client replies that they thought it was included.
+
+The work is done and you have already paid for it. All that is left is to negotiate, almost always downwards.
+
+## What Spanish law says
+
+**On fixed-price works**, [article 1593 of the Spanish Civil Code](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1593) says that a contractor working for a lump sum on agreed plans cannot ask for more even if wages or materials go up. They can when a change to the plans increases the work, provided the owner has authorised it. The article does not require that authorisation to be in writing, but in a dispute you will have to prove it happened.
+
+**If your client is a private individual**, consumer law also applies. [Article 60 bis of the Spanish consumer protection act](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555#a60bis) requires their express consent for any payment on top of the agreed price, and states that the company has to prove it complied.
+
+In practice, ask for every extra in writing even when you get on well with the client. For a specific case, with a contract or a claim in progress, consult a lawyer. Rules differ outside Spain.
+
+## What an extra should include
+
+| Item | Example |
+| :--- | :--- |
+| Job and original estimate | Kitchen renovation, estimate 2026-041 |
+| Who asked and when | The owner, at the visit on 22 December |
+| What gets done | Two kitchen sockets and moving the hallway switch |
+| Itemised price and VAT | 2 x €45 + €60 = €150 + €31.50 VAT |
+| Extra total | €181.50 |
+| Effect on schedule | One more day |
+| Job total with the extra | €12,100 + €181.50 = €12,281.50 |
+| Validity and payment | 7 days, with the next progress or final invoice |
+
+The names and figures in the example are invented. The VAT rate depends on the job, so confirm it with your accountant.
+
+The job total row matters more than it looks. Clients tend to remember the starting price, and seeing the updated sum avoids a surprise at the end.
+
+## The process in four steps
+
+1. **Stop before doing it.** Agree with your team that nobody carries out a change without an accepted price. Emergencies, such as a burst pipe, are photographed and reported at once.
+2. **Price it separately.** Do not edit the accepted estimate. That way it stays clear what was contracted at the start and what was added later.
+3. **Send it and wait for the yes.** By email or through a link that records the answer. A voice note or a bare "ok" by message is better than nothing, but it does not say clearly which price was accepted.
+4. **File it with the job.** When you invoice, each extra appears with its acceptance date.
+
+## Message to copy
+
+> Hi [name]. About what we discussed on site today: [description of the change]. Price: [amount] plus VAT, total [amount with VAT]. With this extra the job comes to [total] and the schedule [does not change / grows by X days]. If you agree, reply to this message with "I accept" and your name. We will start once we have it.
+
+If you use an AI assistant to write it, give it the prices yourself and check the figures before sending.
+
+## The most common mistakes
+
+- **Writing it down at the end of the job.** By then each side remembers it differently.
+- **Adding it to the original estimate.** You lose track of what was accepted first.
+- **Quoting a round figure with no breakdown.** That is the one that gets disputed most.
+- **Not saying how it affects the schedule.** The client finds out about the delay later.
+
+## How we handle it in our tool
+
+At IA4PYMES we are developing a [construction estimating tool](https://presupuestos.ia4pymes.tech/en) that uses the prices from your past jobs as a reference. Once an estimate has been accepted, the extras section works like this:
+
+- You type or dictate what you were asked for and the tool prepares the line items. Prices come from your jobs or you state them.
+- The extra is created as its own estimate linked to the accepted one, which does not change. It inherits the client, terms and percentages, but starts without the discount.
+- You send a link. The client opens it without an account and accepts with their name, asks for changes or rejects it.
+- You see what the job comes to with the accepted extras.
+
+The answer on the link records the acceptance, but it is not a qualified electronic signature. The tool is not open yet. The planned price is €29 per month plus VAT, with a 14-day trial at launch. You can [join the waitlist](https://presupuestos.ia4pymes.tech/en#empezar).
+
+If you want to sort out your prices first, start with the guide to [building your construction price database](/en/blog/how-to-build-construction-price-database-from-old-estimates).
+
+---
+
+## Frequently asked questions
+
+### Can I charge for an extra the client approved verbally?
+
+On fixed-price works the Spanish Civil Code asks for the owner's authorisation and does not require a specific form, but you will have to prove it. With a private individual, consumer law requires express consent and the company must be able to show it.
+
+### Is a WhatsApp message enough to accept an extra?
+
+It can serve as evidence if it shows which work and which price are being accepted. A message with the description, the amount and the client's reply is far more useful than an isolated "ok".
+
+### Can I charge more if materials go up?
+
+On a fixed-price job based on agreed plans, article 1593 rules it out even if materials or wages rise. If your contract says otherwise, for instance with a price revision clause, check it with a lawyer.
+
+### Do I need a new contract for each extra?
+
+There is no need to redo the contract. An additional estimate that refers to the original and is accepted by the client makes clear what is added and for how much.
+        `.trim(),
+    },
+
+    // ─────────────────────────────────────────────────────────
     // ARTÍCULO ES: base de precios de obra (24 DICIEMBRE 2026)
     {
         slug: "como-crear-base-de-precios-de-obra-con-presupuestos-antiguos",
